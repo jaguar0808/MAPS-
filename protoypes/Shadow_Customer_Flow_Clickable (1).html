@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHDW On Demand - Customer Flow (Clickable Model)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Barlow+Condensed:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090a;--card:#131316;--card2:#18181c;--line:#2a2a2f;--gold:#d4af5a;--gold2:#b8923f;--txt:#f1ece0;--mut:#9b968b;--green:#5bbf7a;--orange:#e8913a;--red:#d9483b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:'Barlow Condensed',Arial Narrow,sans-serif;font-size:15px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.demo{background:#1b1405;border-bottom:1px solid var(--gold2);padding:8px 16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;position:sticky;top:0;z-index:20}
+.demo select{background:#0e0e10;color:var(--txt);border:1px solid var(--line);padding:4px 8px;font-family:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold);letter-spacing:.3em}
+.pill{border:1px solid var(--gold2);color:var(--gold);padding:2px 8px;margin-left:10px}
+.wrap{max-width:700px;margin:0 auto;padding:18px 16px 110px}
+.banner{border:1px solid #4a3d1c;background:#1a1608;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.btn{background:var(--gold);color:#111;border:0;padding:12px 22px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:500;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn.sm{padding:7px 12px;font-size:11px}
+.steps{display:flex;gap:6px;align-items:center;margin:6px 0 14px;flex-wrap:wrap}
+.st{display:flex;align-items:center;gap:6px;color:var(--mut)}.st b{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.st.on{color:var(--txt)}.st.on b{background:var(--gold);color:#111;border-color:var(--gold)}.st.done b{background:#3a2f12;color:var(--gold);border-color:var(--gold2)}
+.bar{display:flex;justify-content:space-between;border:1px solid var(--line);background:var(--card);padding:12px 14px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px;margin-bottom:14px}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:34px;margin:4px 0 12px}
+h3{font-family:'Cormorant Garamond',serif;font-size:22px;margin:0 0 6px}
+label{display:block;margin:12px 0 6px;color:var(--gold)}
+input[type=text],input[type=number],input[type=date],input[type=time],textarea,select.f{width:100%;background:#0e0e10;border:1px solid var(--line);color:var(--txt);padding:12px;font-family:inherit;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.bub{display:flex;flex-wrap:wrap;gap:10px}.b{border:1px solid var(--line);background:var(--card2);padding:12px 18px;border-radius:30px;cursor:pointer;font-size:16px}
+.b.sel{border-color:var(--gold);color:var(--gold);background:#1d180a}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg .b{padding:8px 16px;border-radius:2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.risk{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:20px;border:1px solid;font-weight:600}
+.risk.low{color:var(--green);border-color:var(--green)}.risk.med{color:var(--orange);border-color:var(--orange)}.risk.high{color:var(--red);border-color:var(--red)}
+.risk i{width:10px;height:10px;border-radius:50%;background:currentColor;display:inline-block}
+.tier{border:1px solid var(--line);background:var(--card2);padding:14px;margin-bottom:8px;cursor:pointer;display:flex;gap:14px;align-items:center}
+.tier.sel{border-color:var(--red);}.tier.t2.sel,.tier.t3.sel{border-color:var(--gold)}.tier.t4.sel,.tier.t5.sel{border-color:#aaa}
+.bars{display:flex;gap:3px;align-items:flex-end;height:26px}.bars s{width:5px;background:#3a3a3f;display:block}.bars s.on{background:var(--gold)}
+.tag{border:1px solid var(--line);padding:1px 7px;font-size:11px;margin-left:6px;font-family:'JetBrains Mono',monospace}
+.gold{background:linear-gradient(135deg,#f0d27a,#b8923f);color:#1a1405;padding:3px 10px;border-radius:12px;font-weight:600;font-size:13px;margin-left:8px;display:inline-block}
+.prov{border:1px solid var(--line);background:var(--card2);padding:14px;margin-bottom:10px}
+.prov.sel{border-color:var(--gold)}
+.mut{color:var(--mut)}.ok{color:var(--green)}.warn{color:var(--orange)}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;font-size:14px}th{color:var(--gold);font-weight:500}
+.drop{border:1px dashed var(--gold2);padding:22px;text-align:center;color:var(--gold);cursor:pointer;background:#120f06}
+.chip{display:inline-block;background:#1d180a;border:1px solid var(--gold2);color:var(--gold);padding:4px 10px;margin:4px 6px 0 0;font-size:13px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0c0c0e;border-top:1px solid var(--line);display:flex;justify-content:center;gap:90px;padding:10px}
+.nav div{text-align:center;color:var(--mut)}.nav .on{color:var(--gold)}
+.screen{display:none}.screen.on{display:block}
+.toast{position:fixed;top:60px;right:16px;background:#1d180a;border:1px solid var(--gold);padding:12px 16px;max-width:320px;display:none;z-index:30}
+.msg{padding:10px 12px;margin:8px 0;max-width:85%}.msg.g{background:#1d180a;border:1px solid var(--gold2)}.msg.me{background:#202026;margin-left:auto}
+.total td{font-size:17px}
+.note{border-left:3px solid var(--gold2);padding:6px 12px;color:var(--mut);margin:10px 0;font-size:14px}
+.sw{display:flex;align-items:center;gap:10px;cursor:pointer}.sw span.k{width:38px;height:20px;border-radius:12px;background:#333;position:relative;display:inline-block}.sw span.k:after{content:'';position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#aaa}.sw.on span.k{background:var(--gold2)}.sw.on span.k:after{left:20px;background:#111}
+.pcard{border:1px solid var(--gold);background:#17130a;padding:14px;margin-top:12px}
+.pcard .big{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--gold)}
+.devnote{border:1px dashed #5a4a20;background:#0f0d07;color:#bdb08a;padding:8px 10px;margin-top:10px;font-size:13px}
+.devnote b{color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+</style></head><body>
+<div class="demo"><b class="mono" style="color:var(--gold)">Clickable model - demo data</b>
+<span>Risk badge: <select id="dRisk" onchange="setRisk(this.value)"><option value="low">Low</option><option value="med" selected>Medium</option><option value="high">High</option></select></span>
+<span>Insurance quote state: <select id="dQuote" onchange="Q=this.value"><option value="instant">Instant quote</option><option value="range">Floating range</option><option value="contact">Gallagher will contact you</option></select></span>
+<span class="mut">Prices, providers and policies are placeholders.</span></div>
+<div class="top"><div><span class="logo">SHADOW</span><span class="mono pill">On demand</span></div><div class="mono" style="border:1px solid var(--line);padding:8px 12px;color:var(--gold)">Consumer - John Doe</div></div>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+<div class="banner"><span>Turn on two-factor authentication so a stolen password alone can't reach your account, dispatch operators, move money, or open protectee and safety data.</span><button class="btn sm">Enable 2FA</button></div>
+<div class="row" style="margin-bottom:10px"><div class="seg"><span class="b sel" id="tabS" onclick="setPol(false)">Single detail</span><span class="b">Packages</span><span class="b" id="tabP" onclick="setPol(true)">Police paid detail</span></div></div>
+<div class="steps" id="steps"></div>
+<div class="bar" id="sumbar"><span class="mono" id="sumL">Tier 2 - Senior Operator - 8H</span><span class="mono" style="color:var(--gold)" id="sumR">$105/hr - est $840</span></div>
+
+<!-- 1 -->
+<div class="screen on" id="s1"><div class="card"><div class="mono" style="color:var(--gold)">New request</div><h1>What do you need to secure?</h1>
+<div class="bub" id="cats"></div>
+<div id="otherBox" style="display:none"><label class="mono">Describe what you need</label><textarea rows="3" placeholder="Tell us what you need to secure"></textarea></div>
+<label class="mono">Who needs protection?</label>
+<div class="note">Add who you're protecting: the dossier gives your assigned Shadow the photo, vehicle, and contacts they need.<br><span class="mono" style="color:var(--gold)">It's me: use my profile -&gt; &nbsp; Add a person -&gt;</span></div></div>
+<div class="row"><span></span><button class="btn" id="n1" onclick="go(2)" disabled>Continue</button></div></div>
+
+<!-- 2 -->
+<div class="screen" id="s2"><div class="card"><div class="mono" style="color:var(--gold)">New request</div><h1>Where and when?</h1>
+<div class="grid"><div><label class="mono">City</label><input type="text" id="city" placeholder="City"></div><div><label class="mono">State</label><input type="text" id="state" placeholder="State"></div></div>
+<label class="mono">Event address</label><input type="text" id="addr" placeholder="Start typing an address...">
+<div class="seg" style="margin-top:8px" id="samples"></div><div id="geoMsg" class="mut" style="margin-top:6px;font-size:13px"></div><div id="precinctBox" style="display:none"></div><div id="riskRow" style="display:none;margin-top:12px" class="row"><span class="mono">Location risk</span><span id="riskBadge"></span></div>
+<div class="grid3"><div><label class="mono">Date</label><input type="date" id="date" value="2027-01-16"></div><div><label class="mono">Start</label><input type="time" id="start" value="21:00"></div><div><label class="mono">Hours</label><input type="number" id="hours" value="8" min="1" oninput="upd()"></div></div>
+<div class="grid"><div><label class="mono">Expected attendees</label><input type="number" id="att" value="150"></div><div><label class="mono">Will alcohol be served?</label><div class="seg" id="alc"><span class="b sel" data-v="Y">Yes</span><span class="b" data-v="N">No</span></div></div></div>
+<label class="mono">Security type requested</label><div class="seg" id="armed"><span class="b" data-v="Armed">Armed</span><span class="b sel" data-v="Unarmed">Unarmed</span><span class="b" data-v="Both">Both</span></div>
+<label class="mono">NYPD officers</label><div class="sw" id="polSw" onclick="setPol(!POL)"><span class="k"></span><span>Request NYPD officers (police paid detail)</span></div><label class="mono">Additional insured</label>
+<div class="sw" id="aiSw" onclick="toggleAI()"><span class="k"></span><span>Name my organization as additional insured</span></div>
+<div id="aiBox" style="display:none"><div class="grid"><div><label class="mono">Legal name</label><input type="text" id="aiName" value="Harbor Event Hall LLC"></div><div><label class="mono">Address</label><input type="text" id="aiAddr" value="120 Pier St, New York, NY"></div></div></div>
+</div>
+<div class="row"><button class="btn ghost" onclick="go(1)">&larr; Back</button><button class="btn" id="n2" onclick="go(3)" disabled>Continue</button></div><div class="mono mut" style="text-align:right;margin-top:6px" id="n2h">Add an address to continue.</div></div>
+
+<!-- 3 -->
+<div class="screen" id="s3"><div class="card"><div class="mono" style="color:var(--gold)">New request</div><h1>Choose your protection level.</h1>
+<div class="mono mut">Higher levels bring more vetting, training and capability. Tiers 4 and 5 lower the risk score sent to the insurer.</div>
+<div id="tiers" style="margin-top:12px"></div></div>
+<div class="card"><div class="mono" style="color:var(--gold)">Who protects you</div>
+<div class="seg" style="margin:10px 0"><span class="b sel" data-m="ind" onclick="setMode(this)">Individual guards</span><span class="b" data-m="co" onclick="setMode(this)">Security company</span><span class="b" data-m="auto" onclick="setMode(this)">Auto-select for me</span></div>
+<div class="seg" style="margin-bottom:10px"><span class="b" id="fLE" onclick="this.classList.toggle('sel');lp()">Retired law enforcement</span><span class="b" id="fCE" onclick="this.classList.toggle('sel');lp()">Current law enforcement</span><span class="b" id="fFI" onclick="this.classList.toggle('sel');lp()"><span style="color:var(--gold)">&#9679;</span> Fully insured only</span></div>
+<div id="plist"></div></div>
+<div class="row"><button class="btn ghost" onclick="go(2)">&larr; Back</button><button class="btn" id="n3" onclick="go(5)" disabled>Continue to insurance</button></div></div>
+
+<!-- 4 profile -->
+<div class="screen" id="s4"><div class="card" id="profile"></div><div class="row"><button class="btn ghost" onclick="go(3)">&larr; Back to results</button><button class="btn" onclick="pickCurrent()">Select this provider</button></div></div>
+
+<!-- 5 insurance 1 -->
+<div class="screen" id="s5"><div class="card"><div class="mono" style="color:var(--gold)">Insurance - 1 of 3</div><h1>Your insurance.</h1>
+<h3>Do you have a current policy?</h3><div class="seg" id="cur"><span class="b" data-v="Y">Yes</span><span class="b" data-v="N">No</span></div>
+<div id="curY" style="display:none"><div class="drop" onclick="addFile('cur','current-policy.pdf')">+ Upload current policy</div><div id="curF"></div></div>
+<div id="pastQ" style="display:none;margin-top:14px"><h3>Have you had a policy in the past year?</h3><div class="seg" id="past"><span class="b" data-v="Y">Yes</span><span class="b" data-v="N">No</span></div></div>
+<div id="pastY" style="display:none"><div class="grid" style="margin-top:10px"><div class="drop" onclick="addFile('pastP','past-policy.pdf')">+ Upload past policy</div><div class="drop" onclick="addFile('pastL','loss-run-report.pdf')">+ Upload loss run report</div></div><div id="pastF"></div></div>
+<div class="note">Your documents are sent securely to Gallagher for review. Shadow does not evaluate your policy.</div></div>
+<div class="row"><button class="btn ghost" onclick="go(3)">&larr; Back</button><button class="btn" id="n5" onclick="go(6)" disabled>Continue</button></div></div>
+
+<!-- 6 coverage -->
+<div class="screen" id="s6"><div class="card"><div class="mono" style="color:var(--gold)">Insurance - 2 of 3</div><h1>Your coverage.</h1>
+<div class="row"><span class="mono">Location risk sent to Gallagher</span><span id="riskBadge2"></span></div>
+<h3 style="margin-top:16px">Included automatically with your booking</h3><div id="incl"></div>
+<h3 style="margin-top:16px">Not covered</h3><div class="mut" id="excl">Liquor liability for events without it, motor vehicles, traffic control, and punitive damages are not part of the standard package. Gallagher can quote them separately.</div>
+<h3 style="margin-top:16px">Additional insured</h3><div id="aiStatus"></div></div>
+<div class="row"><button class="btn ghost" onclick="go(5)">&larr; Back</button><button class="btn" onclick="go(7)">Get my quote</button></div></div>
+
+<!-- 7 quote -->
+<div class="screen" id="s7"><div class="card"><div class="mono" style="color:var(--gold)">Insurance - 3 of 3</div><h1>Your quote.</h1><div id="quoteBox"></div></div>
+<div class="row"><button class="btn ghost" onclick="go(6)">&larr; Back</button><button class="btn" id="n7" onclick="go(8)" disabled>Continue to review</button></div></div>
+
+<!-- 8 review -->
+<div class="screen" id="s8"><div class="card"><div class="mono" style="color:var(--gold)">Review</div><h1>Review and sign.</h1><div id="rev"></div>
+<label class="mono">Service contract</label><div class="note">Includes additional insured clause. This must be signed before the event for the endorsement to apply.</div>
+<input type="text" id="sig" placeholder="Type your full name to sign" oninput="chk8()"><label class="sw" style="margin-top:12px"><input type="checkbox" id="agree" onchange="chk8()"> I agree to the service contract and the insurance terms.</label></div>
+<div class="row"><button class="btn ghost" onclick="go(7)">&larr; Back</button><button class="btn" id="n8" onclick="go(9)" disabled>Continue to checkout</button></div></div>
+
+<!-- 9 checkout -->
+<div class="screen" id="s9"><div class="card"><div class="mono" style="color:var(--gold)">Checkout</div><h1>Confirm and pay.</h1><div id="co"></div>
+<div class="note">Guard or company payout and Shadow fee go to Shadow. The insurance premium is paid directly to the insurance company. Guard payouts are held until the policy binds.</div>
+<label class="mono">Payment method</label><div class="prov">Visa ending 4242 <span class="tag">Default</span></div></div>
+<div class="row"><button class="btn ghost" onclick="go(8)">&larr; Back</button><button class="btn" onclick="pay()">Pay now</button></div></div>
+
+<!-- 10 confirm -->
+<div class="screen" id="s10"><div class="card"><div class="mono ok">Booking confirmed</div><h1>You're covered.</h1><div id="conf"></div></div>
+<div class="row"><button class="btn ghost" onclick="location.reload()">Start over</button><span></span></div></div>
+</div>
+<div class="nav"><div class="on"><div style="font-size:20px">+</div><div class="mono">Request</div></div><div><div style="font-size:20px">&#9786;</div><div class="mono">Account</div></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const CATS=['Event Space','Personal Security Detail','Festival Security','Sporting Event','Bar / Restaurant','Workplace','Retail','Construction Site','Other'];
+const PKG={'Event Space':['General liability ($1M / $2M)','Additional insured: venue or property owner','Event equipment and staging','Medical payments','Workers\' compensation for staff'],
+'Personal Security Detail':['General liability','Professional liability for the guard','Non-owned auto','Medical payments'],
+'Festival Security':['General liability ($1M / $2M)','Attendance-based rating','Vendor additional insureds','Medical payments','Event cancellation (optional)'],
+'Sporting Event':['General liability ($1M / $2M)','Participant and spectator medical payments','Vendor additional insureds','Event equipment'],
+'Bar / Restaurant':['General liability','Assault and battery coverage','Food spoilage','Equipment breakdown'],
+'Workplace':['Computers and office equipment','Furniture and fixtures','Business interruption','Cyber liability','Workers\' compensation'],
+'Retail':['Inventory: clothing, textiles and miscellaneous goods','Theft','Business interruption','Glass breakage','General liability'],
+'Construction Site':['Builders\' risk for materials','Contractor\'s equipment','Site theft','Installation floater','General liability'],
+'Other':['Manual underwriting review: Gallagher will confirm coverage']};
+const TIERS=[{n:1,nm:'Shadow Elite',sub:'Presidential & Dignitary',r:145},{n:2,nm:'Senior Operator',sub:'Federal & SOF',r:105},{n:3,nm:'Field Operator',sub:'Law Enforcement & Military',r:75},{n:4,nm:'Support Operator',sub:'Security Industry',r:55},{n:5,nm:'Entry Operator',sub:'Entry-Level',r:35}];
+const PROV=[
+{id:1,type:'ind',nm:'M. Reyes',desc:'Retired NYPD - Armed - Tier 3',tier:3,le:'ret',r:79,gold:true,claims:0,rating:4.9,ai:true,arm:true},
+{id:2,type:'ind',nm:'D. Okafor',desc:'Current NYPD (off duty) - Armed - Tier 3',tier:3,le:'cur',r:82,gold:false,claims:1,rating:4.7,ai:true,arm:true,gap:'Assault and battery policy pending'},
+{id:3,type:'ind',nm:'T. Alvarez',desc:'Unarmed - Tier 4',tier:4,le:'none',r:56,gold:true,claims:0,rating:4.8,ai:true,arm:false},
+{id:4,type:'co',nm:'Sentinel Ridge Protective Group',desc:'Company - 42 officers - Tier 4',tier:4,le:'none',r:58,gold:true,claims:0,rating:4.9,ai:true,arm:true},
+{id:5,type:'co',nm:'Harbor Line Security',desc:'Company - 18 officers - Tier 3',tier:3,le:'ret',r:78,gold:false,claims:1,rating:4.6,ai:false,arm:true,gap:'Professional liability pending'},
+{id:7,type:'ind',nypd:true,nm:'Police Officer J. Rivera',desc:'Current NYPD (off duty) - Armed - Tier 3',tier:3,le:'cur',r:49,gold:true,claims:0,rating:4.9,ai:true,arm:true},
+{id:8,type:'ind',nypd:true,nm:'Lieutenant K. Brooks',desc:'Current NYPD (off duty) - Armed - Tier 2',tier:2,le:'cur',r:87,gold:true,claims:0,rating:4.8,ai:true,arm:true},
+{id:6,type:'co',nm:'Apex Guardian LLC',desc:'Company - 6 officers - Tier 5',tier:5,le:'none',r:38,gold:false,claims:0,rating:4.4,ai:true,arm:false,gap:'General liability only'}];
+let step=1,cat=null,risk='med',tier=2,mode='ind',sel=null,AI=false,Q='instant',quoteOK=false,files={},curA=null,pastA=null;
+const STEPN=['What & who','Where & when','Level & dispatch','Insurance','Review & pay'];
+function stepOf(s){return s<=1?1:s==2?2:s<=4?3:s<=7?4:5}
+function renderSteps(s){let a=stepOf(s);$('steps').innerHTML=STEPN.map((n,i)=>`<span class="st ${i+1==a?'on':i+1<a?'done':''}"><b>${i+1<a?'&#10003;':i+1}</b>${n}</span>${i<4?'<span class="mut">&mdash;</span>':''}`).join('')}
+function go(n){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s'+n).classList.add('on');renderSteps(n);
+ $('sumbar').style.display=(n>=10)?'none':'flex';if(n==3)lp();if(n==6)cov();if(n==7)quote();if(n==8)review();if(n==9)checkout();if(n==10)confirmS();upd();window.scrollTo(0,0)}
+function riskHTML(){const m={low:['Low risk','low'],med:['Medium risk','med'],high:['High risk','high']}[risk];return `<span class="risk ${m[1]}"><i></i>${m[0]}</span>`}
+function setRisk(v){risk=v;paintRisk()}function paintRisk(){if($('riskBadge'))$('riskBadge').innerHTML=riskHTML();if($('riskBadge2'))$('riskBadge2').innerHTML=riskHTML()}
+
+const PRECS=[[1, "1st Precinct", "Manhattan", "16 Ericsson Place", "212-334-0611", 40.72, -74.0067], [5, "5th Precinct", "Manhattan", "19 Elizabeth Street", "212-334-0711", 40.7157, -73.9976], [6, "6th Precinct", "Manhattan", "233 West 10 Street", "212-741-4811", 40.7342, -74.0043], [7, "7th Precinct", "Manhattan", "19 1/2 Pitt Street", "212-477-7311", 40.7164, -73.9835], [9, "9th Precinct", "Manhattan", "321 East 5 Street", "212-477-7811", 40.7257, -73.9874], [10, "10th Precinct", "Manhattan", "230 West 20th Street", "212-741-8211", 40.7436, -74.0003], [13, "13th Precinct", "Manhattan", "230 East 21st Street", "212-477-7411", 40.7371, -73.9826], [14, "Midtown South Precinct", "Manhattan", "357 West 35th Street", "212-239-9811", 40.7541, -73.9948], [17, "17th Precinct", "Manhattan", "167 East 51st Street", "212-826-3211", 40.7556, -73.9702], [18, "Midtown North Precinct", "Manhattan", "306 West 54th Street", "212-767-8400", 40.7655, -73.9852], [19, "19th Precinct", "Manhattan", "153 East 67th Street", "212-452-0600", 40.7655, -73.9638], [20, "20th Precinct", "Manhattan", "120 West 82nd Street", "212-580-6411", 40.7849, -73.9759], [22, "Central Park Precinct", "Manhattan", "86th St & Transverse Road", "212-570-4820", 40.784, -73.9647], [23, "23rd Precinct", "Manhattan", "164 East 102nd Street", "212-860-6411", 40.7915, -73.9453], [24, "24th Precinct", "Manhattan", "151 West 100th Street", "212-678-1811", 40.7955, -73.9672], [25, "25th Precinct", "Manhattan", "120 East 119th Street", "212-860-6511", 40.8, -73.9395], [26, "26th Precinct", "Manhattan", "520 West 126th Street", "212-678-1311", 40.8142, -73.9568], [28, "28th Precinct", "Manhattan", "2271-89 8th Avenue", "212-678-1611", 40.8091, -73.9486], [30, "30th Precinct", "Manhattan", "451 West 151st Street", "212-690-8811", 40.8267, -73.9449], [32, "32nd Precinct", "Manhattan", "250 West 135th Street", "212-690-6311", 40.8159, -73.9457], [33, "33rd Precinct", "Manhattan", "2207 Amsterdam Avenue", "212-927-3200", 40.8404, -73.9392], [34, "34th Precinct", "Manhattan", "4295 Broadway", "212-927-9711", 40.8512, -73.9376], [40, "40th Precinct", "Bronx", "567 E 149th Street", "718-402-2270", 40.815, -73.9165], [41, "41st Precinct", "Bronx", "1035 Longwood Avenue", "718-542-4771", 40.819, -73.892], [42, "42nd Precinct", "Bronx", "830 Washington Avenue", "718-402-3887", 40.83, -73.907], [43, "43rd Precinct", "Bronx", "900 Fteley Avenue", "718-542-0888", 40.83, -73.866], [44, "44th Precinct", "Bronx", "2 East 169th Street", "718-590-5511", 40.8383, -73.924], [45, "45th Precinct", "Bronx", "2877 Barkley Avenue", "718-822-5411", 40.824, -73.82], [46, "46th Precinct", "Bronx", "2120 Ryer Avenue", "718-220-5211", 40.854, -73.9], [47, "47th Precinct", "Bronx", "4111 Laconia Avenue", "718-920-1211", 40.895, -73.845], [48, "48th Precinct", "Bronx", "450 Cross Bronx Expressway", "718-299-3900", 40.847, -73.886], [49, "49th Precinct", "Bronx", "2121 Eastchester Road", "718-918-2000", 40.858, -73.851], [50, "50th Precinct", "Bronx", "3450 Kingsbridge Avenue", "718-543-5700", 40.883, -73.906], [52, "52nd Precinct", "Bronx", "3016 Webster Avenue", "718-220-5811", 40.87, -73.883], [60, "60th Precinct", "Brooklyn", "2951 West 8th Street", "718-946-3311", 40.575, -73.983], [61, "61st Precinct", "Brooklyn", "2575 Coney Island Avenue", "718-627-6611", 40.597, -73.957], [62, "62nd Precinct", "Brooklyn", "1925 Bath Avenue", "718-236-2611", 40.605, -74.0], [63, "63rd Precinct", "Brooklyn", "1844 Brooklyn Avenue", "718-258-4411", 40.615, -73.936], [66, "66th Precinct", "Brooklyn", "5822 16th Avenue", "718-851-5611", 40.628, -73.989], [67, "67th Precinct", "Brooklyn", "2820 Snyder Avenue", "718-287-3211", 40.642, -73.946], [68, "68th Precinct", "Brooklyn", "333 65th Street", "718-439-4211", 40.636, -74.027], [69, "69th Precinct", "Brooklyn", "9720 Foster Avenue", "718-257-6211", 40.634, -73.904], [70, "70th Precinct", "Brooklyn", "154 Lawrence Avenue", "718-851-5511", 40.633, -73.973], [71, "71st Precinct", "Brooklyn", "421 Empire Boulevard", "718-735-0511", 40.663, -73.953], [72, "72nd Precinct", "Brooklyn", "830 4th Avenue", "718-965-6311", 40.656, -74.003], [73, "73rd Precinct", "Brooklyn", "1470 East New York Avenue", "718-495-5411", 40.669, -73.914], [75, "75th Precinct", "Brooklyn", "1000 Sutter Avenue", "718-827-3511", 40.668, -73.885], [76, "76th Precinct", "Brooklyn", "191 Union Street", "718-834-3211", 40.683, -74.0], [77, "77th Precinct", "Brooklyn", "127 Utica Avenue", "718-735-0611", 40.675, -73.931], [78, "78th Precinct", "Brooklyn", "65 6th Avenue", "718-636-6411", 40.678, -73.976], [79, "79th Precinct", "Brooklyn", "263 Tompkins Avenue", "718-636-6611", 40.693, -73.942], [81, "81st Precinct", "Brooklyn", "30 Ralph Avenue", "718-574-0411", 40.684, -73.923], [83, "83rd Precinct", "Brooklyn", "480 Knickerbocker Avenue", "718-574-1605", 40.7, -73.919], [84, "84th Precinct", "Brooklyn", "301 Gold Street", "718-875-6811", 40.696, -73.983], [88, "88th Precinct", "Brooklyn", "298 Classon Avenue", "718-636-6511", 40.688, -73.96], [90, "90th Precinct", "Brooklyn", "211 Union Avenue", "718-963-5311", 40.71, -73.95], [94, "94th Precinct", "Brooklyn", "100 Meserole Avenue", "718-383-3879", 40.727, -73.951], [100, "100th Precinct", "Queens", "92-24 Rockaway Beach Boulevard", "718-318-4200", 40.587, -73.816], [101, "101st Precinct", "Queens", "16-12 Mott Avenue", "718-868-3400", 40.603, -73.749], [102, "102nd Precinct", "Queens", "87-34 118th Street", "718-805-3200", 40.698, -73.831], [103, "103rd Precinct", "Queens", "168-02 P.O Edward Byrne Ave.", "718-657-8181", 40.708, -73.794], [104, "104th Precinct", "Queens", "64-2 Catalpa Avenue", "718-386-3004", 40.702, -73.901], [105, "105th Precinct", "Queens", "92-08 222nd Street", "718-776-9090", 40.733, -73.736], [106, "106th Precinct", "Queens", "103-53 101st Street", "718-845-2211", 40.68, -73.845], [107, "107th Precinct", "Queens", "71-01 Parsons Boulevard", "718-969-5100", 40.726, -73.816], [108, "108th Precinct", "Queens", "5-47 50th Avenue", "718-784-5411", 40.743, -73.953], [109, "109th Precinct", "Queens", "37-05 Union Street", "718-321-2250", 40.764, -73.83], [110, "110th Precinct", "Queens", "94-41 43rd Avenue", "718-476-9311", 40.743, -73.878], [111, "111th Precinct", "Queens", "45-06 215th Street", "718-279-5200", 40.757, -73.762], [112, "112th Precinct", "Queens", "68-40 Austin Street", "718-520-9311", 40.721, -73.845], [113, "113th Precinct", "Queens", "167-02 Baisley Boulevard", "718-712-7733", 40.687, -73.785], [114, "114th Precinct", "Queens", "34-16 Astoria Boulevard", "718-626-9311", 40.77, -73.917], [115, "115th Precinct", "Queens", "92-15 Northern Boulevard", "718-533-2002", 40.756, -73.873], [116, "116th Precinct", "Queens", "244-04 North Conduit Avenue", "718-610-4500", 40.662, -73.747], [120, "120th Precinct", "Staten Island", "78 Richmond Terrace", "718-876-8500", 40.642, -74.078], [121, "121st Precinct", "Staten Island", "970 Richmond Avenue", "718-697-8700", 40.612, -74.156], [122, "122nd Precinct", "Staten Island", "2320 Hylan Boulevard", "718-667-2211", 40.575, -74.098], [123, "123rd Precinct", "Staten Island", "116 Main Street", "718-948-9311", 40.512, -74.243]];
+const SAMPLES=[{n:'Midtown Manhattan',a:'30 Rockefeller Plaza, New York, NY 10112',lat:40.7587,lng:-73.9787,c:'New York',s:'NY'},{n:'Brooklyn',a:'1 MetroTech Center, Brooklyn, NY 11201',lat:40.6935,lng:-73.9866,c:'Brooklyn',s:'NY'},{n:'Staten Island',a:'1 Bay St, Staten Island, NY 10301',lat:40.6437,lng:-74.0735,c:'Staten Island',s:'NY'},{n:'Outside NYC (Newark)',a:'1 Gateway Center, Newark, NJ 07102',lat:40.7347,lng:-74.1707,c:'Newark',s:'NJ',out:true}];
+let POL=false,PREC=null,LOC=null,POLYS=null,POLYTRIED=false;
+$('samples').innerHTML='<span class="mono mut" style="align-self:center">Sample:</span>'+SAMPLES.map((s,i)=>`<span class="b" style="padding:5px 12px;font-size:13px" onclick="sampleAddr(${i})">${s.n}</span>`).join('');
+function setPol(v){POL=v;$('tabP').classList.toggle('sel',v);$('tabS').classList.toggle('sel',!v);$('polSw').classList.toggle('on',v);resolvePrec();if($('s3').classList.contains('on'))lp()}
+function hav(a,b,c,d){const R=6371,t=x=>x*Math.PI/180,dl=t(c-a),dn=t(d-b);const x=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function inRing(pt,ring){let ins=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];if(((yi>pt[1])!=(yj>pt[1]))&&(pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi))ins=!ins}return ins}
+function inGeom(pt,g){const polys=g.type=='Polygon'?[g.coordinates]:g.coordinates;return polys.some(p=>inRing(pt,p[0])&&!p.slice(1).some(h=>inRing(pt,h)))}
+async function loadPolys(){if(POLYTRIED)return POLYS;POLYTRIED=true;try{const r=await fetch('https://data.cityofnewyork.us/resource/y76i-bdw7.geojson?$limit=100');const j=await r.json();POLYS=j.features&&j.features.length?j.features:null}catch(e){POLYS=null}return POLYS}
+function nearest(lat,lng){let b=null,bd=1e9;PRECS.forEach(p=>{const d=hav(lat,lng,p[5],p[6]);if(d<bd){bd=d;b=p}});return {p:b,d:bd}}
+async function resolvePrec(){PREC=null;const box=$('precinctBox');if(!POL){box.style.display='none';return}
+ if(!LOC){box.style.display='block';box.innerHTML='<div class="pcard"><div class="mono" style="color:var(--gold)">NYPD paid detail</div>Enter an address to see which precinct officers will come from.</div>';return}
+ if(LOC.out){box.style.display='block';box.innerHTML='<div class="pcard"><div class="mono warn">Outside New York City</div>NYPD paid detail is available only for addresses inside the five boroughs. Choose a private security provider instead.</div>';return}
+ box.style.display='block';box.innerHTML='<div class="pcard mut">Finding precinct...</div>';
+ let method='Nearest-station estimate (demo)',p=null;const polys=await loadPolys();
+ if(polys){const f=polys.find(f=>f.geometry&&inGeom([LOC.lng,LOC.lat],f.geometry));if(f){const n=+(f.properties.precinct);p=PRECS.find(x=>x[0]==n);method='Precinct boundary match (NYC DCP data)'}}
+ if(!p){p=nearest(LOC.lat,LOC.lng).p}
+ PREC={num:p[0],name:p[1],boro:p[2],addr:p[3],phone:p[4],method};
+ box.innerHTML=`<div class="pcard"><div class="mono" style="color:var(--gold)">Officers will come from</div><div class="big">${PREC.name}</div><div>${PREC.addr}, ${PREC.boro} - ${PREC.phone}</div><div class="mut" style="margin-top:6px;font-size:13px">${method}. Final assignment is made by the NYPD Paid Detail Unit.</div></div><div class="devnote"><b>Dev note</b><br>Production: geocode the address (NYC GeoSearch), then run a point-in-polygon check against the DCP Police Precincts boundaries (dataset y76i-bdw7). Show the precinct only when the address is inside NYC and the NYPD toggle is on. A nearest-station match is only a fallback and can be wrong near precinct borders.</div>`;
+ if($('s3').classList.contains('on'))lp()}
+function setAddr(s){LOC=s;$('addr').value=s.a||$('addr').value;$('city').value=s.c||$('city').value;$('state').value=s.s||$('state').value;$('riskRow').style.display='flex';paintRisk();$('n2').disabled=false;$('n2h').style.display='none';resolvePrec()}
+function sampleAddr(i){setAddr(SAMPLES[i]);$('geoMsg').textContent=''}
+let gt=null;
+$('addr').addEventListener('input',e=>{const v=e.target.value;if(v.length>6){$('riskRow').style.display='flex';paintRisk();$('n2').disabled=false;$('n2h').style.display='none'}
+ clearTimeout(gt);if(v.length<6)return;gt=setTimeout(async()=>{try{const r=await fetch('https://geosearch.planninglabs.nyc/v2/search?size=1&text='+encodeURIComponent(v));const j=await r.json();const f=j.features&&j.features[0];if(f){const pr=f.properties;LOC={lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0],a:v};$('city').value=pr.borough||'New York';$('state').value='NY';$('geoMsg').textContent='Matched: '+pr.label;resolvePrec()}else{LOC=null;$('geoMsg').textContent='Not an NYC address. NYPD paid detail is available only in New York City.';if(POL){LOC={out:true};resolvePrec()}}}catch(err){$('geoMsg').textContent='Live address lookup is unavailable here. Use a sample address.'}},600)});
+$('cats').innerHTML=CATS.map(c=>`<span class="b" onclick="pickCat(this,'${c}')">${c}</span>`).join('');
+function pickCat(el,c){cat=c;document.querySelectorAll('#cats .b').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');$('otherBox').style.display=c=='Other'?'block':'none';$('n1').disabled=false}
+function seg(id,cb){document.querySelectorAll('#'+id+' .b').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' .b').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');cb&&cb(b.dataset.v)})}
+seg('alc');seg('armed');
+function toggleAI(){AI=!AI;$('aiSw').classList.toggle('on',AI);$('aiBox').style.display=AI?'block':'none'}
+function renderTiers(){$('tiers').innerHTML=TIERS.map(t=>`<div class="tier t${t.n} ${t.n==tier?'sel':''}" onclick="setTier(${t.n})"><div class="bars">${[1,2,3,4,5].map(i=>`<s class="${i>t.n-0&&false?'':(6-t.n>=i?'on':'')}" style="height:${6+i*4}px"></s>`).join('')}</div><div style="flex:1"><div style="font-size:18px;font-weight:600">${t.nm.toUpperCase()}<span class="tag">TIER ${t.n}</span>${t.n==1?'<span class="tag" style="color:var(--red);border-color:var(--red)">MOST PROTECTION</span>':''}${t.n>=4?'<span class="tag" style="color:var(--green);border-color:var(--green)">LOWERS RISK</span>':''}</div><div class="mut">${t.sub} - from $${t.r}/hr</div></div></div>`).join('')}
+function setTier(n){tier=n;renderTiers();lp();upd()}
+function T(){return TIERS[tier-1]}
+function hrs(){return Math.max(1,+($('hours').value||8))}
+function rate(){return sel?sel.r:T().r}
+function upd(){$('sumL').textContent=`Tier ${T().n} - ${T().nm} - ${hrs()}H`;$('sumR').textContent=`$${rate()}/hr - est $${rate()*hrs()}`}
+function setMode(el){mode=el.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');lp()}
+function lp(){if(!$('plist'))return;sel=sel&&sel.keep?sel:null;$('n3').disabled=true;
+ if(mode=='auto'&&!POL){const p=PROV.filter(x=>x.type=='co'&&x.gold)[0];$('plist').innerHTML=`<div class="prov sel"><div class="mono ok">Shadow matched you</div><h3>${p.nm}${p.gold?'<span class="gold">Fully insured</span>':''}</h3><div class="mut">Matched on rating ${p.rating}, capability, availability, time on platform, and insurance fit. Additional insured available.</div><div class="row" style="margin-top:10px"><span>$${p.r}/hr</span><span><button class="btn sm ghost" onclick="view(${p.id})">View profile</button> <button class="btn sm" onclick="choose(${p.id})">Confirm match</button></span></div></div>`;return}
+ let list=POL?PROV.filter(p=>p.nypd):PROV.filter(p=>p.type==mode&&!p.nypd);const le=[$('fLE').classList.contains('sel'),$('fCE').classList.contains('sel')];
+ if(le[0]&&!le[1])list=list.filter(p=>p.le=='ret');if(le[1]&&!le[0])list=list.filter(p=>p.le=='cur');if(le[0]&&le[1])list=list.filter(p=>p.le!='none');
+ if($('fFI').classList.contains('sel'))list=list.filter(p=>p.gold);
+ const armedSel=document.querySelector('#armed .sel').dataset.v;if(armedSel!='Unarmed')list=list.filter(p=>p.arm);
+ list=list.filter(p=>p.tier>=1);
+ const pb=POL?`<div class="pcard" style="margin:0 0 10px"><div class="mono" style="color:var(--gold)">NYPD paid detail</div>${PREC?`Officers are dispatched from the <b>${PREC.name}</b> (${PREC.addr}, ${PREC.boro}). `:'Enter an NYC address to see the dispatch precinct. '}<span class="mut">Final assignment is made by the NYPD Paid Detail Unit.</span></div>`:'';
+ $('plist').innerHTML=pb+(list.length?list.map(p=>`<div class="prov ${sel&&sel.id==p.id?'sel':''}"><div class="row"><div><h3>${p.nm}${p.gold?'<span class="gold">&#9679; Fully insured</span>':''}</h3><div class="mut">${p.desc}</div><div class="mut">Rating ${p.rating} - ${p.claims==0?'0 claims':p.claims+' claim on record'}${p.gap?' - <span class="warn">'+p.gap+'</span>':''}</div></div><div style="text-align:right"><div style="font-size:20px;color:var(--gold)">$${p.r}/hr</div><button class="btn sm ghost" onclick="view(${p.id})">Profile</button> <button class="btn sm" onclick="choose(${p.id})">Select</button></div></div></div>`).join(''):'<div class="mut">No providers match these filters.</div>')}
+function choose(id){sel=Object.assign({},PROV.find(p=>p.id==id));sel.keep=true;tier=sel.tier;renderTiers();$('n3').disabled=false;upd();toast('Selected '+sel.nm);if(mode!='auto')lp2()}
+function lp2(){const k=sel;lp();sel=k;$('n3').disabled=false;document.querySelectorAll('#plist .prov').forEach(e=>{if(e.innerHTML.includes(k.nm))e.classList.add('sel')})}
+function pickCurrent(){choose(cur.id);go(3)}
+let cur=null;
+function view(id){cur=PROV.find(p=>p.id==id);const p=cur;const pol=[['General liability','$1M / $2M','Verified by Gallagher'],['Professional liability','$1M / $2M',p.gap&&p.gap.includes('Professional')?'Pending':'Verified by Gallagher'],['Assault and battery','Sub-limit per policy',p.gap&&p.gap.includes('Assault')?'Pending':'Verified by Gallagher'],['Armed guard',p.arm?'Included':'N/A',p.arm?'Verified by Gallagher':'N/A'],['Workers\' compensation (state)',p.type=='co'?'Statutory':'N/A',p.type=='co'?'Verified with state':'N/A']];
+ $('profile').innerHTML=`<div class="mono" style="color:var(--gold)">Provider profile</div><h1>${p.nm}${p.gold?'<span class="gold">&#9679; Fully insured</span>':''}</h1><div class="mut">${p.desc} - Rating ${p.rating} - $${p.r}/hr</div>
+ <h3 style="margin-top:16px">Policies</h3><table><tr><th>Coverage</th><th>Limit</th><th>Status</th><th>Claims</th></tr>${pol.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td class="${x[2].startsWith('Verified')?'ok':x[2]=='Pending'?'warn':'mut'}">${x[2]}</td><td>${x[2].startsWith('Verified')?(p.claims==0?'<span class="ok">0 claims</span>':p.claims+' on record'):'-'}</td></tr>`).join('')}</table>
+ <h3 style="margin-top:16px">Not covered</h3><div class="mut">Liquor liability, motor vehicles, traffic control (unless added)</div>
+ <h3 style="margin-top:16px">Additional insured</h3><div class="${p.ai?'ok':'warn'}">${p.ai?'Available. Issued by the insurance company after you sign.':'Not available on this provider\'s policy.'}</div>
+ <h3 style="margin-top:16px">Training and licenses</h3><div><span class="chip">State guard license - validated</span><span class="chip">Basic security training - validated</span>${p.arm?'<span class="chip">Armed qualification - validated</span>':''}</div>`;go(4)}
+function addFile(k,n){files[k]=n;const id=k.startsWith('past')?'pastF':'curF';const arr=k=='cur'?[files.cur]:[files.pastP,files.pastL];$(id).innerHTML=arr.filter(Boolean).map(f=>`<span class="chip">&#128206; ${f} - sent to Gallagher</span>`).join('');
+ if(k=='cur'||(files.pastP&&files.pastL))$('n5').disabled=false}
+seg('cur',v=>{curA=v;$('curY').style.display=v=='Y'?'block':'none';$('pastQ').style.display=v=='N'?'block':'none';$('pastY').style.display='none';$('n5').disabled=(v=='Y'&&!files.cur)||v=='N'&&true;if(v=='Y')$('n5').disabled=!files.cur});
+seg('past',v=>{pastA=v;$('pastY').style.display=v=='Y'?'block':'none';$('n5').disabled=v=='Y'?!(files.pastP&&files.pastL):false});
+function cov(){paintRisk();let items=(PKG[cat||'Event Space']||[]).slice();if(document.querySelector('#alc .sel').dataset.v=='Y')items.push('Liquor liability ($1M) and host liquor liability');const a=document.querySelector('#armed .sel').dataset.v;if(a!='Unarmed')items.push('Firearms and use-of-force endorsement');items.push('Certificate of insurance with event name and dates');
+ $('incl').innerHTML=items.map(i=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="ok">&#10003;</span> ${i}</div>`).join('');
+ $('aiStatus').innerHTML=!AI?'<span class="mut">Not requested.</span>':(sel&&!sel.ai)?'<span class="warn">Not available on your selected provider\'s policy. Go back to choose a different provider.</span>':`<span class="ok">Requested for ${$('aiName').value}.</span> <span class="mut">Issued by the insurance company after you sign the service contract.</span>`}
+function quote(){quoteOK=false;$('n7').disabled=true;const prem=Math.round(220+hrs()*12+(+$('att').value||0)*0.9+(risk=='high'?160:risk=='med'?60:0));
+ let h='';
+ if(Q=='instant'){h=`<div class="row"><div><div class="mono mut">Instant quote - Insurance by Gallagher</div><div class="serif" style="font-size:44px;color:var(--gold)">$${prem}</div><div class="mut">Event liability package</div></div><span class="risk low"><i></i>Approved</span></div><label class="sw" style="margin-top:14px"><input type="checkbox" onchange="qok(this.checked)"> I accept this quote.</label>`}
+ if(Q=='range'){h=`<div class="mono mut">Estimated range - final price confirmed before payment</div><div class="serif" style="font-size:44px;color:var(--gold)">$${prem} - $${prem+200}</div><div class="note">The final price will not exceed $${prem+200}, which is $200 above the base price. You must agree to the range to book.</div><label class="sw"><input type="checkbox" onchange="qok(this.checked)"> I agree to a final price within this range.</label>`}
+ if(Q=='contact'){h=`<div class="mono warn">Pending</div><div class="serif" style="font-size:30px">The insurance company will contact you shortly.</div><div class="mut">Gallagher can only reach you here, in the Shadow app.</div><div style="margin-top:12px"><div class="msg g"><div class="mono mut">Gallagher</div>Hello John, we need one detail about the venue's fire exits to finish your quote.</div><div class="msg me">Two exits, both marked and unlocked.</div></div><button class="btn sm" onclick="simReply()">Simulate Gallagher reply</button>`}
+ $('quoteBox').innerHTML=h+`<div class="note">Quote based on your event details, location risk, selected security level and provider coverage.</div>`;window._prem=prem}
+function qok(c){quoteOK=c;$('n7').disabled=!c}
+function simReply(){toast('Push: Your policy is ready for finalization.');Q='instant';$('dQuote').value='instant';quote()}
+function review(){const t=T();$('rev').innerHTML=`<table><tr><td class="mut">Request</td><td>${cat}</td></tr><tr><td class="mut">When</td><td>${$('date').value} at ${$('start').value}, ${hrs()} hours</td></tr><tr><td class="mut">Where</td><td>${$('addr').value}</td></tr><tr><td class="mut">Security</td><td>${document.querySelector('#armed .sel').dataset.v}, ${$('att').value} attendees, alcohol: ${document.querySelector('#alc .sel').dataset.v=='Y'?'yes':'no'}</td></tr>${POL&&PREC?`<tr><td class="mut">Dispatch precinct</td><td>${PREC.name} - ${PREC.addr}, ${PREC.boro}</td></tr>`:''}<tr><td class="mut">Provider</td><td>${sel?sel.nm:'Tier '+t.n}${sel&&sel.gold?'<span class="gold">Fully insured</span>':''}</td></tr><tr><td class="mut">Insurance</td><td>${Q=='range'?'$'+window._prem+' - $'+(window._prem+200):'$'+window._prem}${AI?' - additional insured requested':''}</td></tr></table>`}
+function chk8(){$('n8').disabled=!($('sig').value.trim().length>2&&$('agree').checked)}
+function checkout(){const g=rate()*hrs(),f=POL?Math.round(g*0.1):Math.round(g*0.1),mg=POL?5*hrs():0,p=window._prem+(Q=='range'?200:0);$('co').innerHTML=`<table><tr><td>Security service (${hrs()}h at $${rate()}/hr)</td><td style="text-align:right">$${g}</td></tr><tr><td>${POL?'NYPD administrative fee (10%)':'Shadow platform fee <span class="mut">(demo)</span>'}</td><td style="text-align:right">$${f}</td></tr>${POL?`<tr><td>Platform management fee <span class="mut">(demo, $5/hr)</span></td><td style="text-align:right">$${mg}</td></tr>`:''}<tr><td>Insurance premium <span class="mut">(paid to insurance company)</span></td><td style="text-align:right">$${p}${Q=='range'?' <span class="mut">max</span>':''}</td></tr><tr class="total"><td><b>Total</b></td><td style="text-align:right;color:var(--gold)"><b>$${g+f+mg+p}</b></td></tr></table>`}
+function pay(){go(10)}
+function confirmS(){$('conf').innerHTML=`<div class="row"><div>${sel?sel.nm:'Your Shadow provider'}<div class="mut">${$('date').value} - ${$('start').value} - ${hrs()}h${POL&&PREC?' - Dispatch: '+PREC.name:''}</div></div>${riskHTML()}</div>
+<h3 style="margin-top:16px">Documents</h3><span class="chip">&#128196; Certificate of insurance (PDF)</span>${AI?'<span class="chip">&#128196; Additional insured certificate (PDF)</span>':''}<span class="chip">&#128196; Signed service contract</span>
+<div class="note">Your policy is bound by the insurance company. Guard payout releases after binding.</div>`}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(window._t);window._t=setTimeout(()=>e.style.display='none',3200)}
+renderSteps(1);renderTiers();upd();
+</script></body></html>

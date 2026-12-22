@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHDW On Demand - Security Company Flow (Clickable Model)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Barlow+Condensed:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090a;--card:#131316;--card2:#18181c;--line:#2a2a2f;--gold:#d4af5a;--gold2:#b8923f;--txt:#f1ece0;--mut:#9b968b;--green:#5bbf7a;--orange:#e8913a;--red:#d9483b;--purple:#9b6bff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:'Barlow Condensed',Arial Narrow,sans-serif;font-size:15px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+.demo{background:#1b1405;border-bottom:1px solid var(--gold2);padding:8px 16px;font-size:13px;position:sticky;top:0;z-index:40;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold);letter-spacing:.3em}
+.pill{border:1px solid var(--gold2);color:var(--gold);padding:2px 8px;margin-left:10px}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 120px}
+.banner{border:1px solid #4a3d1c;background:#1a1608;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.agency{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--purple);padding:14px 16px;display:flex;gap:14px;align-items:center;margin-bottom:12px;position:relative}
+.crest{width:50px;height:50px;border:1px solid var(--purple);border-radius:8px;background:#1d1830;display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:24px}
+.btn{background:var(--gold);color:#111;border:0;padding:11px 20px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:500;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}.btn.gold-o{background:transparent;color:var(--gold);border:1px solid var(--gold2)}
+.btn.red{background:transparent;color:var(--red);border:1px solid var(--red)}.btn.sm{padding:7px 12px;font-size:11px}.btn:disabled{opacity:.4;cursor:not-allowed}
+.eyebrow{color:var(--gold)}h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:36px;margin:2px 0 12px}
+h3{font-family:'Cormorant Garamond',serif;font-size:22px;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);padding:18px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mut{color:var(--mut)}.ok{color:var(--green)}.warn{color:var(--orange)}.bad{color:var(--red)}
+.page{display:none}.page.on{display:block}
+.tile{background:var(--card);border:1px solid var(--line);padding:14px 16px}.tile .n{font-family:'Barlow Condensed';font-size:34px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.tag{border:1px solid var(--line);padding:2px 8px;font-size:12px;margin-right:6px;display:inline-block}
+.st{padding:3px 10px;border-radius:12px;border:1px solid;font-size:13px;display:inline-block}
+.st.g{color:var(--green);border-color:var(--green)}.st.o{color:var(--orange);border-color:var(--orange)}.st.r{color:var(--red);border-color:var(--red)}.st.m{color:var(--mut);border-color:var(--line)}
+.risk{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:20px;border:1px solid;font-weight:600}.risk i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.risk.low{color:var(--green)}.risk.med{color:var(--orange)}.risk.high{color:var(--red)}
+.job{background:var(--card2);border:1px solid var(--line);padding:16px;margin-bottom:12px}
+.job.acc{border-color:var(--green)}.job.dec{opacity:.55}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}.kv div span{display:block;color:var(--mut);font-size:12px}
+.aibox{border:1px solid var(--gold2);background:#17130a;padding:10px 12px;margin:10px 0}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;font-size:14px;vertical-align:top}th{color:var(--gold);font-weight:500;position:sticky;top:0;background:var(--card)}
+.scroll{max-height:360px;overflow:auto;border:1px solid var(--line)}
+.tabs{display:flex;gap:8px;margin:12px 0}.tab{border:1px solid var(--line);padding:9px 18px;cursor:pointer;background:var(--card2)}.tab.on{background:var(--gold);color:#111;border-color:var(--gold)}
+input[type=text],input[type=date],select.f,textarea{width:100%;background:#0e0e10;border:1px solid var(--line);color:var(--txt);padding:11px;font-family:inherit;font-size:15px}
+label.l{display:block;margin:10px 0 5px;color:var(--gold)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0c0c0e;border-top:1px solid var(--line);display:flex;gap:2px;overflow-x:auto;padding:6px 8px;z-index:30}
+.nav div{min-width:78px;text-align:center;padding:6px 6px 4px;color:var(--mut);cursor:pointer;border-top:2px solid transparent;font-size:11px;text-transform:uppercase;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.nav div.on{color:var(--gold);border-top-color:var(--gold)}.nav div b{display:block;font-size:17px;font-weight:400}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}.modal.on{display:flex}
+.mbox{background:var(--card);border:1px solid var(--gold2);max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:22px}
+.drawer{position:fixed;top:0;right:-440px;width:420px;max-width:100%;height:100%;background:#101013;border-left:1px solid var(--gold2);z-index:70;transition:right .25s;display:flex;flex-direction:column}
+.drawer.on{right:0}.dh{padding:14px 16px;border-bottom:1px solid var(--line)}.dm{flex:1;overflow:auto;padding:14px}.df{padding:12px;border-top:1px solid var(--line)}
+.msg{padding:9px 12px;margin:8px 0;max-width:88%;line-height:1.3}.msg.them{background:#202026}.msg.me{background:#1d180a;border:1px solid var(--gold2);margin-left:auto}.msg.sys{background:none;color:var(--mut);text-align:center;max-width:100%;font-size:13px}
+.toast{position:fixed;top:56px;right:16px;background:#1d180a;border:1px solid var(--gold);padding:12px 16px;max-width:340px;display:none;z-index:90}
+.devnote{border:1px dashed #5a4a20;background:#0f0d07;color:#bdb08a;padding:8px 10px;margin-top:10px;font-size:13px}.devnote b{color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.guard{display:flex;justify-content:space-between;gap:10px;padding:8px 6px;border-bottom:1px solid var(--line);align-items:center}.guard.dis{opacity:.45}
+.chip{display:inline-block;background:#1d180a;border:1px solid var(--gold2);color:var(--gold);padding:3px 10px;margin:3px 6px 0 0;font-size:13px}
+</style></head><body>
+<div class="demo"><b class="mono" style="color:var(--gold)">Clickable model - demo data</b><span class="mut">Agency view. Names, numbers and policies are fictional.</span></div>
+<div class="top"><div><span class="logo">SHADOW</span><span class="mono pill">On demand</span></div><div class="mono" style="border:1px solid var(--gold2);padding:8px 12px;color:var(--gold)">Agency - Apollo Defense</div></div>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+<div class="banner"><span>Turn on two-factor authentication so a stolen password alone can't reach your account, dispatch operators, move money, or open protectee and safety data.</span><button class="btn sm">Enable 2FA</button></div>
+<div class="agency"><div class="crest">A</div><div><div style="font-family:'Cormorant Garamond',serif;font-size:28px">Apollo Defense</div><div class="mut">Agency - Test (owner)</div></div><div class="mono mut" style="position:absolute;right:14px;top:10px">Powered by SHDW</div></div>
+
+<!-- Command center -->
+<div class="page on" id="p_cc"><div class="mono eyebrow">Operations</div><h1>Command center.</h1>
+<div class="tiles"><div class="tile"><div class="n" id="tAct">0</div>Active jobs</div><div class="tile"><div class="n">0</div>Guards on duty</div><div class="tile"><div class="n" id="tNew">3</div>New requests</div><div class="tile"><div class="n ok">14/14</div>Employees covered</div><div class="tile"><div class="n warn">2</div>Contractors need attention</div></div>
+<div class="card"><div class="mono eyebrow">Needs your attention</div><div id="ccAlerts"></div></div></div>
+
+<!-- Requests -->
+<div class="page" id="p_req"><div class="mono eyebrow">Staffing requests</div><h1>Open lines.</h1>
+<div class="card" style="padding:12px"><span class="mono">Open to claim (<span id="openCt">3</span>)</span></div>
+<div id="jobs"></div>
+<div class="devnote"><b>Dev notes</b><br>Incoming jobs come from the customer booking after the client accepts the insurance quote. Fields shown: client, event, location, risk badge, guards needed, armed or unarmed, additional insured request, insurance status. Accept and Decline call <i>job.accepted</i> and <i>job.declined</i>. Accept checks the company policy against the event needs (general liability, assault and battery, armed coverage, additional insured available), and only covered, license-valid guards can be assigned.</div></div>
+
+<!-- Clients -->
+<div class="page" id="p_cli"><div class="mono eyebrow">Companies you serve</div><h1>Clients.</h1>
+<div class="card"><div class="row"><div><h3>Your clients</h3><div class="mut">Message any client here. All messages stay inside Shadow.</div></div><button class="btn" onclick="toast('Add client form: not part of this prototype')">+ Add client</button></div>
+<table style="margin-top:10px"><tr><th>Client</th><th>Latest booking</th><th>Last message</th><th></th></tr><tbody id="cliRows"></tbody></table></div></div>
+
+<!-- Insurance -->
+<div class="page" id="p_ins"><div class="mono eyebrow">Coverage</div><h1>Insurance.</h1>
+<div class="card"><div class="row"><div class="mono eyebrow">&#9921; Your master policy <span class="st g" style="margin-left:8px;font-family:inherit;text-transform:none;letter-spacing:0">Provided</span></div><span class="st g">Verified by Gallagher - Dec 20, 2026</span></div>
+<div class="kv"><div><span>Insurer</span>Hamilton Select Insurance Inc</div><div><span>Policy #</span>HSC-DEMO-0415-27</div><div><span>Expiry</span>Sep 30, 2027</div><div><span>Per-occurrence limit</span>$1,000,000</div><div><span>General aggregate</span>$2,000,000</div><div><span>Claims</span><b class="ok">0 claims</b></div></div>
+<div><span class="chip">&#128206; general-liability-certificate.pdf</span><span class="chip">Additional insured: as required by written contract - available</span></div>
+<div style="margin-top:12px"><button class="btn gold-o sm" onclick="toast('Upload certificate: sent to Gallagher for verification')">+ Upload certificate of insurance</button></div></div>
+<div class="card"><h3>Coverage lines</h3><table><tr><th>Coverage</th><th>Status</th><th>Details</th><th></th></tr><tbody id="lines"></tbody></table></div>
+<div class="mut" style="margin:6px 0 10px">Every Shadow on your roster must carry General Liability. Your master policy covers your employees. Independent contractors carry their own.</div>
+<div class="tiles"><div class="tile"><div class="mono mut">Employees</div><div class="n">14</div></div><div class="tile"><div class="mono mut">Insured</div><div class="n ok">14/14</div></div><div class="tile"><div class="mono mut">Contractors</div><div class="n">8</div></div><div class="tile"><div class="mono mut">Contractors needing coverage</div><div class="n bad" id="needCt">2</div></div></div>
+<div class="tabs"><div class="tab on" id="tabE" onclick="insTab('E')">Employees (14)</div><div class="tab" id="tabC" onclick="insTab('C')">Independent contractors (8)</div></div>
+<div id="insE" class="scroll"><table><tr><th>Name</th><th>Role</th><th>License</th><th>Armed</th><th>Coverage</th></tr><tbody id="empRows"></tbody></table></div>
+<div id="insC" class="scroll" style="display:none"><table><tr><th>Contractor</th><th>Earned with Shadow</th><th>Last job</th><th>Current insurance</th><th>Insurance</th><th>Security license</th><th></th></tr><tbody id="conRows"></tbody></table></div>
+<div class="devnote"><b>Dev notes</b><br>Employee coverage comes from the company master policy and the roster file. Contractor insurance and license status come from Gallagher/carrier and state registry validation, re-checked on a schedule. Expired items auto-block job assignment and drop the Fully Insured badge. Earned and last-job values come from Shadow payouts.</div></div>
+
+<!-- Roster -->
+<div class="page" id="p_ros"><div class="mono eyebrow">Your team</div><h1>Roster.</h1><div class="scroll"><table><tr><th>Name</th><th>Role</th><th>License</th><th>Armed</th><th>Coverage</th></tr><tbody id="empRows2"></tbody></table></div></div>
+
+<!-- placeholder -->
+<div class="page" id="p_ph"><div class="mono eyebrow">Not in this prototype</div><h1 id="phT">Screen.</h1><div class="card mut">This tab exists in your live app and is not part of this clickable model.</div></div>
+</div>
+
+<div class="nav" id="nav"></div>
+
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="drawer" id="drawer"><div class="dh"><div class="row"><div><div class="mono eyebrow">Message client</div><div id="dName" style="font-size:20px"></div><div class="mut" id="dCtx" style="font-size:13px"></div></div><button class="btn ghost sm" onclick="closeDrawer()">Close</button></div></div>
+<div class="dm" id="dMsgs"></div><div class="df"><div class="mut" style="font-size:12px;margin-bottom:6px">Messages stay in Shadow. Phone numbers and emails are hidden.</div><div class="row" style="flex-wrap:nowrap"><input type="text" id="dIn" placeholder="Type a message" onkeydown="if(event.key=='Enter')sendMsg()"><button class="btn sm" onclick="sendMsg()">Send</button></div></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const NAV=[['cc','Command Center','&#9678;'],['ev','Event Ops','&#9719;'],['pl','Pipeline','&#9661;'],['to','Tours','&#8776;'],['pe','People','&#9786;'],['si','Sites','&#9906;'],['ad','Advances','&#8645;'],['in','Intel Library','&#9673;'],['su','Subcontracts','&#9876;'],['cli','Clients','&#9638;'],['req','Requests','&#9636;'],['ros','Roster','&#9638;'],['bo','Back Office','$'],['ins','Insurance','&#9921;'],['co','Compliance','&#10003;']];
+$('nav').innerHTML=NAV.map(n=>`<div id="n_${n[0]}" onclick="show('${n[0]}')"><b>${n[2]}</b>${n[1]}</div>`).join('');
+function show(k){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.nav div').forEach(p=>p.classList.remove('on'));$('n_'+k).classList.add('on');
+ const map={cc:'p_cc',req:'p_req',cli:'p_cli',ins:'p_ins',ros:'p_ros'};if(map[k]){$(map[k]).classList.add('on')}else{$('p_ph').classList.add('on');$('phT').textContent=NAV.find(n=>n[0]==k)[1]+'.'}
+ if(k=='cc')alerts();if(k=='cli')cliRender();window.scrollTo(0,0)}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(window._t);window._t=setTimeout(()=>e.style.display='none',3200)}
+function modal(h){$('mbox').innerHTML=h;$('modal').classList.add('on')}function closeModal(){$('modal').classList.remove('on')}
+
+const EMP=[['Marcus Bell','Operations manager','NY-SG-41822','No'],['Elena Ruiz','Site supervisor','NY-SG-52091','Yes'],['Tomas Greene','Armed guard','NY-SG-33417','Yes'],['Priya Nair','Unarmed guard','NY-SG-60214','No'],['Jamal Carter','Armed guard','NY-SG-28830','Yes'],['Sofia Lindqvist','Unarmed guard','NY-SG-71559','No'],['Derek Osei','Armed guard','NY-SG-39921','Yes'],['Hannah Kim','Dispatcher','NY-SG-65430','No'],['Luis Ortega','Armed guard','NY-SG-24477','Yes'],['Aaliyah Brooks','Unarmed guard','NY-SG-58812','No'],['Victor Petrov','Site supervisor','NY-SG-47703','Yes'],['Grace Mwangi','Unarmed guard','NY-SG-69145','No'],['Noah Fischer','Armed guard','NY-SG-31268','Yes'],['Camille Dubois','Unarmed guard','NY-SG-72386','No']];
+const CON=[['Andre Willis',18420,'Corporate gala - Hudson Yards, Dec 12','Individual GL $1M / $2M','ok','ok','Exp Aug 2027','Exp Jun 2027'],
+['Renee Castillo',9850,'Retail detail - SoHo, Dec 18','Individual GL $1M / $2M','ok','ok','Exp Jul 2027','Exp Mar 2027'],
+['Omar Haddad',27310,'Festival security - Brooklyn, Nov 22','GL + Armed guard endorsement','ok','ok','Exp Oct 2027','Exp Sep 2027'],
+['Tasha Monroe',4200,'Sporting event - Queens, Dec 5','Individual GL $1M / $2M','ok','ok','Exp May 2027','Exp Feb 2027'],
+['Kevin Doyle',12980,'Bar and restaurant - Manhattan, Oct 3','Individual GL $1M / $2M','bad','bad','Expired Nov 30, 2026','Expired Oct 15, 2026'],
+['Lena Fischer',6730,'Workplace - Midtown, Dec 2','Professional liability $1M','ok','ok','Exp Nov 2027','Exp Aug 2027'],
+['Brian Tran',15600,'Construction site - Bronx, Nov 20','GL + Assault and battery','bad','bad','Expired Dec 10, 2026','Expired Dec 1, 2026'],
+['Imani Jackson',8115,'Event space - Harlem, Dec 19','Individual GL $1M / $2M','ok','ok','Exp Sep 2027','Exp Jan 2028']];
+const LINES=[['General liability','g','Active - $1M / $2M - verified by Gallagher',null],['Professional liability','g','Active - $1M / $2M - verified by Gallagher',null],['Assault and battery','g','Active - sub-limit per policy',null],['Armed guard','g','Active - firearms endorsement',null],['Workers\' compensation (NY)','g','Verified with state - employees only',null],['Kidnap and ransom','m','Not purchased','Get a quote']];
+$('lines').innerHTML=LINES.map(l=>`<tr><td>${l[0]}</td><td><span class="st ${l[1]}">${l[1]=='g'?'Active':'Not active'}</span></td><td class="mut">${l[2]}</td><td>${l[3]?`<button class="btn sm" onclick="quoteBtn('${l[0]}')">${l[3]}</button>`:''}</td></tr>`).join('');
+function quoteBtn(n){modal(`<div class="mono eyebrow">${n}</div><h1>Get a quote.</h1><label class="l mono">Coverage limit</label><select class="f"><option>$1,000,000</option><option>$2,000,000</option><option>$5,000,000</option></select><label class="l mono">Number of officers covered</label><input type="text" value="14"><label class="l mono">Additional insured on request</label><select class="f"><option>Yes, as required by written contract</option><option>No</option></select><div class="row" style="margin-top:16px"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" onclick="closeModal();toast('Quote request sent to Gallagher. You will see it here when ready.')">Request quote</button></div>`)}
+const rowE=EMP.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td><td>${e[2]} <span class="ok">Valid</span></td><td>${e[3]}</td><td><span class="st g">&#10003; Covered</span> <span class="mut">Master policy</span></td></tr>`).join('');
+$('empRows').innerHTML=rowE;$('empRows2').innerHTML=rowE;
+$('conRows').innerHTML=CON.map((c,i)=>`<tr><td><b>${c[0]}</b></td><td>$${c[1].toLocaleString()}</td><td>${c[2]}</td><td>${c[3]}</td><td><span class="st ${c[4]=='ok'?'g':'r'}">${c[4]=='ok'?'Active':'Expired'}</span><div class="mut" style="font-size:12px">${c[6]}</div></td><td><span class="st ${c[5]=='ok'?'g':'r'}">${c[5]=='ok'?'Valid':'Expired'}</span><div class="mut" style="font-size:12px">${c[7]}</div></td><td>${c[4]=='ok'?'':`<button class="btn sm" onclick="renew(${i})">Request renewal</button>`}</td></tr>`).join('');
+function renew(i){toast('Renewal request sent to '+CON[i][0]+' in the app. Blocked from new jobs until valid.')}
+function insTab(t){$('insE').style.display=t=='E'?'block':'none';$('insC').style.display=t=='C'?'block':'none';$('tabE').classList.toggle('on',t=='E');$('tabC').classList.toggle('on',t=='C')}
+
+const JOBS=[
+{id:1,client:'Harbor Event Hall LLC',contact:'John Doe',event:'Private event space',addr:'120 Pier St, New York, NY 10004',when:'Sat, Jan 16, 2027 - 9:00 PM, 8 hours',guards:4,type:'Armed and unarmed',att:150,alc:'Yes',risk:'med',rate:58,hrs:8,ai:'Harbor Event Hall LLC, 120 Pier St, New York, NY',quote:'Insurance quote accepted by client',needArmed:true,status:'new'},
+{id:2,client:'Meridian Retail Group',contact:'Dana Whitfield',event:'Retail security',addr:'450 5th Ave, New York, NY 10018',when:'Sun, Jan 24, 2027 - 10:00 AM, 6 hours',guards:2,type:'Unarmed',att:60,alc:'No',risk:'low',rate:52,hrs:6,ai:null,quote:'Insurance quote accepted by client',needArmed:false,status:'new'},
+{id:3,client:'Blue Harbor Festival',contact:'Chris Alvarez',event:'Festival security',addr:'Brooklyn Bridge Park, Brooklyn, NY 11201',when:'Sat, Feb 6, 2027 - 12:00 PM, 10 hours',guards:12,type:'Armed and unarmed',att:2000,alc:'Yes',risk:'high',rate:62,hrs:10,ai:'Blue Harbor Festival Inc., 55 Water St, Brooklyn, NY',quote:'Floating range accepted ($4,100 to $4,300)',needArmed:true,status:'new'}];
+const TH={1:[['them','Hi, can you confirm Harbor Event Hall can be named as additional insured on your policy?'],['sys','Gallagher confirmed additional insured is available on your policy.']],2:[['them','Hello, what time can your team arrive to walk the store?']],3:[]};
+let cur=null,draft=[];
+const rk={low:'Low risk',med:'Medium risk',high:'High risk'};
+function renderJobs(){const open=JOBS.filter(j=>j.status=='new').length;$('openCt').textContent=open;$('tNew').textContent=open;$('tAct').textContent=JOBS.filter(j=>j.status=='acc').length;
+ $('jobs').innerHTML=JOBS.map(j=>`<div class="job ${j.status=='acc'?'acc':j.status=='dec'?'dec':''}"><div class="row"><div><h3>${j.event} - ${j.client}</h3><div class="mut">${j.addr}</div></div><div><span class="risk ${j.risk}"><i></i>${rk[j.risk]}</span> ${j.status=='acc'?'<span class="st g">Accepted</span>':j.status=='dec'?'<span class="st m">Declined</span>':'<span class="st o">New request</span>'}</div></div>
+ <div class="kv"><div><span>When</span>${j.when}</div><div><span>Guards needed</span>${j.guards} - ${j.type}</div><div><span>Attendees / alcohol</span>${j.att} / ${j.alc}</div><div><span>Pay</span>$${j.rate}/hr per guard - est $${(j.rate*j.hrs*j.guards).toLocaleString()}</div></div>
+ ${j.ai?`<div class="aibox"><div class="mono eyebrow">Additional insured</div>The client is naming you as additionally insured: <b>${j.ai}</b><div class="mut" style="font-size:13px">Applies only after the service contract is signed. Your policy allows additional insureds. The insurance company issues the endorsement.</div></div>`:'<div class="mut">No additional insured requested.</div>'}
+ <div class="mut" style="font-size:13px">${j.quote}</div>
+ <div class="row" style="margin-top:12px"><div>${j.status=='new'?`<button class="btn" onclick="openAccept(${j.id})">Accept</button> <button class="btn red" onclick="openDecline(${j.id})">Decline</button>`:j.status=='acc'?`<span class="ok">Guards assigned: ${j.assigned.join(', ')}</span>`:''}</div><button class="btn gold-o" onclick="openChat(${j.id})">Message client</button></div></div>`).join('')}
+function openAccept(id){const j=JOBS.find(x=>x.id==id);cur=j;draft=[];
+ const checks=[['General liability $1M / $2M',true],['Assault and battery coverage',true],[j.needArmed?'Armed guard coverage':'Armed coverage not required',true],[j.ai?'Additional insured available on your policy':'No additional insured requested',true]];
+ const cand=EMP.filter(e=>!j.needArmed||e[3]=='Yes');
+ modal(`<div class="mono eyebrow">Accept request</div><h1>${j.client}</h1><h3>Coverage check</h3>${checks.map(c=>`<div><span class="ok">&#10003;</span> ${c[0]}</div>`).join('')}
+ <h3 style="margin-top:14px">Assign ${j.guards} guard${j.guards>1?'s':''}</h3><div class="mut" style="font-size:13px">Only covered, license-valid guards can be assigned. Selected: <span id="selCt">0</span> of ${j.guards}</div>
+ <div class="scroll" style="max-height:230px;margin-top:8px">${cand.map((e,i)=>`<div class="guard"><label><input type="checkbox" onchange="pickG('${e[0]}',this.checked)"> ${e[0]} <span class="mut">${e[1]}${e[3]=='Yes'?' - armed':''}</span></label><span class="st g">Covered</span></div>`).join('')}${CON.filter(c=>c[4]=='bad').map(c=>`<div class="guard dis"><span>${c[0]} <span class="mut">Contractor</span></span><span class="st r">Insurance and license expired</span></div>`).join('')}</div>
+ <div class="row" style="margin-top:16px"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" id="accBtn" disabled onclick="confirmAccept()">Confirm and accept</button></div>`)}
+function pickG(n,c){if(c)draft.push(n);else draft=draft.filter(x=>x!=n);$('selCt').textContent=draft.length;$('accBtn').disabled=draft.length!=cur.guards}
+function confirmAccept(){cur.status='acc';cur.assigned=draft.slice();TH[cur.id].push(['sys','You accepted this request. Guards assigned. Client notified.']);closeModal();renderJobs();toast('Accepted. '+cur.client+' has been notified.')}
+function openDecline(id){const j=JOBS.find(x=>x.id==id);cur=j;modal(`<div class="mono eyebrow">Decline request</div><h1>${j.client}</h1><label class="l mono">Reason</label><select class="f" id="dr"><option>Not available on that date</option><option>Outside our service area</option><option>Coverage does not fit this event</option><option>Not enough guards</option><option>Other</option></select><label class="l mono">Note to client (optional)</label><textarea rows="3"></textarea><div class="row" style="margin-top:16px"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn red" onclick="confirmDecline()">Decline request</button></div>`)}
+function confirmDecline(){cur.status='dec';TH[cur.id].push(['sys','You declined this request ('+$('dr').value+'). The client is matched with another provider.']);closeModal();renderJobs();toast('Declined. The client has been notified.')}
+
+const CLI=[{id:1,n:'Harbor Event Hall LLC',b:'Private event space - Jan 16'},{id:2,n:'Meridian Retail Group',b:'Retail - Jan 24'},{id:3,n:'Blue Harbor Festival',b:'Festival - Feb 6'}];
+function cliRender(){$('cliRows').innerHTML=CLI.map(c=>{const t=TH[c.id];const l=t.length?t[t.length-1][1]:'No messages yet';return `<tr><td><b>${c.n}</b></td><td>${c.b}</td><td class="mut">${l.slice(0,60)}${l.length>60?'...':''}</td><td><button class="btn gold-o sm" onclick="openChat(${c.id})">Message</button></td></tr>`}).join('')}
+function openChat(id){cur=JOBS.find(x=>x.id==id);$('dName').textContent=cur.client;$('dCtx').textContent=cur.event+' - '+cur.when.split(' - ')[0];paintMsgs();$('drawer').classList.add('on')}
+function closeDrawer(){$('drawer').classList.remove('on')}
+function paintMsgs(){const t=TH[cur.id];$('dMsgs').innerHTML=t.length?t.map(m=>`<div class="msg ${m[0]}">${m[1]}</div>`).join(''):'<div class="msg sys">No messages yet. Say hello.</div>';$('dMsgs').scrollTop=1e6}
+function sendMsg(){const v=$('dIn').value.trim();if(!v)return;TH[cur.id].push(['me',v]);$('dIn').value='';paintMsgs();setTimeout(()=>{TH[cur.id].push(['them','Thank you. We will review and reply shortly.']);paintMsgs()},900);if($('p_cli').classList.contains('on'))cliRender()}
+function alerts(){$('ccAlerts').innerHTML=`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span><span class="warn">&#9679;</span> ${JOBS.filter(j=>j.status=='new').length} new staffing requests waiting</span><button class="btn sm" onclick="show('req')">Review</button></div><div class="row" style="padding:8px 0"><span><span class="bad">&#9679;</span> 2 independent contractors have expired insurance and licenses</span><button class="btn sm" onclick="show('ins');insTab('C')">View</button></div>`}
+renderJobs();cliRender();alerts();$('n_cc').classList.add('on');
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id=='modal')closeModal()});
+</script></body></html>
