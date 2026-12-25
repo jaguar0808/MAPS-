@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadow x Gallagher: Insurance Partner Console (Clickable Demo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--panel:#111113;--panel2:#16161a;--line:#26262b;--gold:#d4a843;--gold2:#8d7230;--text:#efe9db;--mut:#9b978c;--ok:#5bb98c;--warn:#e0a23a;--bad:#d9605a;--blue:#6aa7d8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Barlow Condensed',Arial Narrow,sans-serif;font-size:17px}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line);background:#0d0d0f;position:sticky;top:0;z-index:5}
+.brand{font-family:'JetBrains Mono',monospace;letter-spacing:.2em;color:var(--gold);font-size:14px}
+.demo{background:#2a2110;color:var(--gold);padding:4px 10px;border:1px solid var(--gold2);font-size:12px}
+.wrap{display:flex;min-height:calc(100vh - 56px)}
+nav{width:210px;border-right:1px solid var(--line);padding:16px 0;background:#0c0c0e;flex:none}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:var(--mut);padding:11px 20px;font:inherit;font-size:17px;cursor:pointer}
+nav button:hover{color:var(--text)}nav button.on{color:var(--gold);border-left-color:var(--gold);background:#141412}
+main{flex:1;padding:24px 28px;max-width:1280px}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:38px;margin:4px 0 6px}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:26px;margin:0 0 10px}
+.eyebrow{color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.sub{color:var(--mut);margin-bottom:18px;max-width:900px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.card{background:var(--panel);border:1px solid var(--line);padding:16px 18px}
+.kpi .v{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--text)}.kpi .l{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:16px}th{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid #1c1c20;vertical-align:top}tr.click{cursor:pointer}tr.click:hover td{background:#16161a}
+.chip{display:inline-block;padding:2px 9px;border:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:2px}
+.c-new{color:var(--blue);border-color:#2c4a63}.c-ok{color:var(--ok);border-color:#2b5d49}.c-warn{color:var(--warn);border-color:#6a5223}.c-bad{color:var(--bad);border-color:#6b2f2c}.c-gold{color:var(--gold);border-color:var(--gold2)}
+.btn{background:transparent;border:1px solid var(--gold2);color:var(--gold);padding:8px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:#2a2110}.btn.fill{background:#5a4820;color:var(--text);border-color:var(--gold2)}.btn.sm{padding:4px 10px;font-size:11px}.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.note{border-left:3px solid var(--gold);padding:8px 12px;background:#14130f;color:var(--mut);margin:10px 0}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:14px 0}.tabs button{background:none;border:0;color:var(--mut);padding:9px 16px;font:inherit;cursor:pointer;border-bottom:2px solid transparent}.tabs button.on{color:var(--gold);border-bottom-color:var(--gold)}
+.kv{display:grid;grid-template-columns:190px 1fr;gap:6px 14px}.kv div:nth-child(odd){color:var(--mut)}
+.tl{display:flex;gap:6px;margin:10px 0 16px}.tl button{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--mut);padding:8px 6px;cursor:pointer;font:inherit;font-size:15px}.tl button.on{border-color:var(--gold);color:var(--gold)}.tl button.past{color:var(--text);border-color:#3a3a40}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.mut{color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:20}.modal .box{background:var(--panel);border:1px solid var(--gold2);max-width:760px;width:92%;max-height:86vh;overflow:auto;padding:22px}
+.bar{height:10px;background:#1b1b1f;border:1px solid var(--line)}.bar i{display:block;height:100%;background:var(--gold)}
+input,select{background:#0c0c0e;border:1px solid var(--line);color:var(--text);padding:6px 8px;font:inherit}
+input[type=number]{width:96px}
+.step{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #1c1c20}.step .n{width:28px;height:28px;border:1px solid var(--gold2);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;flex:none}.step.dim{opacity:.35}
+.pill{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;background:#1a1a1e;border:1px solid var(--line);font-size:14px}
+@media(max-width:900px){.g4,.g3,.g2{grid-template-columns:1fr}nav{width:150px}}
+</style></head><body>
+<header><div class="brand">SHADOW &times; GALLAGHER &middot; INSURANCE PARTNER CONSOLE</div><a href="index.html" style="color:#9b978c;font-size:14px;text-decoration:none">&larr; Back to all views</a><div class="demo mono">Illustrative demo &middot; fictional clients &middot; sample data</div></header>
+<div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
+<div id="modalHost"></div>
+<script>
+const $=s=>document.querySelector(s);
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const nav=[['feed','Live Feed'],['req','Requests'],['track','Detail Tracker'],['cov','Coverage & Premium'],['ven','Vendor COIs'],['uw','Underwriting'],['xs','Cross-sell (B2C)'],['claim','Claims'],['out','Revenue Outlook']];
+let S={screen:'feed',sel:'RQ-0412',tab:'Event',stage:0,trackSel:'RQ-0412',claimIdx:0,claimStep:0,uwLog:[],xs:{},
+ vendorState:{}};
+
+/* ---------- DATA ---------- */
+const REQ=[
+{id:'RQ-0412',short:'Chelsea Piers Concert',client:'Harbor Sound Live LLC',kind:'Large event',date:'Sat, Jun 12, 2027',time:'15:00 - 23:30',venue:'Chelsea Piers, Pier 60, Manhattan',
+ precinct:'10th Precinct, 230 W 20th St (Sectors 10A / 10B)',officers:30,status:'New',
+ info:[['Event type','Outdoor / indoor concert, one headliner'],['Expected attendance','4,000 guests'],['Alcohol','Served at 4 bars by licensed bartenders'],['Outside vendors','5 food and beverage vendors, each with own insurance'],['Security plan','Approved v3, 7 posts, 30 officers (1 Lt, 2 Sgt, 27 PO)'],['Paid-detail request','PD-27-06-0412, submitted 21 days prior']],
+ cov:[['Commercial General Liability','$2M each occurrence / $4M aggregate',4300],['Liquor Liability','$2M each common cause',2900],['Umbrella / Excess','$5M',2100],['Assault & Battery sublimit','$500K',400]],
+ ai:['City of New York','New York City Police Department','Chelsea Piers L.P. (venue)'],policy:'GL-CP-27-0412'},
+{id:'RQ-0388',short:'Executive protection detail',client:'Meridian Partners (principal withheld)',kind:'Executive protection',date:'Tue, Mar 9, 2027',time:'07:30 - 09:40',venue:'Pickup: Midtown hotel, 6th Ave & W 55th St. Drop-off: Empire State Building, 350 Fifth Ave',
+ precinct:'14th Precinct (Midtown South), 357 W 35th St: destination command. Pickup in 18th Precinct area',officers:4,status:'New',
+ info:[['Detail','4 officers and 1 principal'],['Movement','Officers drive to pickup, collect the principal, transport to a set destination'],['Vehicles','2 vehicles: lead car and principal car'],['Route','Planned primary and alternate, reviewed with precinct'],['Paid-detail request','PD-27-03-0388']],
+ cov:[['Commercial General Liability','$1M / $2M',1350],['Hired & Non-owned Auto Liability','$2M combined single limit',1400],['Umbrella / Excess','$2M',900]],
+ ai:['City of New York','New York City Police Department'],policy:'GL-EP-27-0388'},
+{id:'RQ-0431',short:'Lenox & Pine Boutique',client:'Lenox & Pine Boutique LLC',kind:'Retail',date:'Annual, from Feb 1, 2027',time:'Holiday and sale-day details',venue:'SoHo, Manhattan',precinct:'5th Precinct area (illustrative)',officers:2,status:'New',
+ info:[['Business','Apparel boutique, 1 location'],['Employees','9'],['Detail need','Sale days, opening nights']],cov:[['General Liability','$1M / $2M',780],['Property','$250K contents',500]],ai:['City of New York','New York City Police Department'],policy:'BOP-RT-27-0431'},
+{id:'RQ-0433',short:'Kestrel Electronics',client:'Kestrel Electronics Inc.',kind:'Retail',date:'Annual, from Feb 15, 2027',time:'Weekend and launch-day details',venue:'Midtown, Manhattan',precinct:'Midtown North area (illustrative)',officers:3,status:'New',
+ info:[['Business','Consumer electronics, high theft exposure'],['Employees','22'],['Detail need','Product launch days']],cov:[['General Liability','$1M / $2M',1150],['Crime / Theft','$250K',1350],['Property','$600K contents',950]],ai:['City of New York','New York City Police Department'],policy:'BOP-RT-27-0433'},
+{id:'RQ-0440',short:'Dalton Street Market',client:'Dalton Street Market Corp.',kind:'Retail',date:'Annual, from Mar 1, 2027',time:'Late-night details',venue:'Harlem, Manhattan',precinct:'28th Precinct area (illustrative)',officers:1,status:'New',
+ info:[['Business','24-hour grocery, sells beer and wine'],['Employees','14'],['Detail need','Late-night coverage']],cov:[['General Liability','$1M / $2M',900],['Liquor Liability','$1M',640]],ai:['City of New York','New York City Police Department'],policy:'GL-RT-27-0440'},
+{id:'RQ-0447',short:'Atlas Sneaker Pop-up',client:'Atlas Drop LLC',kind:'One-day event',date:'Sat, Apr 3, 2027',time:'10:00 - 18:00',venue:'Lower East Side, Manhattan',precinct:'7th Precinct area (illustrative)',officers:2,status:'New',
+ info:[['Event','One-day sneaker release, about 400 in line'],['Employees','6'],['Alcohol','None']],cov:[['One-day Event General Liability','$1M / $2M',310]],ai:['City of New York','New York City Police Department'],policy:'EV-27-0447'},
+{id:'RQ-0452',short:'Orion Fine Jewelry',client:'Orion Fine Jewelry Inc.',kind:'Retail',date:'Annual, from Mar 15, 2027',time:'Event and holiday details',venue:'47th Street, Manhattan',precinct:'Midtown South area (illustrative)',officers:2,status:'New',
+ info:[['Business','Jewelry retail and repair'],['Employees','11'],['Detail need','Holiday and trunk-show days']],cov:[['General Liability','$1M / $2M',1100],['Jewelers Block','$750K',2950]],ai:['City of New York','New York City Police Department'],policy:'JB-RT-27-0452'}
+];
+const total=r=>r.cov.reduce((a,c)=>a+c[2],0);
+const VEND=[
+{n:'Smokehouse Street Eats',t:'BBQ food truck',lim:'$1M / $2M GL',st:'On file'},
+{n:'Bao Brothers Cart',t:'Dumpling cart',lim:'$1M / $2M GL',st:'On file'},
+{n:'Craft Pour Beverage Co.',t:'Beer and cocktail service',lim:'$2M GL + $1M liquor',st:'On file'},
+{n:'Sweet Corner Desserts',t:'Dessert stand',lim:'Pending',st:'Missing'},
+{n:'Fresh Squeeze Lemonade',t:'Non-alcoholic drinks',lim:'Expired 04/2027',st:'Expired'}];
+const POSTS=[['P1','North Gate Entry',6],['P2','South Gate Entry',4],['P3','Main Stage Barricade',6],['P4','Bar / Beverage Areas',4],['P5','Vendor Row',3],['P6','VIP / Backstage',3],['P7','Perimeter & Parking',4]];
+const STG={RQ0412:['15:00 Briefing','16:00 Posts set','18:00 Doors open','20:00 Headliner','22:30 Egress','23:30 Closeout'],
+ RQ0388:['07:30 Brief & inspect','08:15 Depart staging','08:40 Principal pickup','09:05 En route','09:25 Arrive','09:40 Hand-off done']};
+/* tasks: [post, task, stage, state, time, note, blotter] */
+const TASK12=[
+['P1','Check-in at post and radio test',0,'done','14:52'],['P2','Check-in at post and radio test',0,'done','14:55'],['P3','Check-in at post and radio test',0,'late','15:18','1 officer 18 min late. Lt. annotated and covered the post.','BL-0412-01'],
+['P4','Check-in and ID verification station set',1,'done','15:48'],['P5','Check vendor COIs against vendor list',1,'done','15:40','2 vendors flagged: dessert COI missing, lemonade COI expired.','BL-0412-02'],['P6','Credential check, backstage access list',1,'done','15:55'],['P7','Perimeter walk and barrier check',1,'done','15:35'],
+['P1','Bag check lane opened',2,'done','17:58'],['P2','Bag check lane opened',2,'done','17:59'],['P1','Bag-check count, 18:30-19:00 log',2,'late','19:12','Count logged late and annotated. Entry added to the blotter.','BL-0412-03'],['P4','ID check at all four bars',2,'done','18:05'],['P5','Alcohol-compliance round, Vendor Row',3,'missed','--','Not completed. Officer reassigned to a medical call at 20:15. Annotated, blotter entry created.','BL-0412-04'],
+['P3','Barricade integrity check at headliner',3,'done','19:58'],['P6','VIP deck headcount',3,'done','20:05'],['P4','Last-call coordination with bar manager',4,'done','22:10'],['P2','Egress lane control',4,'done','22:32'],['P7','Parking and loading area clear',4,'done','22:50'],
+['P3','Barricade sweep',5,'done','23:20'],['P5','Vendor Row close-out sign-off',5,'done','23:25'],['P1','All posts released, final headcount',5,'done','23:30']];
+const BLOT12=[['BL-0412-01','14:52 - 15:18','P3','Late check-in. Post covered by Lt. No coverage gap.'],['BL-0412-02','15:40','P5','Vendor COI discrepancies flagged to Gallagher and client: Sweet Corner Desserts (missing), Fresh Squeeze Lemonade (expired).'],['BL-0412-03','19:12','P1','Bag-check log for 18:30-19:00 entered late.'],['BL-0412-04','20:15','P5','Alcohol-compliance round not completed. Officer pulled to medical call. Round completed by P4 supervisor at 20:48.'],['BL-0412-05','21:40','P5','Patron slip near Vendor Row. EMS transport. Incident report filed (see Claims).']];
+const TASK88=[
+['Lead','Team brief with precinct, route and alternate reviewed',0,'done','07:32'],['Driver','Vehicle inspection, fuel and radio',0,'done','07:45'],['Advance','Pickup site walk-through',0,'done','07:50'],['Rear','Follow-car positions confirmed',0,'done','07:55'],
+['Lead','Depart staging area, check-in to dispatch',1,'done','08:16'],['Advance','Arrive at hotel pickup, site clear',2,'done','08:36'],['Driver','Principal in vehicle, check-in logged',2,'done','08:41'],
+['Lead','Route status check-in at 34th St',3,'late','09:07','Street closure at 34th St. Alternate route used. Delay 4 minutes. Annotated.','BL-0388-01'],['Rear','Follow-car convoy check-in',3,'done','09:06'],
+['Driver','Arrival at Empire State Building drop-off',4,'done','09:26'],['Advance','Lobby handoff and escort',4,'done','09:30'],['Lead','Detail complete, vehicles released',5,'done','09:41']];
+const BLOT88=[['BL-0388-01','09:07','Lead','Route change at W 34th St due to closure. Alternate route used. Principal unaffected. Arrival 09:26 vs 09:22 plan.']];
+const OFF88=[['Lead','Sgt. (ID A-201)'],['Driver','PO (ID A-202)'],['Advance','PO (ID A-203)'],['Rear','PO (ID A-204)']];
+const CAT=[['Large events (up to $10K)',6500,[60,520,2000]],['Mid-size events',2400,[420,3600,14000]],['Executive protection and special details',3800,[150,1100,4200]],['Retail and commercial policies',1100,[900,9500,36000]],['One-day event policies',310,[1200,14000,52000]],['B2C cross-sell lines',850,[600,9000,40000]]];
+const COL=['#d4a843','#6aa7d8','#5bb98c','#c77d4a','#9b8ad4','#8d8a80'];
+const XS=[['B2C-1042','Booked a personal security detail','Renters + umbrella',true],['B2C-1057','Booked event security, wedding','Special event + liquor',true],['B2C-1063','Books weekly details for a home','Homeowners + umbrella',true],['B2C-1071','Frequent traveler, uses details abroad','Travel + personal accident',true],['B2C-1088','Owns a vehicle, uses driver detail','Personal auto',false],['B2C-1094','Collector, high-value items','Valuable articles',true]];
+const CLAIMS=[
+{n:'Concert: patron slip-and-fall',facts:[['Event','Chelsea Piers concert, RQ-0412'],['Time','21:40, Vendor Row'],['Policy','GL-CP-27-0412 (Commercial General Liability)'],['Reported by','Officer at Post P5 via app']],
+ steps:[['Incident logged','Officer records the incident in the app: location, photos, two witness names, EMS unit number. Time-stamped 21:42.'],['Blotter entry created','BL-0412-05 is linked to the event timeline. Supervisor reviews and signs off 21:55.'],['First notice sent to Gallagher','Evidence pack is sent automatically: security plan, check-in log, photos, witness statements, post assignments.'],['Coverage verified','Policy in force at the time of loss. NYPD and City are additional insureds. Venue is also named.'],['Responsible vendor identified','Spill traced to Craft Pour Beverage Co. Their COI names the client as additional insured, so a tender of defense is issued to their carrier.'],['Adjuster assigned and reserve set','Initial reserve $45,000 (illustrative). Gallagher sends status updates through the console.']]},
+{n:'Executive detail: minor collision',facts:[['Event','Executive detail, RQ-0388'],['Time','09:11, W 34th St'],['Policy','Hired & Non-owned Auto, $2M CSL'],['Reported by','Driver via app']],
+ steps:[['Incident logged','Driver records the collision: photos, other party details, location. Time-stamped 09:12.'],['Blotter entry created','Linked to the detail timeline. Principal confirmed uninjured and transferred to the second vehicle.'],['First notice sent to Gallagher','Evidence pack: route log, vehicle inspection from 07:45, check-in timestamps, photos.'],['Coverage verified','Hired-auto coverage in force. City and NYPD named as additional insureds.'],['Third-party damage assessed','Other vehicle damage estimate $6,200 (illustrative). No injuries reported.'],['Adjuster assigned and reserve set','Initial reserve $8,500 (illustrative).']]}];
+
+/* ---------- helpers ---------- */
+const chip=(t,c)=>`<span class="chip c-${c}">${t}</span>`;
+const stChip=s=>s==='Bound'?chip('Bound','ok'):s==='Info requested'?chip('Info requested','warn'):chip('New request','new');
+function modal(html){ $('#modalHost').innerHTML=`<div class="modal" onclick="if(event.target===this)closeM()"><div class="box">${html}<div style="margin-top:16px"><button class="btn" onclick="closeM()">Close</button></div></div></div>`; }
+function closeM(){ $('#modalHost').innerHTML=''; }
+function go(s){ S.screen=s; render(); window.scrollTo(0,0); }
+const byId=id=>REQ.find(r=>r.id===id);
+const boundList=()=>REQ.filter(r=>r.status==='Bound');
+const boundPrem=()=>boundList().reduce((a,r)=>a+total(r),0);
+
+/* ---------- screens ---------- */
+function screenFeed(){
+ const b=boundList(),pend=REQ.length-b.length;
+ const feed=[];
+ REQ.forEach((r,i)=>{ feed.push([`T-${(21-i*3)}d`,r.status==='Bound'?`Coverage bound: ${r.short} (${money(total(r))})`:`New request: ${r.short}, ${r.client}`,r.status==='Bound'?'ok':'new',r.id]); });
+ S.uwLog.forEach(u=>feed.unshift(['now',`Information request sent to ${u.client}: ${u.items.join(', ')}`,'warn','uw']));
+ return `<div class="eyebrow">Live feed</div><h1>What Gallagher sees as requests arrive</h1>
+ <div class="sub">Each customer who books NYPD paid-detail security through Shadow must carry liability coverage and name the NYPD (and the City) as additional insured. Requests arrive here already structured, with the event, the precinct and the officer count attached.</div>
+ <div class="grid g4"><div class="card kpi"><div class="v">${REQ.length}</div><div class="l">Requests received</div></div><div class="card kpi"><div class="v">${pend}</div><div class="l">Awaiting review</div></div><div class="card kpi"><div class="v">${b.length}</div><div class="l">Policies bound</div></div><div class="card kpi"><div class="v">${money(boundPrem())}</div><div class="l">Premium bound</div></div></div>
+ <div class="card" style="margin-top:14px"><div class="row"><h2 style="margin:0">Activity</h2><div class="sp"></div><button class="btn" onclick="bindAll()">Bind all requests</button></div>
+ <table><tr><th>When</th><th>Event</th><th></th></tr>${feed.map(f=>`<tr class="click" onclick="${f[3]==='uw'?"go('uw')":`openReq('${f[3]}')`}"><td class="mono">${f[0]}</td><td>${f[1]}</td><td>${chip(f[2]==='ok'?'bound':f[2]==='new'?'new':'info',f[2])}</td></tr>`).join('')}</table></div>`;
+}
+function bindAll(){ REQ.forEach(r=>{r.status='Bound'}); render(); }
+function openReq(id){ S.sel=id; S.tab='Event'; S.screen='req'; render(); window.scrollTo(0,0); }
+function screenReq(){
+ const r=byId(S.sel);
+ const list=`<div class="card"><table><tr><th>ID</th><th>Request</th><th>Type</th><th>Officers</th><th>Premium</th><th>Status</th></tr>${REQ.map(x=>`<tr class="click" onclick="openReq('${x.id}')" style="${x.id===S.sel?'background:#17150f':''}"><td class="mono">${x.id}</td><td>${x.short}<div class="mut" style="font-size:14px">${x.client}</div></td><td>${x.kind}</td><td>${x.officers}</td><td>${money(total(x))}</td><td>${stChip(x.status)}</td></tr>`).join('')}</table></div>`;
+ const tabs=['Event','Precinct & officers','Coverage','Documents'];
+ let body='';
+ if(S.tab==='Event') body=`<div class="kv">${[['Client',r.client],['Date',r.date],['Hours',r.time],['Location',r.venue],...r.info].map(a=>`<div>${a[0]}</div><div>${a[1]}</div>`).join('')}</div>`;
+ if(S.tab==='Precinct & officers'){
+  body=`<div class="note"><b>Assigned precinct:</b> ${r.precinct}<br><span class="mut">Precinct assignment shown here is illustrative and set by the NYPD Paid Detail program.</span></div><div class="kv"><div>Officers assigned</div><div>${r.officers}</div><div>Check-in feed</div><div>Live once the detail starts (see Detail Tracker)</div><div>Blotter access</div><div>Gallagher can open any blotter entry tied to this event</div></div><div style="margin-top:12px"><button class="btn" onclick="S.trackSel='${r.id}';go('track')" ${['RQ-0412','RQ-0388'].includes(r.id)?'':'disabled'}>Open detail tracker</button></div>`; }
+ if(S.tab==='Coverage') body=`<table><tr><th>Coverage</th><th>Limit</th><th>Premium</th></tr>${r.cov.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td>${money(c[2])}</td></tr>`).join('')}<tr><td><b>Total</b></td><td></td><td><b>${money(total(r))}</b></td></tr></table><div style="margin-top:10px">Additional insureds: ${r.ai.map(a=>`<span class="pill">${a}</span>`).join('')}<span class="pill">${r.client} (named insured)</span></div>`;
+ if(S.tab==='Documents') body=`<table><tr><th>Document</th><th>Status</th></tr><tr><td>Paid-detail request</td><td>${chip('received','ok')}</td></tr><tr><td>Security plan</td><td>${chip(r.id==='RQ-0412'?'v3 approved':'received','ok')}</td></tr><tr><td>Certificate of insurance (NYPD and City additional insured)</td><td>${r.status==='Bound'?chip('issued '+r.policy,'ok'):chip('issued at bind','warn')}</td></tr><tr><td>Loss runs</td><td>${chip('request from Underwriting','warn')}</td></tr></table>`;
+ return `<div class="eyebrow">Requests</div><h1>Incoming policy requests</h1><div class="sub">Click a request to review the event, the assigned precinct and officers, and the coverage package.</div>${list}
+ <div class="card" style="margin-top:14px"><div class="row"><div><div class="eyebrow">${r.id}</div><h2 style="margin:0">${r.short}</h2></div><div class="sp"></div>${stChip(r.status)}<button class="btn" onclick="info('${r.id}')">Request information</button><button class="btn fill" onclick="bind('${r.id}')" ${r.status==='Bound'?'disabled':''}>${r.status==='Bound'?'Coverage active':'Bind coverage'}</button></div>
+ <div class="tabs">${tabs.map(t=>`<button class="${t===S.tab?'on':''}" onclick="S.tab='${t}';render()">${t}</button>`).join('')}</div>${body}</div>`;
+}
+function bind(id){ const r=byId(id); r.status='Bound'; const t=new Date(); render();
+ modal(`<div class="eyebrow">Coverage applied immediately</div><h2>Certificate of insurance issued</h2><div class="kv"><div>Policy</div><div>${r.policy}</div><div>Named insured</div><div>${r.client}</div><div>Additional insureds</div><div>${r.ai.join('; ')}</div><div>Effective</div><div>${r.date}, ${r.time}</div><div>Premium</div><div><b>${money(total(r))}</b></div></div><table style="margin-top:10px"><tr><th>Coverage</th><th>Limit</th></tr>${r.cov.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td></tr>`).join('')}</table><div class="note">The certificate is delivered to the client and to the NYPD Paid Detail program automatically.</div>`); }
+function info(id){ const r=byId(id); if(r.status==='New') r.status='Info requested'; S.uwPre=id; go('uw'); }
+
+function screenTrack(){
+ const ids=['RQ-0412','RQ-0388']; const r=byId(S.trackSel); const isC=r.id==='RQ-0412';
+ const stages=isC?STG.RQ0412:STG.RQ0388; const st=S.stage;
+ const tasks=(isC?TASK12:TASK88); const blot=isC?BLOT12:BLOT88;
+ const shown=tasks.filter(t=>t[2]<=st);
+ const missed=shown.filter(t=>t[3]==='missed').length, late=shown.filter(t=>t[3]==='late').length;
+ const pct=Math.round(shown.length/tasks.length*100);
+ const top=`<div class="row"><select onchange="S.trackSel=this.value;S.stage=0;render()">${ids.map(i=>`<option value="${i}" ${i===r.id?'selected':''}>${byId(i).short}</option>`).join('')}</select><div class="sp"></div><button class="btn" onclick="S.stage=Math.max(0,S.stage-1);render()">Back</button><button class="btn fill" onclick="S.stage=Math.min(${stages.length-1},S.stage+1);render()">Advance clock</button></div>
+ <div class="tl">${stages.map((s,i)=>`<button class="${i===st?'on':i<st?'past':''}" onclick="S.stage=${i};render()">${s}</button>`).join('')}</div>`;
+ let left='';
+ if(isC){
+  left=`<div class="card"><h2>Posts and officers</h2><table><tr><th>Post</th><th>Officers</th><th>Checked in</th></tr>${POSTS.map(p=>{const ci=st>=0?(p[0]==='P3'&&st===0?p[2]-1:p[2]):0;return `<tr><td>${p[1]}</td><td>${p[2]}</td><td>${ci}/${p[2]} ${ci<p[2]?chip('1 late','warn'):chip('all in','ok')}</td></tr>`}).join('')}</table><div class="mut" style="margin-top:8px">30 officers: 1 Lieutenant, 2 Sergeants, 27 Police Officers</div></div>`;
+ } else {
+  const fr=[0,0,0.05,0.55,1,1][st]; 
+  left=`<div class="card"><h2>Route</h2><svg viewBox="0 0 420 200" width="100%" style="background:#0c0c0e;border:1px solid var(--line)"><path d="M40 160 L40 100 L200 100 L200 40 L370 40" stroke="#444" stroke-width="3" fill="none" stroke-dasharray="6 5"/><path id="rp" d="M40 160 L40 100 L200 100 L200 40 L370 40" stroke="var(--gold)" stroke-width="3" fill="none" stroke-dasharray="${fr*470} 600"/><circle cx="40" cy="160" r="6" fill="#6aa7d8"/><text x="50" y="178" fill="#9b978c" font-size="12">Pickup: hotel, 6th Ave & W 55th St</text><circle cx="370" cy="40" r="6" fill="#5bb98c"/><text x="215" y="28" fill="#9b978c" font-size="12">Empire State Building (14th Pct)</text></svg>
+  <table style="margin-top:10px"><tr><th>Role</th><th>Officer</th><th>Status</th></tr>${OFF88.map(o=>`<tr><td>${o[0]}</td><td>${o[1]}</td><td>${st>=0?chip('checked in','ok'):''}</td></tr>`).join('')}</table></div>`; }
+ const right=`<div class="card"><div class="row"><h2 style="margin:0">Security plan tasks</h2><div class="sp"></div><button class="btn sm" onclick="showBlot()">Open blotter</button></div>
+ <div class="bar" style="margin:10px 0"><i style="width:${pct}%"></i></div><div class="mut">${shown.length} of ${tasks.length} tasks reached. ${chip(missed+' not done','bad')} ${chip(late+' late / annotated','warn')}</div>
+ <table style="margin-top:8px"><tr><th>Post</th><th>Task</th><th>Result</th></tr>${shown.map(t=>`<tr><td class="mono">${t[0]}</td><td>${t[1]}${t[5]?`<div class="${t[3]==='missed'?'bad':'warn'}" style="font-size:14px">Annotation: ${t[5]} <a href="#" style="color:var(--gold)" onclick="showBlot('${t[6]}');return false">${t[6]}</a></div>`:''}</td><td>${t[3]==='done'?chip(t[4],'ok'):t[3]==='late'?chip('late '+t[4],'warn'):chip('not done','bad')}</td></tr>`).join('')||'<tr><td colspan="3" class="mut">No tasks yet</td></tr>'}</table></div>`;
+ return `<div class="eyebrow">Detail tracker</div><h1>${r.short}</h1><div class="sub">Assigned precinct: <b>${r.precinct}</b>. Every officer check-in and every task in the security plan is time-stamped. Anything not done is annotated and linked to the blotter.</div>${top}<div class="grid g2">${left}${right}</div>`;
+}
+function showBlot(id){ const isC=S.trackSel==='RQ-0412'; const b=isC?BLOT12:BLOT88; modal(`<div class="eyebrow">Blotter, read-only for Gallagher</div><h2>${byId(S.trackSel).short}</h2><table><tr><th>Entry</th><th>Time</th><th>Post</th><th>Note</th></tr>${b.map(x=>`<tr style="${x[0]===id?'background:#1c170c':''}"><td class="mono">${x[0]}</td><td>${x[1]}</td><td>${x[2]||''}</td><td>${x[3]}</td></tr>`).join('')}</table>`); }
+
+function screenCov(){
+ const b=REQ; const tot=b.reduce((a,r)=>a+total(r),0), avg=tot/b.length;
+ return `<div class="eyebrow">Coverage and premium</div><h1>Coverage applied the moment a request is bound</h1><div class="sub">Average policy in this sample: <b>${money(avg)}</b>. Policies range from $310 (one-day pop-up) to $9,700 (30-officer concert). Click a row to open the package.</div>
+ <div class="grid g3">${REQ.map(r=>`<div class="card" style="cursor:pointer" onclick="openReq('${r.id}');S.tab='Coverage';render()"><div class="row"><div class="eyebrow">${r.kind}</div><div class="sp"></div>${stChip(r.status)}</div><h2 style="margin:6px 0">${r.short}</h2>${r.cov.map(c=>`<div class="row"><span>${c[0]}</span><span class="sp"></span><span class="mono">${money(c[2])}</span></div>`).join('')}<hr style="border:0;border-top:1px solid var(--line)"><div class="row"><b>Premium</b><span class="sp"></span><b>${money(total(r))}</b></div><div class="mut" style="font-size:14px;margin-top:6px">Additional insured: NYPD, City of New York</div></div>`).join('')}</div>
+ <div class="card" style="margin-top:14px"><div class="row"><b>All requests in the sample</b><div class="sp"></div><b>${money(tot)}</b></div><div class="mut">Bound so far: ${money(boundPrem())}</div></div>`;
+}
+function screenVen(){
+ return `<div class="eyebrow">Vendor certificates</div><h1>Outside vendors at the Chelsea Piers concert</h1><div class="sub">Each outside food and beverage vendor carries its own insurance and must name the client as additional insured. Gallagher sees the status of each certificate.</div>
+ <div class="card"><table><tr><th>Vendor</th><th>Type</th><th>Limits</th><th>Client named as additional insured</th><th>Status</th><th></th></tr>${VEND.map((v,i)=>{const st=S.vendorState[i]||v.st;return `<tr><td>${v.n}</td><td>${v.t}</td><td>${st==='Received'?'$1M / $2M GL':v.lim}</td><td>${st==='On file'||st==='Received'?chip('yes','ok'):chip('no','bad')}</td><td>${st==='On file'||st==='Received'?chip(st,'ok'):st==='Requested'?chip('Requested','warn'):chip(st,'bad')}</td><td>${st==='Missing'||st==='Expired'?`<button class="btn sm" onclick="S.vendorState[${i}]='Requested';render()">Request COI</button>`:st==='Requested'?`<button class="btn sm" onclick="S.vendorState[${i}]='Received';render()">Simulate reply</button>`:''}</td></tr>`}).join('')}</table></div><div class="note">These two gaps also appear in the event blotter (BL-0412-02), so the paper trail is connected.</div>`;
+}
+function screenUW(){
+ const opts=['Employees to be covered','5-year loss runs','Prior carrier and policy expiry','Annual revenue','Security plan and site map','Alcohol service details'];
+ const pre=S.uwPre||'RQ-0412';
+ return `<div class="eyebrow">Underwriting</div><h1>Request information from a client</h1><div class="sub">Pick a client and what you need. The client responds inside Shadow and the answers attach to the request.</div>
+ <div class="grid g2"><div class="card"><div class="row"><label>Client</label><select id="uwClient">${REQ.map(r=>`<option value="${r.id}" ${r.id===pre?'selected':''}>${r.client}</option>`).join('')}</select></div><div style="margin:12px 0">${opts.map((o,i)=>`<label style="display:block;margin:4px 0"><input type="checkbox" class="uwo" value="${o}" ${i<2?'checked':''}> ${o}</label>`).join('')}</div><button class="btn fill" onclick="sendUW()">Send request</button></div>
+ <div class="card"><h2>Requests sent</h2>${S.uwLog.length?S.uwLog.map((u,i)=>`<div style="border-bottom:1px solid #1c1c20;padding:8px 0"><div class="row"><b>${u.client}</b><div class="sp"></div>${u.status==='Received'?chip('Received','ok'):chip('Sent','warn')}</div><div class="mut">${u.items.join(', ')}</div>${u.status==='Received'?`<div style="margin-top:6px">${u.reply}</div>`:`<button class="btn sm" style="margin-top:6px" onclick="reply(${i})">Simulate client reply</button>`}</div>`).join(''):'<div class="mut">Nothing sent yet.</div>'}</div></div>`;
+}
+function sendUW(){ const id=$('#uwClient').value; const items=[...document.querySelectorAll('.uwo:checked')].map(x=>x.value); if(!items.length) return; const r=byId(id); if(r.status==='New') r.status='Info requested'; S.uwLog.unshift({id,client:r.client,items,status:'Sent'}); render(); }
+function reply(i){ const u=S.uwLog[i]; const r=byId(u.id); const parts=[]; u.items.forEach(it=>{
+ if(it==='Employees to be covered') parts.push(`Employees to be covered: ${r.id==='RQ-0412'?'38 event staff':r.id==='RQ-0388'?'6':'14'}`);
+ else if(it==='5-year loss runs') parts.push('Loss runs attached: 2 claims in 5 years, $18,400 incurred');
+ else if(it==='Prior carrier and policy expiry') parts.push('Prior carrier: Hudson Mutual (illustrative), expires 12/31/2026');
+ else if(it==='Annual revenue') parts.push('Annual revenue: $2.4M (illustrative)');
+ else if(it==='Security plan and site map') parts.push('Security plan v3 and site map attached');
+ else parts.push('Alcohol: 4 bars, licensed bartenders, last call 22:00'); }); u.reply=parts.join('<br>'); u.status='Received'; render(); }
+
+function screenXS(){
+ return `<div class="eyebrow">Cross-sell</div><h1>B2C customers who want other lines of insurance</h1><div class="sub">Consumers who book security through Shadow can opt in to receive quotes for other coverage. Only customers who opt in appear here, and names stay private (IDs only).</div>
+ <div class="card"><table><tr><th>Customer</th><th>Why they are a fit</th><th>Interested in</th><th>Opted in</th><th></th></tr>${XS.map((x,i)=>{const q=S.xs[i];return `<tr><td class="mono">${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]?chip('yes','ok'):chip('no','bad')}</td><td>${!x[3]?'<span class="mut">No marketing consent</span>':q==='sent'?chip('Quote sent','ok'):q==='req'?`<button class="btn sm" onclick="S.xs[${i}]='sent';render()">Send quote ($${[620,1150,980,430,1700,760][i].toLocaleString()}/yr est.)</button>`:`<button class="btn sm" onclick="S.xs[${i}]='req';render()">Prepare quote</button>`}</td></tr>`}).join('')}</table></div>`;
+}
+function screenClaim(){
+ const c=CLAIMS[S.claimIdx]; const k=S.claimStep;
+ return `<div class="eyebrow">Claims</div><h1>What a claim looks like</h1><div class="sub">If something goes wrong, the evidence is already in the platform. Pick a scenario and step through it.</div>
+ <div class="row"><select onchange="S.claimIdx=+this.value;S.claimStep=0;render()">${CLAIMS.map((x,i)=>`<option value="${i}" ${i===S.claimIdx?'selected':''}>${x.n}</option>`).join('')}</select><div class="sp"></div><button class="btn" onclick="S.claimStep=Math.max(0,S.claimStep-1);render()">Back</button><button class="btn fill" onclick="S.claimStep=Math.min(${c.steps.length},S.claimStep+1);render()">Next step</button></div>
+ <div class="grid g2" style="margin-top:12px"><div class="card"><h2>Claim file</h2><div class="kv">${c.facts.map(f=>`<div>${f[0]}</div><div>${f[1]}</div>`).join('')}</div></div>
+ <div class="card"><h2>Timeline</h2>${c.steps.map((s,i)=>`<div class="step ${i>=k?'dim':''}"><div class="n">${i+1}</div><div><b>${s[0]}</b><div class="mut">${i<k?s[1]:'Waiting'}</div></div></div>`).join('')}</div></div><div class="note">Amounts and parties are illustrative.</div>`;
+}
+function screenOut(){
+ const yrs=['2027','2028','2029']; const tot=[0,0,0]; const cnt=[0,0,0];
+ CAT.forEach(c=>c[2].forEach((n,i)=>{tot[i]+=n*c[1];cnt[i]+=n;}));
+ const com=+(S.com??10); const mx=Math.max(...tot);
+ const W=520,H=240; let bars='';
+ yrs.forEach((y,i)=>{ let y0=H-30; const x=60+i*160; CAT.forEach((c,j)=>{const h=(c[2][i]*c[1])/mx*(H-60); y0-=h; bars+=`<rect x="${x}" y="${y0}" width="90" height="${h}" fill="${COL[j]}"/>`;}); bars+=`<text x="${x+45}" y="${H-12}" text-anchor="middle" fill="#9b978c" font-size="13">${y}</text><text x="${x+45}" y="${y0-6}" text-anchor="middle" fill="#efe9db" font-size="13">${'$'+(tot[i]/1e6).toFixed(1)}M</text>`; });
+ return `<div class="eyebrow">Revenue outlook</div><h1>Premium written through the platform, 2027 to 2029</h1><div class="sub">An illustrative scenario for discussion, not a forecast. Policy counts and average premiums are editable; change a number to see the totals update.</div>
+ <div class="grid g2"><div class="card"><svg viewBox="0 0 ${W} ${H}" width="100%">${bars}</svg><div>${CAT.map((c,j)=>`<span class="pill"><i style="display:inline-block;width:10px;height:10px;background:${COL[j]};margin-right:6px"></i>${c[0]}</span>`).join('')}</div></div>
+ <div class="grid"><div class="card kpi"><div class="l">2027 premium</div><div class="v">${money(tot[0])}</div></div><div class="card kpi"><div class="l">2028 premium (${(tot[1]/tot[0]).toFixed(1)}x)</div><div class="v">${money(tot[1])}</div></div><div class="card kpi"><div class="l">2029 premium (${(tot[2]/tot[1]).toFixed(1)}x vs 2028)</div><div class="v">${money(tot[2])}</div></div></div></div>
+ <div class="card" style="margin-top:14px"><table><tr><th>Policy type</th><th>Avg premium</th><th>2027 policies</th><th>2028 policies</th><th>2029 policies</th></tr>${CAT.map((c,j)=>`<tr><td>${c[0]}</td><td><input type="number" value="${c[1]}" onchange="CAT[${j}][1]=+this.value;render()"></td>${[0,1,2].map(i=>`<td><input type="number" value="${c[2][i]}" onchange="CAT[${j}][2][${i}]=+this.value;render()"></td>`).join('')}</tr>`).join('')}<tr><td><b>Total policies</b></td><td></td>${cnt.map(n=>`<td><b>${n.toLocaleString()}</b></td>`).join('')}</tr></table>
+ <div class="row" style="margin-top:12px"><label>Illustrative commission %</label><input type="number" value="${com}" onchange="S.com=+this.value;render()"><span class="mut">placeholder, to be set with Gallagher</span><div class="sp"></div><b>Commission: ${yrs.map((y,i)=>y+' '+money(tot[i]*com/100)).join(' &middot; ')}</b></div></div>`;
+}
+
+function render(){
+ $('#nav').innerHTML=nav.map(n=>`<button class="${S.screen===n[0]?'on':''}" onclick="go('${n[0]}')">${n[1]}</button>`).join('');
+ const m={feed:screenFeed,req:screenReq,track:screenTrack,cov:screenCov,ven:screenVen,uw:screenUW,xs:screenXS,claim:screenClaim,out:screenOut};
+ $('#main').innerHTML=m[S.screen]();
+}
+render();
+</script></body></html>
