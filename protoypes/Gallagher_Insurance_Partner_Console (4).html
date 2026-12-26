@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadow x Gallagher: Insurance Partner Console (Clickable Demo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>window.L||document.write('<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"><\/script>')</script>
+<style>
+:root{--bg:#0a0a0b;--panel:#111113;--panel2:#16161a;--line:#26262b;--gold:#d4a843;--gold2:#8d7230;--text:#efe9db;--mut:#9b978c;--ok:#5bb98c;--warn:#e0a23a;--bad:#d9605a;--blue:#6aa7d8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Barlow Condensed',Arial Narrow,sans-serif;font-size:17px}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line);background:#0d0d0f;position:sticky;top:0;z-index:5}
+.brand{font-family:'JetBrains Mono',monospace;letter-spacing:.2em;color:var(--gold);font-size:14px}
+.demo{background:#2a2110;color:var(--gold);padding:4px 10px;border:1px solid var(--gold2);font-size:12px}
+.wrap{display:flex;min-height:calc(100vh - 56px)}
+nav{width:210px;border-right:1px solid var(--line);padding:16px 0;background:#0c0c0e;flex:none}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:var(--mut);padding:11px 20px;font:inherit;font-size:17px;cursor:pointer}
+nav button:hover{color:var(--text)}nav button.on{color:var(--gold);border-left-color:var(--gold);background:#141412}
+main{flex:1;padding:24px 28px;max-width:1280px}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:38px;margin:4px 0 6px}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:26px;margin:0 0 10px}
+.eyebrow{color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.sub{color:var(--mut);margin-bottom:18px;max-width:900px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.card{background:var(--panel);border:1px solid var(--line);padding:16px 18px}
+.kpi .v{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--text)}.kpi .l{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:16px}th{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid #1c1c20;vertical-align:top}tr.click{cursor:pointer}tr.click:hover td{background:#16161a}
+.chip{display:inline-block;padding:2px 9px;border:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:2px}
+.c-new{color:var(--blue);border-color:#2c4a63}.c-ok{color:var(--ok);border-color:#2b5d49}.c-warn{color:var(--warn);border-color:#6a5223}.c-bad{color:var(--bad);border-color:#6b2f2c}.c-gold{color:var(--gold);border-color:var(--gold2)}
+.btn{background:transparent;border:1px solid var(--gold2);color:var(--gold);padding:8px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:#2a2110}.btn.fill{background:#5a4820;color:var(--text);border-color:var(--gold2)}.btn.sm{padding:4px 10px;font-size:11px}.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.note{border-left:3px solid var(--gold);padding:8px 12px;background:#14130f;color:var(--mut);margin:10px 0}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:14px 0}.tabs button{background:none;border:0;color:var(--mut);padding:9px 16px;font:inherit;cursor:pointer;border-bottom:2px solid transparent}.tabs button.on{color:var(--gold);border-bottom-color:var(--gold)}
+.kv{display:grid;grid-template-columns:190px 1fr;gap:6px 14px}.kv div:nth-child(odd){color:var(--mut)}
+.tl{display:flex;gap:6px;margin:10px 0 16px}.tl button{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--mut);padding:8px 6px;cursor:pointer;font:inherit;font-size:15px}.tl button.on{border-color:var(--gold);color:var(--gold)}.tl button.past{color:var(--text);border-color:#3a3a40}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.mut{color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:20}.modal .box{background:var(--panel);border:1px solid var(--gold2);max-width:760px;width:92%;max-height:86vh;overflow:auto;padding:22px}
+.bar{height:10px;background:#1b1b1f;border:1px solid var(--line)}.bar i{display:block;height:100%;background:var(--gold)}
+input,select{background:#0c0c0e;border:1px solid var(--line);color:var(--text);padding:6px 8px;font:inherit}
+input[type=number]{width:96px}
+.step{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #1c1c20}.step .n{width:28px;height:28px;border:1px solid var(--gold2);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;flex:none}.step.dim{opacity:.35}
+.pill{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;background:#1a1a1e;border:1px solid var(--line);font-size:14px}
+@media(max-width:900px){.g4,.g3,.g2{grid-template-columns:1fr}nav{width:150px}}
+.zt{font:600 11px 'JetBrains Mono',monospace;background:rgba(10,10,11,.88);color:#efe9db;border:1px solid #8d7230;padding:1px 4px}
+.leaflet-popup-content-wrapper{background:#111113;color:#efe9db;border:1px solid #8d7230;border-radius:2px}.leaflet-popup-tip{background:#111113}.leaflet-popup-content{font:16px/1.35 'Barlow Condensed',sans-serif;margin:10px 14px}
+.dot.sup{width:14px;height:14px;border:2px solid #fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+@media print{header,nav,.noprint,.btn,select{display:none!important}body{background:#fff;color:#000}main{padding:0;max-width:none}.card{background:#fff;border-color:#999}td,th,h1,h2{color:#000}.mut{color:#444}.eyebrow{color:#555}}
+#jmap{height:640px;border:1px solid var(--line);position:relative;z-index:0;background:#0a0a0b}
+.jdot{width:14px;height:14px;border-radius:50%;border:2px solid #000;box-shadow:0 0 0 2px rgba(212,168,67,.3)}.jsup{width:16px;height:16px;border:2px solid #fff}.jpulse{box-shadow:0 0 0 7px rgba(212,168,67,.4)}
+.jlbl{position:absolute;left:20px;top:-3px;white-space:nowrap;font:600 12px 'JetBrains Mono',monospace;color:#efe9db;background:rgba(0,0,0,.75);padding:1px 5px}
+#lmap{height:520px;border:1px solid var(--line);position:relative;z-index:0;background:#0a0a0b}
+.mk .dot{width:16px;height:16px;border-radius:50%;border:2px solid #000;box-shadow:0 0 0 2px rgba(212,168,67,.35)}
+.dot.gold{background:#d4a843}.dot.gold2{background:#e8c878}.dot.blue{background:#6aa7d8;box-shadow:0 0 0 4px rgba(106,167,216,.35)}.dot.sq{border-radius:2px;background:#efe9db;width:12px;height:12px;margin:2px}.dot.sm{width:9px;height:9px;margin:4px;box-shadow:none}
+.mk .lbl{position:absolute;left:20px;top:-2px;white-space:nowrap;font:600 12px 'JetBrains Mono',monospace;color:#efe9db;background:rgba(0,0,0,.7);padding:1px 5px}
+.leaflet-tooltip{background:#111113;color:#efe9db;border:1px solid #8d7230}
+iframe#svf{width:100%;height:320px;border:0;margin-top:10px;background:#0c0c0e}
+</style></head><body>
+<header><div class="brand">SHADOW &times; GALLAGHER &middot; INSURANCE PARTNER CONSOLE</div><a href="index.html" style="color:#9b978c;font-size:14px;text-decoration:none">&larr; Back to all views</a><div class="demo mono">Illustrative demo &middot; client names for illustration only &middot; sample data</div></header>
+<div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
+<div id="modalHost"></div>
+<script>
+const $=s=>document.querySelector(s);
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const nav=[['feed','Live Feed'],['req','Requests'],['ops','Live Jobs'],['track','Detail Tracker'],['map','Live Map & Street View'],['cov','Coverage & Premium'],['ven','Vendor COIs'],['uw','Underwriting'],['xs','Cross-sell (B2C)'],['claim','Claims'],['rep','Event Report'],['out','Revenue Outlook']];
+let S={screen:'feed',sel:'RQ-0412',tab:'Event',stage:0,trackSel:'RQ-0412',claimIdx:0,job:'RQ-0471',jobStep:0,jobTab:'Timeline',repSel:'RQ-0412',sv:0,claimStep:0,uwLog:[],xs:{},
+ vendorState:{}};
+
+/* ---------- DATA ---------- */
+const REQ=[
+{id:'RQ-0412',short:'Chelsea Piers Concert',client:'Harbor Sound Live LLC',kind:'Large event',date:'Sat, Jun 12, 2027',time:'15:00 - 23:30',venue:'Chelsea Piers, Pier 60, Manhattan',
+ precinct:'10th Precinct, 230 W 20th St (Sectors 10A / 10B)',officers:30,status:'New',
+ info:[['Event type','Outdoor / indoor concert, one headliner'],['Expected attendance','4,000 guests'],['Alcohol','Served at 4 bars by licensed bartenders'],['Outside vendors','5 food and beverage vendors, each with own insurance'],['Security plan','Approved v3, 7 posts, 30 officers (1 Lt, 2 Sgt, 27 PO)'],['Paid-detail request','PD-27-06-0412, submitted 21 days prior']],
+ cov:[['Commercial General Liability','$2M each occurrence / $4M aggregate',4300],['Liquor Liability','$2M each common cause',2900],['Umbrella / Excess','$5M',2100],['Assault & Battery sublimit','$500K',400]],
+ ai:['City of New York','New York City Police Department','Chelsea Piers L.P. (venue)'],policy:'GL-CP-27-0412'},
+{id:'RQ-0460',short:'Central Park concert',client:'Park Sound Presents LLC',kind:'Large event',date:'Sat, Aug 14, 2027',time:'12:00 - 23:30',venue:'Central Park, Great Lawn. Geofence runs from W 110th St south to Bethesda Fountain',
+ precinct:'Multi-precinct: 22nd (Central Park) with 20th, 23rd, 24th and 19th',officers:100,status:'New',
+ info:[['Event type','Large outdoor concert, Great Lawn main stage'],['Expected attendance','50,000 guests'],['Geofenced area','From W 110th St south to Bethesda Fountain, 8 security zones'],['NYPD security plan','Plan SP-27-0460 on file, reviewed and approved by the NYPD'],['Officers','100: 40 from the 22nd, 20 from the 20th, 15 each from the 23rd and 24th, 10 from the 19th'],['Alcohol','Licensed concessions only, in fenced beverage areas'],['Paid-detail request','PD-27-08-0460, submitted 45 days prior']],
+ cov:[['Commercial General Liability','$5M each occurrence / $10M aggregate',4500],['Liquor Liability','$2M each common cause',2600],['Umbrella / Excess','$10M',2500],['Assault & Battery sublimit','$1M',400]],
+ ai:['City of New York','New York City Police Department','NYC Parks and Central Park Conservancy (venue)'],policy:'GL-CP-27-0460'},
+{id:'RQ-0471',short:'Goldman Sachs HQ: 24-hour detail',client:'Goldman Sachs',kind:'24-hour NYPD detail',date:'Mon, Mar 15, 2027',time:'24 hours, 3 shifts (07:00, 15:00, 23:00)',venue:'Lower Manhattan headquarters, West Street area',
+ precinct:'1st Precinct, 16 Ericsson Pl (with 6th Precinct support)',officers:15,status:'New',
+ info:[['Request','Building security around the headquarters, created by the client facilities director'],['Shifts','3 shifts x (1 supervisor + 4 officers) = 12 officers and 3 supervisors'],['Tasks','Random entry and egress checks, roof and stairwell patrols, recorded handovers'],['NYPD approval','Approved Fri 14:05'],['Paid-detail request','PD-27-03-0471']],
+ cov:[['Commercial General Liability','$2M each occurrence / $4M aggregate',4100],['Umbrella / Excess','$5M',2200]],
+ ai:['City of New York','New York City Police Department'],policy:'GL-HQ-27-0471'},
+{id:'RQ-0472',short:'Morgan Stanley: ADS executive mission',client:'Morgan Stanley with Apollo Defense Strategy (ADS)',kind:'Executive mission',date:'5-day trip, Wall Street to Kyiv and London',time:'Day 1 05:30 to Day 5 17:15',venue:'Wall Street to Teterboro, Kyiv, London, back to Manhattan. A private ADS job, not an NYPD detail',
+ precinct:'Not an NYPD job. Private security contractor: Apollo Defense Strategy',officers:4,status:'New',
+ info:[['Requested by','Morgan Stanley executive assistant'],['Contractor','Apollo Defense Strategy, 4-operator team (former Special Forces and Secret Service), quote $750,000'],['Risk','HIGH: destination is an active war zone (State Department Level 4)'],['Insurance order','Morgan Stanley policy is primary, ADS policy is secondary, each names the other as additional insured'],['Plan','Mission-specific security plan sent with the quote and approved'],['Plan changes','Minor changes are mission changes. A FRAGO is a major change that alerts all parties']],
+ cov:[['Primary (Morgan Stanley): kidnap, ransom and extortion with war-risk endorsement','$10M',38000],['Primary (Morgan Stanley): AD&D and catastrophic injury','$10M',16000],['Primary (Morgan Stanley): medical and security evacuation, crisis response','$5M',12000],['Primary (Morgan Stanley): political violence and war risk','$10M',32000],['Secondary (ADS): high-stakes professional liability incl. catastrophic injury','$10M',14000],['Secondary (ADS): general liability and hired / non-owned auto','$5M',3500],['Secondary (ADS): operator accident, medical and repatriation','$2M per operator',2500]],
+ ai:['Morgan Stanley (additional insured on ADS policy)','Apollo Defense Strategy (additional insured on Morgan Stanley policy)'],policy:'PRIM-MS-27-0472 / SEC-ADS-27-0472'},
+{id:'RQ-0388',short:'Executive protection detail',client:'Meridian Partners (principal withheld)',kind:'Executive protection',date:'Tue, Mar 9, 2027',time:'07:30 - 09:40',venue:'Pickup: Midtown hotel, 6th Ave & W 55th St. Drop-off: Empire State Building, 350 Fifth Ave',
+ precinct:'14th Precinct (Midtown South), 357 W 35th St: destination command. Pickup in 18th Precinct area',officers:4,status:'New',
+ info:[['Detail','4 officers and 1 principal'],['Movement','Officers drive to pickup, collect the principal, transport to a set destination'],['Vehicles','2 vehicles: lead car and principal car'],['Route','Planned primary and alternate, reviewed with precinct'],['Paid-detail request','PD-27-03-0388'],['Kidnap and ransom','K&R underwriting needs the travel itinerary and a threat assessment']],
+ cov:[['Commercial General Liability','$1M / $2M',1350],['Hired & Non-owned Auto Liability','$2M combined single limit',1400],['Umbrella / Excess','$2M',900],['Kidnap, Ransom & Extortion (K&R)','$5M limit, with 24/7 crisis-response hotline and consultants',2850]],
+ ai:['City of New York','New York City Police Department'],policy:'GL-EP-27-0388'},
+{id:'RQ-0431',short:'Lenox & Pine Boutique',client:'Lenox & Pine Boutique LLC',kind:'Retail',date:'Annual, from Feb 1, 2027',time:'Holiday and sale-day details',venue:'SoHo, Manhattan',precinct:'5th Precinct area (illustrative)',officers:2,status:'New',
+ info:[['Business','Apparel boutique, 1 location'],['Employees','9'],['Detail need','Sale days, opening nights']],cov:[['General Liability','$1M / $2M',780],['Property','$250K contents',500]],ai:['City of New York','New York City Police Department'],policy:'BOP-RT-27-0431'},
+{id:'RQ-0433',short:'Kestrel Electronics',client:'Kestrel Electronics Inc.',kind:'Retail',date:'Annual, from Feb 15, 2027',time:'Weekend and launch-day details',venue:'Midtown, Manhattan',precinct:'Midtown North area (illustrative)',officers:3,status:'New',
+ info:[['Business','Consumer electronics, high theft exposure'],['Employees','22'],['Detail need','Product launch days']],cov:[['General Liability','$1M / $2M',1150],['Crime / Theft','$250K',1350],['Property','$600K contents',950]],ai:['City of New York','New York City Police Department'],policy:'BOP-RT-27-0433'},
+{id:'RQ-0440',short:'Dalton Street Market',client:'Dalton Street Market Corp.',kind:'Retail',date:'Annual, from Mar 1, 2027',time:'Late-night details',venue:'Harlem, Manhattan',precinct:'28th Precinct area (illustrative)',officers:1,status:'New',
+ info:[['Business','24-hour grocery, sells beer and wine'],['Employees','14'],['Detail need','Late-night coverage']],cov:[['General Liability','$1M / $2M',900],['Liquor Liability','$1M',640]],ai:['City of New York','New York City Police Department'],policy:'GL-RT-27-0440'},
+{id:'RQ-0447',short:'Atlas Sneaker Pop-up',client:'Atlas Drop LLC',kind:'One-day event',date:'Sat, Apr 3, 2027',time:'10:00 - 18:00',venue:'Lower East Side, Manhattan',precinct:'7th Precinct area (illustrative)',officers:2,status:'New',
+ info:[['Event','One-day sneaker release, about 400 in line'],['Employees','6'],['Alcohol','None']],cov:[['One-day Event General Liability','$1M / $2M',310]],ai:['City of New York','New York City Police Department'],policy:'EV-27-0447'},
+{id:'RQ-0452',short:'Orion Fine Jewelry',client:'Orion Fine Jewelry Inc.',kind:'Retail',date:'Annual, from Mar 15, 2027',time:'Event and holiday details',venue:'47th Street, Manhattan',precinct:'Midtown South area (illustrative)',officers:2,status:'New',
+ info:[['Business','Jewelry retail and repair'],['Employees','11'],['Detail need','Holiday and trunk-show days']],cov:[['General Liability','$1M / $2M',1100],['Jewelers Block','$750K',2950]],ai:['City of New York','New York City Police Department'],policy:'JB-RT-27-0452'}
+];
+const total=r=>r.cov.reduce((a,c)=>a+c[2],0);
+const VEND=[
+{n:'Smokehouse Street Eats',t:'BBQ food truck',lim:'$1M / $2M GL',st:'On file'},
+{n:'Bao Brothers Cart',t:'Dumpling cart',lim:'$1M / $2M GL',st:'On file'},
+{n:'Craft Pour Beverage Co.',t:'Beer and cocktail service',lim:'$2M GL + $1M liquor',st:'On file'},
+{n:'Sweet Corner Desserts',t:'Dessert stand',lim:'Pending',st:'Missing'},
+{n:'Fresh Squeeze Lemonade',t:'Non-alcoholic drinks',lim:'Expired 04/2027',st:'Expired'}];
+const POSTS=[['P1','North Gate Entry',6],['P2','South Gate Entry',4],['P3','Main Stage Barricade',6],['P4','Bar / Beverage Areas',4],['P5','Vendor Row',3],['P6','VIP / Backstage',3],['P7','Perimeter & Parking',4]];
+const STG={RQ0412:['15:00 Briefing','16:00 Posts set','18:00 Doors open','20:00 Headliner','22:30 Egress','23:30 Closeout'],
+ RQ0388:['07:30 Brief & inspect','08:15 Depart staging','08:40 Principal pickup','09:05 En route','09:25 Arrive','09:40 Hand-off done']};
+/* tasks: [post, task, stage, state, time, note, blotter] */
+const TASK12=[
+['P1','Check-in at post and radio test',0,'done','14:52'],['P2','Check-in at post and radio test',0,'done','14:55'],['P3','Check-in at post and radio test',0,'late','15:18','1 officer 18 min late. Lt. annotated and covered the post.','BL-0412-01'],
+['P4','Check-in and ID verification station set',1,'done','15:48'],['P5','Check vendor COIs against vendor list',1,'done','15:40','2 vendors flagged: dessert COI missing, lemonade COI expired.','BL-0412-02'],['P6','Credential check, backstage access list',1,'done','15:55'],['P7','Perimeter walk and barrier check',1,'done','15:35'],
+['P1','Bag check lane opened',2,'done','17:58'],['P2','Bag check lane opened',2,'done','17:59'],['P1','Bag-check count, 18:30-19:00 log',2,'late','19:12','Count logged late and annotated. Entry added to the blotter.','BL-0412-03'],['P4','ID check at all four bars',2,'done','18:05'],['P5','Alcohol-compliance round, Vendor Row',3,'missed','--','Not completed. Officer reassigned to a medical call at 20:15. Annotated, blotter entry created.','BL-0412-04'],
+['P3','Barricade integrity check at headliner',3,'done','19:58'],['P6','VIP deck headcount',3,'done','20:05'],['P4','Last-call coordination with bar manager',4,'done','22:10'],['P2','Egress lane control',4,'done','22:32'],['P7','Parking and loading area clear',4,'done','22:50'],
+['P3','Barricade sweep',5,'done','23:20'],['P5','Vendor Row close-out sign-off',5,'done','23:25'],['P1','All posts released, final headcount',5,'done','23:30']];
+const BLOT12=[['BL-0412-01','14:52 - 15:18','P3','Late check-in. Post covered by Lt. No coverage gap.'],['BL-0412-02','15:40','P5','Vendor COI discrepancies flagged to Gallagher and client: Sweet Corner Desserts (missing), Fresh Squeeze Lemonade (expired).'],['BL-0412-03','19:12','P1','Bag-check log for 18:30-19:00 entered late.'],['BL-0412-04','20:15','P5','Alcohol-compliance round not completed. Officer pulled to medical call. Round completed by P4 supervisor at 20:48.'],['BL-0412-05','21:40','P5','Patron slip near Vendor Row. EMS transport. Incident report filed (see Claims).']];
+const TASK88=[
+['Lead','Team brief with precinct, route and alternate reviewed',0,'done','07:32'],['Driver','Vehicle inspection, fuel and radio',0,'done','07:45'],['Advance','Pickup site walk-through',0,'done','07:50'],['Rear','Follow-car positions confirmed',0,'done','07:55'],
+['Lead','Depart staging area, check-in to dispatch',1,'done','08:16'],['Advance','Arrive at hotel pickup, site clear',2,'done','08:36'],['Driver','Principal in vehicle, check-in logged',2,'done','08:41'],
+['Lead','Route status check-in at 34th St',3,'late','09:07','Street closure at 34th St. Alternate route used. Delay 4 minutes. Annotated.','BL-0388-01'],['Rear','Follow-car convoy check-in',3,'done','09:06'],
+['Driver','Arrival at Empire State Building drop-off',4,'done','09:26'],['Advance','Lobby handoff and escort',4,'done','09:30'],['Lead','Detail complete, vehicles released',5,'done','09:41']];
+const BLOT88=[['BL-0388-01','09:07','Lead','Route change at W 34th St due to closure. Alternate route used. Principal unaffected. Arrival 09:26 vs 09:22 plan.']];
+const OFF88=[['Lead','Sgt. (ID A-201)'],['Driver','PO (ID A-202)'],['Advance','PO (ID A-203)'],['Rear','PO (ID A-204)']];
+const CAT=[['Large events (up to $10K)',6500,[150,520,2000]],['Mid-size events',2400,[900,3600,14000]],['Executive protection and special details',5200,[320,1100,4200]],['Retail and commercial policies',1100,[1900,9500,36000]],['One-day event policies',310,[2800,14000,52000]],['B2C cross-sell lines',850,[1400,9000,40000]],['High-risk missions',118000,[6,40,140]]];
+const COL=['#d4a843','#6aa7d8','#5bb98c','#c77d4a','#9b8ad4','#8d8a80'];
+const XS=[['B2C-1042','Booked a personal security detail','Renters + umbrella',true],['B2C-1057','Booked event security, wedding','Special event + liquor',true],['B2C-1063','Books weekly details for a home','Homeowners + umbrella',true],['B2C-1071','Frequent traveler, uses details abroad','Travel + personal accident',true],['B2C-1088','Owns a vehicle, uses driver detail','Personal auto',false],['B2C-1094','Collector, high-value items','Valuable articles',true]];
+const CLAIMS=[
+{n:'Concert: patron slip-and-fall',facts:[['Event','Chelsea Piers concert, RQ-0412'],['Time','21:40, Vendor Row'],['Policy','GL-CP-27-0412 (Commercial General Liability)'],['Reported by','Officer at Post P5 via app']],
+ steps:[['Incident logged','Officer records the incident in the app: location, photos, two witness names, EMS unit number. Time-stamped 21:42.'],['Blotter entry created','BL-0412-05 is linked to the event timeline. Supervisor reviews and signs off 21:55.'],['First notice sent to Gallagher','Evidence pack is sent automatically: security plan, check-in log, photos, witness statements, post assignments.'],['Coverage verified','Policy in force at the time of loss. NYPD and City are additional insureds. Venue is also named.'],['Responsible vendor identified','Spill traced to Craft Pour Beverage Co. Their COI names the client as additional insured, so a tender of defense is issued to their carrier.'],['Adjuster assigned and reserve set','Initial reserve $45,000 (illustrative). Gallagher sends status updates through the console.']]},
+{n:'Executive detail: minor collision',facts:[['Event','Executive detail, RQ-0388'],['Time','09:11, W 34th St'],['Policy','Hired & Non-owned Auto, $2M CSL'],['Reported by','Driver via app']],
+ steps:[['Incident logged','Driver records the collision: photos, other party details, location. Time-stamped 09:12.'],['Blotter entry created','Linked to the detail timeline. Principal confirmed uninjured and transferred to the second vehicle.'],['First notice sent to Gallagher','Evidence pack: route log, vehicle inspection from 07:45, check-in timestamps, photos.'],['Coverage verified','Hired-auto coverage in force. City and NYPD named as additional insureds.'],['Third-party damage assessed','Other vehicle damage estimate $6,200 (illustrative). No injuries reported.'],['Adjuster assigned and reserve set','Initial reserve $8,500 (illustrative).']]},
+{n:'Executive detail: kidnap threat (K&R)',facts:[['Event','Executive detail, RQ-0388'],['Time','08:50, threat call to principal office'],['Policy','Kidnap, Ransom & Extortion, $5M limit'],['Reported by','Lead officer via app']],
+ steps:[['Threat logged','Lead officer logs the call details. The principal stays in the vehicle and the route is held. Time-stamped 08:52.'],['Blotter entry and NYPD notified','The entry is restricted to need-to-know. The precinct supervisor is notified and the detail is reassigned a new route.'],['Notice to Gallagher and the K&R carrier','Gallagher passes notice to the carrier 24/7 crisis line. The detail log, route data and check-ins are shared on a restricted basis.'],['Coverage verified','K&R policy in force. Coverage limits and the confidentiality requirements are confirmed.'],['Crisis-response consultant engaged','A consultant joins by phone within the hour. Gallagher tracks the file and the carrier directs response decisions.'],['Reserve set','Initial reserve for response costs $150,000 (illustrative).']]}];
+
+/* ---------- helpers ---------- */
+const chip=(t,c)=>`<span class="chip c-${c}">${t}</span>`;
+const stChip=s=>s==='Bound'?chip('Bound','ok'):s==='Info requested'?chip('Info requested','warn'):chip('New request','new');
+function modal(html){ $('#modalHost').innerHTML=`<div class="modal" onclick="if(event.target===this)closeM()"><div class="box">${html}<div style="margin-top:16px"><button class="btn" onclick="closeM()">Close</button></div></div></div>`; }
+function closeM(){ $('#modalHost').innerHTML=''; }
+function go(s){ S.screen=s; render(); window.scrollTo(0,0); }
+const byId=id=>REQ.find(r=>r.id===id);
+const boundList=()=>REQ.filter(r=>r.status==='Bound');
+const boundPrem=()=>boundList().reduce((a,r)=>a+total(r),0);
+
+/* ---------- screens ---------- */
+function screenFeed(){
+ const b=boundList(),pend=REQ.length-b.length;
+ const feed=[];
+ REQ.forEach((r,i)=>{ feed.push([`T-${(21-i*3)}d`,r.status==='Bound'?`Coverage bound: ${r.short} (${money(total(r))})`:`New request: ${r.short}, ${r.client}`,r.status==='Bound'?'ok':'new',r.id]); });
+ S.uwLog.forEach(u=>feed.unshift(['now',`Information request sent to ${u.client}: ${u.items.join(', ')}`,'warn','uw']));
+ return `<div class="eyebrow">Live feed</div><h1>What Gallagher sees as requests arrive</h1>
+ <div class="sub">Each customer who books NYPD paid-detail security through Shadow must carry liability coverage and name the NYPD (and the City) as additional insured. Requests arrive here already structured, with the event, the precinct and the officer count attached.</div>
+ <div class="grid g4"><div class="card kpi"><div class="v">${REQ.length}</div><div class="l">Requests received</div></div><div class="card kpi"><div class="v">${pend}</div><div class="l">Awaiting review</div></div><div class="card kpi"><div class="v">${b.length}</div><div class="l">Policies bound</div></div><div class="card kpi"><div class="v">${money(boundPrem())}</div><div class="l">Premium bound</div></div></div>
+ <div class="card" style="margin-top:14px"><div class="row"><h2 style="margin:0">Activity</h2><div class="sp"></div><button class="btn" onclick="bindAll()">Bind all requests</button></div>
+ <table><tr><th>When</th><th>Event</th><th></th></tr>${feed.map(f=>`<tr class="click" onclick="${f[3]==='uw'?"go('uw')":`openReq('${f[3]}')`}"><td class="mono">${f[0]}</td><td>${f[1]}</td><td>${chip(f[2]==='ok'?'bound':f[2]==='new'?'new':'info',f[2])}</td></tr>`).join('')}</table></div>`;
+}
+function bindAll(){ REQ.forEach(r=>{r.status='Bound'}); render(); }
+function openReq(id){ S.sel=id; S.tab='Event'; S.screen='req'; render(); window.scrollTo(0,0); }
+function screenReq(){
+ const r=byId(S.sel);
+ const list=`<div class="card"><table><tr><th>ID</th><th>Request</th><th>Type</th><th>Officers</th><th>Premium</th><th>Status</th></tr>${REQ.map(x=>`<tr class="click" onclick="openReq('${x.id}')" style="${x.id===S.sel?'background:#17150f':''}"><td class="mono">${x.id}</td><td>${x.short}<div class="mut" style="font-size:14px">${x.client}</div></td><td>${x.kind}</td><td>${x.officers}</td><td>${money(total(x))}</td><td>${stChip(x.status)}</td></tr>`).join('')}</table></div>`;
+ const tabs=['Event','Precinct & officers','Coverage','Documents','Map & street view'];
+ let body='';
+ if(S.tab==='Event') body=`<div class="kv">${[['Client',r.client],['Date',r.date],['Hours',r.time],['Location',r.venue],...r.info].map(a=>`<div>${a[0]}</div><div>${a[1]}</div>`).join('')}</div>`;
+ if(S.tab==='Precinct & officers'){
+  body=`<div class="note"><b>Assigned precinct:</b> ${r.precinct}<br><span class="mut">Precinct assignment shown here is illustrative and set by the NYPD Paid Detail program.</span></div><div class="kv"><div>Officers assigned</div><div>${r.officers}</div><div>Check-in feed</div><div>Live once the detail starts (see Detail Tracker)</div><div>Blotter access</div><div>Gallagher can open any blotter entry tied to this event</div></div><div style="margin-top:12px"><button class="btn" onclick="S.trackSel='${r.id}';go('track')" ${['RQ-0412','RQ-0388','RQ-0460'].includes(r.id)?'':'disabled'}>Open detail tracker</button> ${LOC[r.id].kind==='step'?`<button class="btn fill" onclick="S.job='${r.id}';S.jobStep=0;go('ops')">Open live job</button>`:''} <button class="btn" onclick="S.repSel='${r.id}';go('rep')">Open event report</button></div>${rosterHtml(r.id)}`; }
+ if(S.tab==='Coverage') body=`<table><tr><th>Coverage</th><th>Limit</th><th>Premium</th></tr>${r.cov.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td>${money(c[2])}</td></tr>`).join('')}<tr><td><b>Total</b></td><td></td><td><b>${money(total(r))}</b></td></tr></table><div style="margin-top:10px">Additional insureds: ${r.ai.map(a=>`<span class="pill">${a}</span>`).join('')}<span class="pill">${r.client} (named insured)</span></div>`;
+ if(S.tab==='Documents') body=`<table><tr><th>Document</th><th>Status</th></tr><tr><td>Paid-detail request</td><td>${chip('received','ok')}</td></tr><tr><td>Security plan</td><td>${chip(r.id==='RQ-0460'?'NYPD plan on file':r.id==='RQ-0412'?'v3 approved':'received','ok')}</td></tr><tr><td>Certificate of insurance (NYPD and City additional insured)</td><td>${r.status==='Bound'?chip('issued '+r.policy,'ok'):chip('issued at bind','warn')}</td></tr><tr><td>Loss runs</td><td>${chip('request from Underwriting','warn')}</td></tr></table>`;
+ if(S.tab==='Map & street view') body=`<div class="note">See officers moving on the NYC map and street-level views of ${r.short}.</div>${LOC[r.id].kind==='step'?`<button class="btn fill" onclick="S.job='${r.id}';S.jobStep=0;go('ops')">Open live job</button>`:`<button class="btn fill" onclick="S.sel='${r.id}';S.sv=0;go('map')">Open live map</button>`}`;
+ return `<div class="eyebrow">Requests</div><h1>Incoming policy requests</h1><div class="sub">Click a request to review the event, the assigned precinct and officers, and the coverage package.</div>${list}
+ <div class="card" style="margin-top:14px"><div class="row"><div><div class="eyebrow">${r.id}</div><h2 style="margin:0">${r.short}</h2></div><div class="sp"></div>${stChip(r.status)}<button class="btn" onclick="info('${r.id}')">Request information</button><button class="btn fill" onclick="bind('${r.id}')" ${r.status==='Bound'?'disabled':''}>${r.status==='Bound'?'Coverage active':'Bind coverage'}</button></div>
+ <div class="tabs">${tabs.map(t=>`<button class="${t===S.tab?'on':''}" onclick="S.tab='${t}';render()">${t}</button>`).join('')}</div>${body}</div>`;
+}
+function bind(id){ const r=byId(id); r.status='Bound'; const t=new Date(); render();
+ modal(`<div class="eyebrow">Coverage applied immediately</div><h2>Certificate of insurance issued</h2><div class="kv"><div>Policy</div><div>${r.policy}</div><div>Named insured</div><div>${r.client}</div><div>Additional insureds</div><div>${r.ai.join('; ')}</div><div>Effective</div><div>${r.date}, ${r.time}</div><div>Premium</div><div><b>${money(total(r))}</b></div></div><table style="margin-top:10px"><tr><th>Coverage</th><th>Limit</th></tr>${r.cov.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td></tr>`).join('')}</table><div class="note">The certificate is delivered to the client and to the NYPD Paid Detail program automatically.</div>`); }
+function info(id){ const r=byId(id); if(r.status==='New') r.status='Info requested'; S.uwPre=id; go('uw'); }
+
+const STGX={};
+const TASKCP=[['Z1','Geofence entry check-in, W 110th St',1,'done','13:10'],['Z2','Geofence entry check-in, North Meadow',1,'done','13:15'],['Z3','Main stage barricade check-in',1,'late','13:41','2 officers from the 20th Precinct delayed by a road closure. Post covered by a 22nd Precinct supervisor.','BL-0460-01'],['Z4','Reservoir perimeter walk',1,'done','13:20'],['Z5','Belvedere area check-in',1,'done','13:25'],['Z6','Boathouse area check-in',1,'done','13:30'],['Z7','Bethesda Terrace access control set',1,'done','13:28'],['Z8','East Drive exit routes set',1,'done','13:35'],
+['Z1','Gate screening open',2,'done','14:58'],['Z8','Egress cones and signage placed',2,'done','15:02'],['Z4','Reservoir perimeter patrol, 17:10 round',2,'missed','--','Not completed. Officers redirected to a lost-child search. Round completed 17:40 and annotated.','BL-0460-02'],
+['Z3','Headliner barricade integrity check',3,'done','19:58'],['Z7','Terrace stair crowd-control check',3,'late','19:55','Delayed by a patron fall on the stairs at 19:50. EMS transport. Incident report filed.','BL-0460-03'],['Z5','Crowd density check',3,'done','20:05'],
+['Z2','Egress lane control, North Meadow',4,'done','22:35'],['Z1','Egress lane control, W 110th St',4,'done','22:40'],['Z6','Boathouse area clear',4,'done','22:45'],['Z8','Vendor vehicle exit escort',4,'late','23:05','A vendor truck rolled over a lawn irrigation line. NYC Parks notified.','BL-0460-04'],
+['Z3','Stage and lawn sweep',5,'done','23:25'],['Z1','All posts released, final headcount 100 of 100',5,'done','23:30']];
+const BLOTCP=[['BL-0460-01','13:41','Z3','Late arrival of 2 officers (20th Pct). Post covered, no gap.',null,1],['BL-0460-02','17:10 - 17:40','Z4','Reservoir perimeter round missed during lost-child search. Child reunited 17:32. Round completed 17:40.',null,2],['BL-0460-03','19:50','Z7','Patron fell on Bethesda Terrace stairs. EMS transport. Witness names and photos attached.','Bodily injury (patron fall)',3],['BL-0460-04','23:05','Z8','Vendor truck damaged a lawn irrigation line. NYC Parks notified. Photos attached.','Property damage (NYC Parks)',4]];
+const POSTCP=[['Z1','W 110th St entrance',14],['Z2','North Meadow',10],['Z3','Great Lawn main stage',24],['Z4','Reservoir perimeter',12],['Z5','Belvedere Castle area',10],['Z6','Boathouse and Ramble',8],['Z7','Bethesda Fountain and Terrace',12],['Z8','East Drive exits',10]];
+STG.RQ0460=['12:00 Precinct muster','13:00 Entering geofence','15:00 Gates open','19:30 Headliner','22:30 Egress','23:30 Closeout'];
+BLOT12.forEach((b,i)=>{b[4]=b[0]==='BL-0412-05'?'Bodily injury (patron slip)':null;b[5]=[0,1,2,3,3][i];});
+BLOT88.forEach(b=>{b[4]=null;b[5]=3;});
+const TRK={'RQ-0412':{kind:'event',stages:STG.RQ0412,tasks:TASK12,blot:BLOT12,posts:POSTS},'RQ-0388':{kind:'ep',stages:STG.RQ0388,tasks:TASK88,blot:BLOT88,posts:null},'RQ-0460':{kind:'event',stages:STG.RQ0460,tasks:TASKCP,blot:BLOTCP,posts:POSTCP}};
+function screenTrack(){
+ const ids=Object.keys(TRK);const r=byId(S.trackSel);const T=TRK[r.id];const stages=T.stages;const st=Math.min(S.stage,stages.length-1);
+ const shown=T.tasks.filter(t=>t[2]<=st);
+ const missed=shown.filter(t=>t[3]==='missed').length,late=shown.filter(t=>t[3]==='late').length;
+ const pct=Math.round(shown.length/T.tasks.length*100);
+ const claims=T.blot.filter(b=>b[4]&&b[5]<=st);
+ const top=`<div class="row"><select onchange="S.trackSel=this.value;S.stage=0;S.sv=0;render()">${ids.map(i=>`<option value="${i}" ${i===r.id?'selected':''}>${byId(i).short}</option>`).join('')}</select><div class="sp"></div><button class="btn" onclick="S.repSel='${r.id}';go('rep')">Event report</button><button class="btn" onclick="S.stage=Math.max(0,S.stage-1);render()">Back</button><button class="btn fill" onclick="S.stage=Math.min(${stages.length-1},S.stage+1);render()">Advance clock</button></div>
+ <div class="tl">${stages.map((s,i)=>`<button class="${i===st?'on':i<st?'past':''}" onclick="S.stage=${i};render()">${s}</button>`).join('')}</div>`;
+ const mapRow=`<div class="row" style="margin:6px 0"><div class="eyebrow">Officers arriving: live map</div><div class="sp"></div><span class="mono" id="mclock"></span><button class="btn sm" id="mplay" onclick="playPause()">Pause</button><button class="btn sm" onclick="restartAnim()">Restart</button></div>
+ <div class="grid" style="grid-template-columns:1.6fr 1fr;margin-bottom:14px"><div><div id="lmap"></div></div><div class="card" style="max-height:520px;overflow:auto"><div class="eyebrow">Officer accounting</div><div id="mstat"></div></div></div><div style="margin-bottom:14px">${svPanel(r.id)}</div>`;
+ let left='';
+ if(T.kind==='event'){
+  left=`<div class="card"><h2>Posts and officers</h2><table><tr><th>Post</th><th>Officers</th><th>Checked in</th></tr>${T.posts.map(p=>{const ci=st===0&&r.id==='RQ-0460'?0:(p[0]==='P3'&&st===0?p[2]-1:p[2]);return `<tr><td>${p[0]} ${p[1]}</td><td>${p[2]}</td><td>${ci}/${p[2]} ${ci<p[2]?chip(st===0&&r.id==='RQ-0460'?'mustering':'1 late','warn'):chip('all in','ok')}</td></tr>`}).join('')}</table><div class="mut" style="margin-top:8px">${r.officers} officers${r.id==='RQ-0412'?': 1 Lieutenant, 2 Sergeants, 27 Police Officers':' from 5 precincts, under the 22nd Precinct commander'}</div></div>`;
+ } else {
+  left=`<div class="card"><h2>Officers</h2><table><tr><th>Role</th><th>Officer</th><th>Status</th></tr>${OFF88.map(o=>`<tr><td>${o[0]}</td><td>${o[1]}</td><td>${chip('checked in','ok')}</td></tr>`).join('')}</table><div class="mut" style="margin-top:8px">Assigned precinct: ${r.precinct}</div></div>`; }
+ const tasks=`<div class="card"><div class="row"><h2 style="margin:0">Security plan tasks</h2><div class="sp"></div><button class="btn sm" onclick="showBlot()">Open blotter</button></div>
+ <div class="bar" style="margin:10px 0"><i style="width:${pct}%"></i></div><div class="mut">${shown.length} of ${T.tasks.length} tasks reached. ${chip(missed+' not done','bad')} ${chip(late+' late / annotated','warn')}</div>
+ <table style="margin-top:8px"><tr><th>Post</th><th>Task</th><th>Result</th></tr>${shown.map(t=>`<tr><td class="mono">${t[0]}</td><td>${t[1]}${t[5]?`<div class="${t[3]==='missed'?'bad':'warn'}" style="font-size:14px">Annotation: ${t[5]} <a href="#" style="color:var(--gold)" onclick="showBlot('${t[6]}');return false">${t[6]}</a></div>`:''}</td><td>${t[3]==='done'?chip(t[4],'ok'):t[3]==='late'?chip('late '+t[4],'warn'):chip('not done','bad')}</td></tr>`).join('')||'<tr><td colspan="3" class="mut">No tasks yet</td></tr>'}</table></div>`;
+ const cl=`<div class="card" style="margin-top:14px"><div class="row"><h2 style="margin:0">Incidents uploaded to Gallagher</h2><div class="sp"></div><button class="btn sm" onclick="go('claim')">Open claims</button></div><div class="mut" style="margin:6px 0">Blotter entries that may lead to a claim are sent to Gallagher automatically, with the evidence pack.</div>${claims.length?`<table><tr><th>Blotter</th><th>Time</th><th>Incident</th><th>Claim type</th><th></th></tr>${claims.map(b=>`<tr><td class="mono">${b[0]}</td><td>${b[1]}</td><td>${b[3]}</td><td>${chip(b[4],'warn')}</td><td><button class="btn sm" onclick="noticeModal('${b[0]}')">Open notice</button></td></tr>`).join('')}</table>`:'<div class="mut">No claim-related incidents logged at this point of the event.</div>'}</div>`;
+ return `<div class="eyebrow">Detail tracker</div><h1>${r.short}</h1><div class="sub">Assigned command: <b>${r.precinct}</b>. Every check-in and every task in the security plan is time-stamped. Anything not done is annotated and linked to the blotter.</div>${top}${mapRow}<div class="grid g2">${left}${tasks}</div>${cl}`;
+}
+function allNotices(){const o=[];Object.keys(TRK).forEach(id=>TRK[id].blot.forEach(b=>{if(b[4])o.push({id,b});}));return o;}
+function noticeModal(bid){const n=allNotices().find(x=>x.b[0]===bid);if(!n)return;const r=byId(n.id);
+ modal(`<div class="eyebrow">Claim notice received from the blotter</div><h2>${n.b[0]}: ${n.b[4]}</h2><div class="kv"><div>Event</div><div>${r.short}, ${r.date}</div><div>Time</div><div>${n.b[1]}</div><div>Policy</div><div>${r.policy} (in force)</div><div>Named insured</div><div>${r.client}</div><div>Additional insureds</div><div>${r.ai.join('; ')}</div><div>Blotter note</div><div>${n.b[3]}</div></div><div class="note">Evidence pack attached automatically: NYPD security plan, officer check-in log, post assignments, photos and witness statements from the blotter, and the certificate of insurance.</div>`);}
+function showBlot(id){const T=TRK[S.trackSel];modal(`<div class="eyebrow">Blotter, read-only for Gallagher</div><h2>${byId(S.trackSel).short}</h2><table><tr><th>Entry</th><th>Time</th><th>Post</th><th>Note</th></tr>${T.blot.map(x=>`<tr style="${x[0]===id?'background:#1c170c':''}"><td class="mono">${x[0]}</td><td>${x[1]}</td><td>${x[2]||''}</td><td>${x[3]}${x[4]?' '+chip('claim notice sent','warn'):''}</td></tr>`).join('')}</table>`);}
+
+function screenCov(){
+ const b=REQ; const tot=b.reduce((a,r)=>a+total(r),0), sm=b.filter(r=>total(r)<=10000), avg=sm.reduce((a,r)=>a+total(r),0)/sm.length;
+ return `<div class="eyebrow">Coverage and premium</div><h1>Coverage applied the moment a request is bound</h1><div class="sub">Average event or retail policy: <b>${money(avg)}</b>. Policies range from $310 (one-day pop-up) to $10,000 (100-officer Central Park concert), and mission-level cover reaches $118,000 (five-day executive mission in a war zone). Click a card to open the package.</div>
+ <div class="grid g3">${REQ.map(r=>`<div class="card" style="cursor:pointer" onclick="openReq('${r.id}');S.tab='Coverage';render()"><div class="row"><div class="eyebrow">${r.kind}</div><div class="sp"></div>${stChip(r.status)}</div><h2 style="margin:6px 0">${r.short}</h2>${r.cov.map(c=>`<div class="row"><span>${c[0]}</span><span class="sp"></span><span class="mono">${money(c[2])}</span></div>`).join('')}<hr style="border:0;border-top:1px solid var(--line)"><div class="row"><b>Premium</b><span class="sp"></span><b>${money(total(r))}</b></div><div class="mut" style="font-size:14px;margin-top:6px">Additional insured: NYPD, City of New York</div></div>`).join('')}</div>
+ <div class="card" style="margin-top:14px"><div class="row"><b>All requests in the sample</b><div class="sp"></div><b>${money(tot)}</b></div><div class="mut">Bound so far: ${money(boundPrem())}</div></div>`;
+}
+function screenVen(){
+ return `<div class="eyebrow">Vendor certificates</div><h1>Outside vendors at the Chelsea Piers concert</h1><div class="sub">Each outside food and beverage vendor carries its own insurance and must name the client as additional insured. Gallagher sees the status of each certificate.</div>
+ <div class="card"><table><tr><th>Vendor</th><th>Type</th><th>Limits</th><th>Client named as additional insured</th><th>Status</th><th></th></tr>${VEND.map((v,i)=>{const st=S.vendorState[i]||v.st;return `<tr><td>${v.n}</td><td>${v.t}</td><td>${st==='Received'?'$1M / $2M GL':v.lim}</td><td>${st==='On file'||st==='Received'?chip('yes','ok'):chip('no','bad')}</td><td>${st==='On file'||st==='Received'?chip(st,'ok'):st==='Requested'?chip('Requested','warn'):chip(st,'bad')}</td><td>${st==='Missing'||st==='Expired'?`<button class="btn sm" onclick="S.vendorState[${i}]='Requested';render()">Request COI</button>`:st==='Requested'?`<button class="btn sm" onclick="S.vendorState[${i}]='Received';render()">Simulate reply</button>`:''}</td></tr>`}).join('')}</table></div><div class="note">These two gaps also appear in the event blotter (BL-0412-02), so the paper trail is connected.</div>`;
+}
+function screenUW(){
+ const opts=['Employees to be covered','5-year loss runs','Prior carrier and policy expiry','Annual revenue','Security plan and site map','Alcohol service details','Principal itinerary and threat assessment (K&R)'];
+ const pre=S.uwPre||'RQ-0412';
+ return `<div class="eyebrow">Underwriting</div><h1>Request information from a client</h1><div class="sub">Pick a client and what you need. The client responds inside Shadow and the answers attach to the request.</div>
+ <div class="grid g2"><div class="card"><div class="row"><label>Client</label><select id="uwClient">${REQ.map(r=>`<option value="${r.id}" ${r.id===pre?'selected':''}>${r.client}</option>`).join('')}</select></div><div style="margin:12px 0">${opts.map((o,i)=>`<label style="display:block;margin:4px 0"><input type="checkbox" class="uwo" value="${o}" ${i<2?'checked':''}> ${o}</label>`).join('')}</div><button class="btn fill" onclick="sendUW()">Send request</button></div>
+ <div class="card"><h2>Requests sent</h2>${S.uwLog.length?S.uwLog.map((u,i)=>`<div style="border-bottom:1px solid #1c1c20;padding:8px 0"><div class="row"><b>${u.client}</b><div class="sp"></div>${u.status==='Received'?chip('Received','ok'):chip('Sent','warn')}</div><div class="mut">${u.items.join(', ')}</div>${u.status==='Received'?`<div style="margin-top:6px">${u.reply}</div>`:`<button class="btn sm" style="margin-top:6px" onclick="reply(${i})">Simulate client reply</button>`}</div>`).join(''):'<div class="mut">Nothing sent yet.</div>'}</div></div>`;
+}
+function sendUW(){ const id=$('#uwClient').value; const items=[...document.querySelectorAll('.uwo:checked')].map(x=>x.value); if(!items.length) return; const r=byId(id); if(r.status==='New') r.status='Info requested'; S.uwLog.unshift({id,client:r.client,items,status:'Sent'}); render(); }
+function reply(i){ const u=S.uwLog[i]; const r=byId(u.id); const parts=[]; u.items.forEach(it=>{
+ if(it==='Employees to be covered') parts.push(`Employees to be covered: ${r.id==='RQ-0412'?'38 event staff':r.id==='RQ-0388'?'6':'14'}`);
+ else if(it==='5-year loss runs') parts.push('Loss runs attached: 2 claims in 5 years, $18,400 incurred');
+ else if(it==='Prior carrier and policy expiry') parts.push('Prior carrier: Hudson Mutual (illustrative), expires 12/31/2026');
+ else if(it==='Annual revenue') parts.push('Annual revenue: $2.4M (illustrative)');
+ else if(it==='Security plan and site map') parts.push('Security plan v3 and site map attached');
+ else if(it.startsWith('Principal itinerary')) parts.push('Itinerary and threat assessment attached (restricted access)'); else parts.push('Alcohol: 4 bars, licensed bartenders, last call 22:00'); }); u.reply=parts.join('<br>'); u.status='Received'; render(); }
+
+function screenXS(){
+ return `<div class="eyebrow">Cross-sell</div><h1>B2C customers who want other lines of insurance</h1><div class="sub">Consumers who book security through Shadow can opt in to receive quotes for other coverage. Only customers who opt in appear here, and names stay private (IDs only).</div>
+ <div class="card"><table><tr><th>Customer</th><th>Why they are a fit</th><th>Interested in</th><th>Opted in</th><th></th></tr>${XS.map((x,i)=>{const q=S.xs[i];return `<tr><td class="mono">${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]?chip('yes','ok'):chip('no','bad')}</td><td>${!x[3]?'<span class="mut">No marketing consent</span>':q==='sent'?chip('Quote sent','ok'):q==='req'?`<button class="btn sm" onclick="S.xs[${i}]='sent';render()">Send quote ($${[620,1150,980,430,1700,760][i].toLocaleString()}/yr est.)</button>`:`<button class="btn sm" onclick="S.xs[${i}]='req';render()">Prepare quote</button>`}</td></tr>`}).join('')}</table></div>`;
+}
+function screenClaim(){
+ const c=CLAIMS[S.claimIdx]; const k=S.claimStep;
+ return `<div class="eyebrow">Claims</div><h1>What a claim looks like</h1><div class="sub">If something goes wrong, the evidence is already in the platform. Pick a scenario and step through it.</div>
+ <div class="card" style="margin-bottom:14px"><h2>Incident notices uploaded from event blotters</h2><table><tr><th>Event</th><th>Blotter</th><th>Time</th><th>Claim type</th><th>Status</th><th></th></tr>${allNotices().map(n=>`<tr><td>${byId(n.id).short}</td><td class="mono">${n.b[0]}</td><td>${n.b[1]}</td><td>${n.b[4]}</td><td>${chip('uploaded','ok')}</td><td><button class="btn sm" onclick="noticeModal('${n.b[0]}')">Open notice</button></td></tr>`).join('')}</table></div>
+ <div class="row"><select onchange="S.claimIdx=+this.value;S.claimStep=0;render()">${CLAIMS.map((x,i)=>`<option value="${i}" ${i===S.claimIdx?'selected':''}>${x.n}</option>`).join('')}</select><div class="sp"></div><button class="btn" onclick="S.claimStep=Math.max(0,S.claimStep-1);render()">Back</button><button class="btn fill" onclick="S.claimStep=Math.min(${c.steps.length},S.claimStep+1);render()">Next step</button></div>
+ <div class="grid g2" style="margin-top:12px"><div class="card"><h2>Claim file</h2><div class="kv">${c.facts.map(f=>`<div>${f[0]}</div><div>${f[1]}</div>`).join('')}</div></div>
+ <div class="card"><h2>Timeline</h2>${c.steps.map((s,i)=>`<div class="step ${i>=k?'dim':''}"><div class="n">${i+1}</div><div><b>${s[0]}</b><div class="mut">${i<k?s[1]:'Waiting'}</div></div></div>`).join('')}</div></div><div class="note">Amounts and parties are illustrative.</div>`;
+}
+function screenOut(){
+ const yrs=['2027','2028','2029']; const tot=[0,0,0]; const cnt=[0,0,0];
+ CAT.forEach(c=>c[2].forEach((n,i)=>{tot[i]+=n*c[1];cnt[i]+=n;}));
+ const com=+(S.com??10); const mx=Math.max(...tot);
+ const W=520,H=240; let bars='';
+ yrs.forEach((y,i)=>{ let y0=H-30; const x=60+i*160; CAT.forEach((c,j)=>{const h=(c[2][i]*c[1])/mx*(H-60); y0-=h; bars+=`<rect x="${x}" y="${y0}" width="90" height="${h}" fill="${COL[j]}"/>`;}); bars+=`<text x="${x+45}" y="${H-12}" text-anchor="middle" fill="#9b978c" font-size="13">${y}</text><text x="${x+45}" y="${y0-6}" text-anchor="middle" fill="#efe9db" font-size="13">${'$'+(tot[i]/1e6).toFixed(1)}M</text>`; });
+ return `<div class="eyebrow">Revenue outlook</div><h1>Premium written through the platform, 2027 to 2029</h1><div class="sub">An illustrative scenario for discussion, not a forecast. Policy counts and average premiums are editable; change a number to see the totals update.</div>
+ <div class="grid g2"><div class="card"><svg viewBox="0 0 ${W} ${H}" width="100%">${bars}</svg><div>${CAT.map((c,j)=>`<span class="pill"><i style="display:inline-block;width:10px;height:10px;background:${COL[j]};margin-right:6px"></i>${c[0]}</span>`).join('')}</div></div>
+ <div class="grid"><div class="card kpi"><div class="l">2027 premium</div><div class="v">${money(tot[0])}</div></div><div class="card kpi"><div class="l">2028 premium (${(tot[1]/tot[0]).toFixed(1)}x)</div><div class="v">${money(tot[1])}</div></div><div class="card kpi"><div class="l">2029 premium (${(tot[2]/tot[1]).toFixed(1)}x vs 2028)</div><div class="v">${money(tot[2])}</div></div></div></div>
+ <div class="card" style="margin-top:14px"><table><tr><th>Policy type</th><th>Avg premium</th><th>2027 policies</th><th>2028 policies</th><th>2029 policies</th></tr>${CAT.map((c,j)=>`<tr><td>${c[0]}</td><td><input type="number" value="${c[1]}" onchange="CAT[${j}][1]=+this.value;render()"></td>${[0,1,2].map(i=>`<td><input type="number" value="${c[2][i]}" onchange="CAT[${j}][2][${i}]=+this.value;render()"></td>`).join('')}</tr>`).join('')}<tr><td><b>Total policies</b></td><td></td>${cnt.map(n=>`<td><b>${n.toLocaleString()}</b></td>`).join('')}</tr></table>
+ <div class="row" style="margin-top:12px"><label>Illustrative commission %</label><input type="number" value="${com}" onchange="S.com=+this.value;render()"><span class="mut">placeholder, to be set with Gallagher</span><div class="sp"></div><b>Commission: ${yrs.map((y,i)=>y+' '+money(tot[i]*com/100)).join(' &middot; ')}</b></div></div>`;
+}
+
+
+const LOC={
+'RQ-0471':{kind:'step',views:[]},'RQ-0472':{kind:'step',views:[]},
+'RQ-0412':{kind:'event',c:[40.7468,-74.0087],z:15,pre:{n:'10th Precinct, 230 W 20th St',p:[40.7425,-73.9993]},views:[{l:'Pier 60 entrance',lat:40.7480,lng:-74.0082,h:280},{l:'Pier 59, W 18th St',lat:40.7455,lng:-74.0075,h:290},{l:'West Side Hwy at W 23rd',lat:40.7487,lng:-74.0068,h:270},{l:'Pier 62 / river walk',lat:40.7499,lng:-74.0090,h:260}]},
+'RQ-0388':{kind:'ep',c:[40.7545,-73.9850],z:14,stage:[40.7536,-73.9930],hotel:[40.7634,-73.9783],dest:[40.7484,-73.9857],views:[{l:'Hotel pickup, 6th Ave & W 55th',lat:40.7634,lng:-73.9783,h:180},{l:'Empire State Building drop-off',lat:40.7484,lng:-73.9857,h:90}]},
+'RQ-0431':{kind:'patrol',pct:'5th Precinct',c:[40.7243,-73.9985],z:16,views:[{l:'Storefront, SoHo',lat:40.7243,lng:-73.9985,h:0}]},
+'RQ-0433':{kind:'patrol',pct:'18th Precinct (Midtown North)',c:[40.7530,-73.9810],z:16,views:[{l:'Storefront, Midtown',lat:40.7530,lng:-73.9810,h:0}]},
+'RQ-0440':{kind:'patrol',pct:'28th Precinct',c:[40.8080,-73.9446],z:16,views:[{l:'Storefront, Harlem',lat:40.8080,lng:-73.9446,h:0}]},
+'RQ-0447':{kind:'patrol',pct:'7th Precinct',c:[40.7202,-73.9886],z:16,views:[{l:'Pop-up site, Lower East Side',lat:40.7202,lng:-73.9886,h:0}]},
+'RQ-0452':{kind:'patrol',pct:'14th Precinct (Midtown South)',c:[40.7576,-73.9807],z:16,views:[{l:'47th Street block',lat:40.7576,lng:-73.9807,h:90}]}};
+const POSTLOC=[['P1','North Gate Entry',6,[40.7482,-74.0078]],['P2','South Gate Entry',4,[40.7456,-74.0070]],['P3','Main Stage Barricade',6,[40.7474,-74.0097]],['P4','Bar / Beverage Areas',4,[40.7470,-74.0088]],['P5','Vendor Row',3,[40.7466,-74.0080]],['P6','VIP / Backstage',3,[40.7478,-74.0103]],['P7','Perimeter & Parking',4,[40.7463,-74.0093]]];
+let M={map:null,raf:0,playing:false,t:0,upd:null,dur:40000,last:0,tok:0,loop:false};
+const GMAPS_KEY='';
+const svLink=v=>`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${v.lat},${v.lng}&heading=${v.h}`;
+const svHtml=v=>GMAPS_KEY?`<iframe id="svf" src="https://www.google.com/maps/embed/v1/streetview?key=${GMAPS_KEY}&location=${v.lat},${v.lng}&heading=${v.h}&pitch=0&fov=80" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`:`<iframe id="svf" src="https://maps.google.com/maps?layer=c&cbll=${v.lat},${v.lng}&cbp=12,${v.h},,0,5&source=embed&output=svembed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+const curId=()=>S.screen==='track'?S.trackSel:S.sel;
+function setSV(i){ S.sv=i; const id=curId(),vs=LOC[id].views,v=vs[i]; document.getElementById('svbox').innerHTML=svHtml(v); document.getElementById('svl').href=svLink(v); vs.forEach((x,j)=>{const b=document.getElementById('svb'+j); if(b) b.className='btn sm'+(j===i?' fill':'');}); }
+function svPanel(id){const vs=LOC[id].views,v=vs[S.sv]||vs[0];
+ return `<div class="card"><div class="row"><div class="eyebrow">Street view</div><div class="sp"></div>${vs.map((x,i)=>`<button class="btn sm ${vs[i]===v?'fill':''}" id="svb${i}" onclick="setSV(${i})">${x.l}</button>`).join('')}</div><div id="svbox">${svHtml(v)}</div><div style="margin-top:8px"><a id="svl" href="${svLink(v)}" target="_blank" rel="noopener" style="color:var(--gold)">Open in Google Street View</a></div></div>`;}
+function screenMap(){
+ if(LOC[S.sel].kind==='step')S.sel='RQ-0412';
+ const r=byId(S.sel),loc=LOC[r.id];
+ return `<div class="eyebrow">Live map and street view</div><h1>Where the officers are right now</h1><div class="sub">Pick a location. The map shows the officers moving in real time, and the street view shows the site. Map positions are a demonstration of the live feed; post locations at Chelsea Piers are schematic.</div>
+ <div class="row" style="margin-bottom:10px"><select onchange="S.sel=this.value;S.sv=0;render()">${REQ.filter(x=>LOC[x.id].kind!=='step').map(x=>`<option value="${x.id}" ${x.id===r.id?'selected':''}>${x.short}</option>`).join('')}</select><div class="sp"></div><span class="mono" id="mclock"></span><button class="btn" id="mplay" onclick="playPause()">Pause</button><button class="btn" onclick="restartAnim()">Restart</button></div>
+ <div class="grid" style="grid-template-columns:1.6fr 1fr"><div><div id="lmap"></div></div><div class="grid" style="align-content:start"><div class="card" style="max-height:300px;overflow:auto"><div class="eyebrow">Live status</div><div id="mstat"></div></div>${svPanel(r.id)}</div></div>`;
+}
+const dist=(p,q)=>Math.hypot(q[0]-p[0],(q[1]-p[1])*Math.cos(40.75*Math.PI/180));
+function cum(pts){const d=[0];for(let i=1;i<pts.length;i++)d.push(d[i-1]+dist(pts[i-1],pts[i]));return d;}
+const lerp=(p,q,u)=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u];
+const clamp=x=>Math.max(0,Math.min(1,x));
+function at(pts,d,f){const tot=d[d.length-1]||1,tg=f*tot;let i=1;while(i<d.length-1&&d[i]<tg)i++;const seg=(d[i]-d[i-1])||1;return lerp(pts[i-1],pts[i],clamp((tg-d[i-1])/seg));}
+function getRoute(a,b){const url=`https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`;
+ return fetch(url).then(r=>r.json()).then(j=>j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]])).catch(()=>[a,b]);}
+const clk=m=>{m=Math.round(m);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
+function icon(cls,label){return L.divIcon({className:'mk',html:`<div class="dot ${cls}"></div>${label?`<span class="lbl">${label}</span>`:''}`,iconSize:[16,16],iconAnchor:[8,8]});}
+function setStat(c,phase,rows,pct){const a=document.getElementById('mclock'),b=document.getElementById('mstat');if(a)a.textContent='Detail clock '+c;if(b)b.innerHTML=`<div style="font-size:20px;margin:6px 0">${phase}</div><div class="bar" style="margin:8px 0"><i style="width:${Math.round(pct*100)}%"></i></div>${rows}`;}
+const srow=(a,b)=>`<div class="row" style="border-top:1px solid #1c1c20;padding:5px 0"><span>${a}</span><span class="sp"></span><span class="mut">${b}</span></div>`;
+function stopAnim(){cancelAnimationFrame(M.raf);M.playing=false;}
+function updBtn(){const b=document.getElementById('mplay');if(b)b.textContent=M.playing?'Pause':(M.t>=1&&!M.loop?'Replay':'Play');}
+function tick(ts){if(!M.playing)return;const dt=ts-M.last;M.last=ts;M.t+=dt/M.dur;if(M.t>=1){if(M.loop)M.t=M.t%1;else{M.t=1;M.playing=false;}}if(M.upd)M.upd(M.t);updBtn();if(M.playing)M.raf=requestAnimationFrame(tick);}
+function startPlay(){if(M.t>=1&&!M.loop)M.t=0;M.playing=true;M.last=performance.now();M.raf=requestAnimationFrame(tick);updBtn();}
+function playPause(){if(M.playing){stopAnim();updBtn();}else startPlay();}
+function restartAnim(){stopAnim();M.t=0;if(M.upd)M.upd(0);startPlay();}
+
+Object.assign(LOC['RQ-0412'],{dur:30000,clock:[855,45],zz:16,pres:[{n:'10th Precinct',p:[40.7425,-73.9993],cnt:30,entry:[40.7482,-74.0078]}],zones:POSTLOC.map(p=>({code:p[0],n:p[1],cnt:p[2],p:p[3]}))});
+LOC['RQ-0460']={kind:'event',c:[40.7870,-73.9655],z:14,dur:45000,clock:[720,60],fenceName:'Geofence: W 110th St to Bethesda Fountain',
+ fence:[[40.8006,-73.9581],[40.7992,-73.9497],[40.7738,-73.9675],[40.7738,-73.9774]],
+ pres:[{n:'24th Precinct',p:[40.7952,-73.9701],cnt:15,entry:[40.8003,-73.9570]},{n:'23rd Precinct',p:[40.7906,-73.9480],cnt:15,entry:[40.7996,-73.9525]},{n:'22nd Precinct (Central Park)',p:[40.7783,-73.9694],cnt:40,entry:[40.7812,-73.9665]},{n:'20th Precinct',p:[40.7843,-73.9768],cnt:20,entry:[40.7742,-73.9740]},{n:'19th Precinct',p:[40.7658,-73.9633],cnt:10,entry:[40.7742,-73.9682]}],
+ zones:[{code:'Z1',n:'W 110th St entrance',cnt:14,p:[40.7995,-73.9570]},{code:'Z2',n:'North Meadow',cnt:10,p:[40.7915,-73.9600]},{code:'Z3',n:'Great Lawn main stage',cnt:24,p:[40.7812,-73.9665]},{code:'Z4',n:'Reservoir perimeter',cnt:12,p:[40.7855,-73.9640]},{code:'Z5',n:'Belvedere Castle area',cnt:10,p:[40.7800,-73.9690]},{code:'Z6',n:'Boathouse and Ramble',cnt:8,p:[40.7770,-73.9700]},{code:'Z7',n:'Bethesda Fountain',cnt:12,p:[40.7742,-73.9712]},{code:'Z8',n:'East Drive exits',cnt:10,p:[40.7830,-73.9640]}],
+ views:[{l:'W 110th St entrance',lat:40.7996,lng:-73.9576,h:180},{l:'Bethesda Fountain',lat:40.7739,lng:-73.9712,h:0},{l:'Great Lawn',lat:40.7812,lng:-73.9665,h:0}]};
+
+Object.assign(LOC['RQ-0412'],{cmd:[{rank:'Lieutenant',gi:0,k:0}],sgtZones:[0,3],zoneSgt:[0,0,0,3,3,3,3],ltOf:[0,0,0,0,0,0,0]});
+Object.assign(LOC['RQ-0460'],{cmd:[{rank:'Captain',gi:2,k:0},{rank:'Lieutenant',gi:2,k:1},{rank:'Lieutenant',gi:3,k:0}],sgtZones:[0,1,2,3,4,5,6,7],zoneSgt:[0,1,2,3,4,5,6,7],ltOf:[1,1,1,1,2,2,2,2]});
+const FN=['James','Maria','Daniel','Angela','Michael','Keisha','Anthony','Priya','Robert','Elena','Marcus','Sofia','Kevin','Jasmine','Brian','Natalia','Carlos','Denise','Eric','Fatima','Tyrone','Grace','Victor','Lauren','Andre','Monica','Samuel','Tanya','Luis','Rachel','Omar','Patricia','Derek','Nadia','Jonathan','Yolanda','Raymond','Hannah','Miguel','Vanessa'];
+const LN=['Alvarez','Brennan','Caldwell','Delgado','Eastman','Farrell','Gutierrez','Hawkins','Iverson','Jimenez','Kowalski','Lombardi','Mendoza','Nakamura','Okafor','Pereira','Quinn','Rosario','Sandoval','Thornton','Underwood','Vasquez','Whitfield','Yamamoto','Zielinski','Abernathy','Bianchi','Castellano','Duffy','Espinoza','Fitzgerald','Gallo','Holloway','Ibrahim','Jankowski','Keller','Larkin','Moreno','Novak','Oyelaran','Petrov','Ramsey','Salazar','Tran','Ulloa','Vickers','Walsh','Xavier','Yoon','Zamora'];
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const ab=o=>o.rank==='Captain'?'Capt.':o.rank==='Lieutenant'?'Lt.':o.rank==='Sergeant'?'Sgt.':'P.O.';
+const supLabel=o=>ab(o)+' '+o.name.split(' ')[1];
+const RS={};
+function buildRoster(id){
+ if(RS[id])return RS[id];
+ if(LOC[id].kind==='step')return Jobs.roster(id);
+ const r=byId(id),loc=LOC[id],rnd=rng(parseInt(id.slice(3))*7919+13),used=new Set(),us=new Set();
+ const mk=(rank,pct)=>{let nm;do{nm=FN[Math.floor(rnd()*FN.length)]+' '+LN[Math.floor(rnd()*LN.length)];}while(used.has(nm));used.add(nm);let sh;do{sh=10000+Math.floor(rnd()*21999);}while(us.has(sh));us.add(sh);return {name:nm,rank,shield:sh,pct};};
+ let list=[];
+ if(loc.kind==='event'){
+  const zl=[];loc.zones.forEach((z,zi)=>{for(let k=0;k<z.cnt;k++)zl.push(zi);});
+  let n=0;loc.pres.forEach((p,gi)=>{for(let k=0;k<p.cnt;k++){list.push({gi,k,zi:zl[n],pct:p.n});n++;}});
+  const cmdIt=loc.cmd.map(c=>{const it=list.find(x=>x.gi===c.gi&&x.k===c.k);it.rank=c.rank;return it;});
+  const sgtIt={};loc.sgtZones.forEach(z=>{const it=list.find(x=>x.zi===z&&!x.rank);it.rank='Sergeant';sgtIt[z]=it;});
+  list.forEach(it=>{if(!it.rank)it.rank='Police Officer';Object.assign(it,mk(it.rank,it.pct));it.post=loc.zones[it.zi].code+' '+loc.zones[it.zi].n;});
+  list.forEach(it=>{if(it.rank==='Police Officer')it.sup=sgtIt[loc.zoneSgt[it.zi]];else if(it.rank==='Sergeant')it.sup=cmdIt[loc.ltOf[it.zi]];else if(it.rank==='Lieutenant'&&cmdIt[0]!==it&&cmdIt[0].rank==='Captain')it.sup=cmdIt[0];else it.sup=null;});
+ } else if(loc.kind==='ep'){
+  const pc='14th Precinct (Midtown South)';
+  const lt=mk('Lieutenant',pc);lt.post='Detail supervisor (off site, on radio)';lt.sup=null;
+  const lead=mk('Sergeant',pc),drv=mk('Police Officer',pc),adv=mk('Police Officer',pc),rear=mk('Police Officer',pc);
+  lead.post='Lead, car 1';lead.sup=lt;drv.post='Driver, car 2';drv.sup=lead;adv.post='Advance, car 1';adv.sup=lead;rear.post='Rear, car 2';rear.sup=lead;
+  list=[lead,drv,adv,rear];list.off=[lt];
+ } else {
+  const sg=mk('Sergeant',loc.pct);sg.post='On-duty patrol supervisor (off site)';sg.sup=null;
+  const n=Math.min(r.officers,3);for(let i=0;i<n;i++){const o=mk('Police Officer',loc.pct);o.post='Site patrol';o.sup=sg;list.push(o);}
+  list.off=[sg];
+ }
+ return RS[id]=list;
+}
+const supTxt=o=>o?ab(o)+' '+o.name+' (#'+o.shield+', '+o.pct+')':'NYPD Paid Detail Unit';
+function popupHtml(o,st){return `<b>${ab(o)} ${o.name}</b><br>Rank: ${o.rank}<br>Shield #${o.shield}<br>Command: ${o.pct}<br>Post: ${o.post}<br>Reports to: ${supTxt(o.sup)}<br>Status: ${st}`;}
+function carHtml(id,k){const R=buildRoster(id);const ids=k===0?[0,2]:[1,3];return `<b>${k===0?'Car 1':'Car 2'}</b><br>`+ids.map(i=>`${ab(R[i])} ${R[i].name} (#${R[i].shield}), ${R[i].post}<br>${R[i].pct}<br>Reports to: ${supTxt(R[i].sup)}`).join('<br><br>');}
+function rosterHtml(id){
+ if(LOC[id].kind==='step')return Jobs.rosterHtml(id);
+ const R=buildRoster(id),sups=R.filter(o=>o.rank!=='Police Officer').concat(R.off||[]);
+ const ord={Captain:0,Lieutenant:1,Sergeant:2};sups.sort((a,b)=>ord[a.rank]-ord[b.rank]);
+ const by={};R.forEach(o=>{by[o.pct]=by[o.pct]||{n:0,s:0};by[o.pct].n++;if(o.rank!=='Police Officer')by[o.pct].s++;});
+ const row=o=>`<tr><td>${ab(o)} ${o.name}</td><td>${o.rank}</td><td class="mono">${o.shield}</td><td>${o.pct}</td><td>${o.post}</td><td>${supTxt(o.sup)}</td></tr>`;
+ const head='<tr><th>Name</th><th>Rank</th><th>Shield</th><th>Command</th><th>Post</th><th>Reports to</th></tr>';
+ return `<h2 style="margin-top:18px">Chain of command</h2><table>${head}${sups.map(row).join('')}</table>
+ <h2 style="margin-top:18px">Officers by command</h2><table><tr><th>Command</th><th>Officers</th><th>Supervisors</th></tr>${Object.keys(by).map(k=>`<tr><td>${k}</td><td>${by[k].n}</td><td>${by[k].s}</td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>${R.length}</b></td><td></td></tr></table>
+ <h2 style="margin-top:18px">Full roster</h2><div style="max-height:380px;overflow:auto"><table>${head}${R.map(row).join('')}</table></div><div class="mut" style="margin-top:6px">Names and shield numbers are fictional demonstration data.</div>`;
+}
+function screenRep(){
+ const id=S.repSel,r=byId(id),T=TRK[id];
+ const tasks=T?`<h2 style="margin-top:18px">Security plan tasks</h2><table><tr><th>Post</th><th>Task</th><th>Result</th></tr>${T.tasks.map(t=>`<tr><td class="mono">${t[0]}</td><td>${t[1]}${t[5]?`<div class="${t[3]==='missed'?'bad':'warn'}" style="font-size:14px">Annotation: ${t[5]} (${t[6]})</div>`:''}</td><td>${t[3]==='done'?'Completed '+t[4]:t[3]==='late'?'Late '+t[4]:'Not done'}</td></tr>`).join('')}</table>
+ <h2 style="margin-top:18px">Blotter and claim notices</h2><table><tr><th>Entry</th><th>Time</th><th>Note</th><th>Claim notice</th></tr>${T.blot.map(b=>`<tr><td class="mono">${b[0]}</td><td>${b[1]}</td><td>${b[3]}</td><td>${b[4]?b[4]+', uploaded':'None'}</td></tr>`).join('')}</table>`:'';
+ return `<div class="eyebrow">Event report</div><h1>${r.short}</h1><div class="row noprint" style="margin-bottom:12px"><select onchange="S.repSel=this.value;render()">${REQ.map(x=>`<option value="${x.id}" ${x.id===id?'selected':''}>${x.short}</option>`).join('')}</select><div class="sp"></div><button class="btn fill" onclick="window.print()">Print / save as PDF</button></div>
+ <div class="card"><div class="kv"><div>Client</div><div>${r.client}</div><div>Date and hours</div><div>${r.date}, ${r.time}</div><div>Location</div><div>${r.venue}</div><div>Assigned command</div><div>${r.precinct}</div><div>Officers</div><div>${r.officers}</div><div>Policy</div><div>${r.policy}, premium ${money(total(r))}</div><div>Additional insureds</div><div>${r.ai.join('; ')}</div></div>${rosterHtml(id)}${tasks}${LOC[id].kind==='step'?Jobs.logHtml(id):''}</div>`;
+}
+const RC={};
+function fetchT(u){const c=new AbortController();setTimeout(()=>c.abort(),7000);return fetch(u,{signal:c.signal});}
+function getRoute(a,b){const k=a+'|'+b;if(RC[k])return RC[k];
+ const hosts=['https://router.project-osrm.org/route/v1/driving/','https://routing.openstreetmap.de/routed-car/route/v1/driving/'];
+ const q=`${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`;
+ const tryH=i=>i>=hosts.length?Promise.resolve([a,b]):fetchT(hosts[i]+q).then(r=>r.json()).then(j=>{if(!j.routes||!j.routes[0])throw 0;return j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]);}).catch(()=>tryH(i+1));
+ return RC[k]=tryH(0);}
+function pip(p,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if(((a[0]>p[0])!==(b[0]>p[0]))&&(p[1]<(b[1]-a[1])*(p[0]-a[0])/(b[0]-a[0])+a[1]))c=!c;}return c;}
+function addTiles(map){
+ const srcs=[['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}','Esri, OpenStreetMap contributors'],['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}','Tiles &copy; Esri']];
+ let idx=0,errs=0,layer=null;
+ const use=i=>{if(layer)map.removeLayer(layer);errs=0;layer=L.tileLayer(srcs[i][0],{maxNativeZoom:16,maxZoom:18,attribution:srcs[i][1]}).addTo(map);layer.on('tileerror',()=>{errs++;if(errs>=3&&idx<srcs.length-1){idx++;use(idx);}});};
+ use(0);
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:18}).addTo(map);
+}
+function mapInit(key){
+ stopAnim();if(M.map){M.map.remove();M.map=null;}M.upd=null;M.key=key;
+ const el=document.getElementById('lmap');if(!el)return;
+ if(typeof L==='undefined'){el.innerHTML='<div class="note" style="margin:20px">The map needs an internet connection to load.</div>';return;}
+ const id=key.split(':')[1],r=byId(id),loc=LOC[id],tok=++M.tok;M.t=0;M.loop=false;
+ let map;try{map=M.map=L.map(el).setView(loc.c,loc.z);}catch(e){el.innerHTML='<div class="note" style="margin:20px">Map could not start: '+e.message+'</div>';return;}
+ addTiles(map);setTimeout(()=>{if(M.map===map)map.invalidateSize();},250);
+ const pin=(ll,txt,lab)=>L.marker(ll,{icon:icon('sq',lab||'')}).addTo(map).bindTooltip(txt);
+ if(loc.kind==='ep'){
+  M.dur=45000;
+  pin(loc.stage,'Staging: 14th Precinct, 357 W 35th St');pin(loc.hotel,'Pickup: hotel, 6th Ave & W 55th St');pin(loc.dest,'Drop-off: Empire State Building');
+  map.fitBounds([loc.stage,loc.hotel,loc.dest],{padding:[40,40]});
+  setStat('07:30','Loading routes',' ',0);
+  Promise.all([getRoute(loc.stage,loc.hotel),getRoute(loc.hotel,loc.dest)]).then(([a,b])=>{
+   if(tok!==M.tok||!M.map)return;
+   L.polyline(a,{color:'#d4a843',weight:4,opacity:.7}).addTo(map);L.polyline(b,{color:'#6aa7d8',weight:4,opacity:.7,dashArray:'8 6'}).addTo(map);
+   const da=cum(a),db=cum(b);
+   const mA=L.marker(a[0],{icon:icon('gold','Car 1: Lead + Advance')}).addTo(map),mB=L.marker(a[0],{icon:icon('gold2','Car 2: Driver + Rear')}).addTo(map);
+   mA.bindPopup(()=>carHtml(id,0));mB.bindPopup(()=>carHtml(id,1));
+   let aboard=false;
+   M.upd=function(t){
+    let pa,pb,ph;
+    if(t<0.12){pa=a[0];pb=a[0];ph='Team brief and vehicle inspection at the 14th Precinct';}
+    else if(t<0.45){const f=(t-0.12)/0.33;pa=at(a,da,clamp(f+0.02));pb=at(a,da,clamp(f-0.02));ph='Two vehicles driving to the hotel pickup';}
+    else if(t<0.55){pa=pb=a[a.length-1];ph='At pickup: advance officer clears the site, principal enters car 2';}
+    else if(t<0.9){const f=(t-0.55)/0.35;pa=at(b,db,clamp(f+0.03));pb=at(b,db,clamp(f));ph='Principal aboard, en route to the Empire State Building';}
+    else{pa=pb=b[b.length-1];ph='Arrived. Lobby hand-off and escort';}
+    const nb=t>=0.5;if(nb!==aboard){aboard=nb;mB.setIcon(icon(aboard?'blue':'gold2',aboard?'Car 2 + principal':'Car 2: Driver + Rear'));}
+    mA.setLatLng(pa);mB.setLatLng(pb);
+    setStat(clk(450+t*130),ph,srow('Car 1','Sgt (Lead) + PO (Advance)')+srow('Car 2','PO (Driver) + PO (Rear)')+srow('Principal',t<0.5?'Waiting at hotel':t<0.9?'Aboard car 2':'Delivered')+srow('Assigned command','14th Precinct (Midtown South)'),t);
+   };
+   M.upd(0);startPlay();
+  });
+ } else if(loc.kind==='event'){
+  M.dur=loc.dur;const fence=loc.fence;
+  if(fence)L.polygon(fence,{color:'#d4a843',weight:2,dashArray:'6 6',fillColor:'#d4a843',fillOpacity:.08}).addTo(map).bindTooltip(loc.fenceName,{sticky:true});
+  loc.pres.forEach(p=>pin(p.p,p.n+' ('+p.cnt+' officers)'));
+  loc.zones.forEach(z=>{L.marker(z.p,{icon:icon('sq','')}).addTo(map).bindTooltip(z.code+' '+z.n+' ('+z.cnt+')',{permanent:true,direction:'right',offset:[8,0],className:'zt'});});
+  map.fitBounds(fence||[loc.pres[0].p,loc.c],{padding:[40,40]});
+  setStat(clk(loc.clock[0]),'Loading routes',' ',0);
+  Promise.all(loc.pres.map(p=>getRoute(p.p,p.entry))).then(routes=>{
+   if(tok!==M.tok||!M.map)return;
+   routes.forEach((rt,gi)=>L.polyline(rt,{color:COL[gi%COL.length],weight:3,opacity:.55}).addTo(map));
+   const zl=[];loc.zones.forEach((z,zi)=>{for(let k=0;k<z.cnt;k++)zl.push(zi);});
+   const dots=[];let n=0;const R=buildRoster(id);
+   loc.pres.forEach((p,gi)=>{const rt=routes[gi],dr=cum(rt);for(let i=0;i<p.cnt;i++){const zi=zl[n],z=loc.zones[zi];const j=((n*37)%7-3)*0.00005,j2=((n*53)%7-3)*0.00005;
+    const o=R[n];const m=L.marker(rt[0],{icon:o.rank==='Police Officer'?icon('sm',''):icon('sup',supLabel(o))}).addTo(map);const dd={m,o,gi,s:0.25*i/p.cnt,rt,dr,zi,tg:[z.p[0]+j,z.p[1]+j2],st:''};m.bindPopup(()=>popupHtml(o,dd.st));dots.push(dd);n++;}});
+   dots.forEach(d=>{const e=d.m.getElement&&d.m.getElement();if(e){const dd=e.querySelector('.dot');if(dd)dd.style.background=COL[d.gi%COL.length];}});
+   const tot=dots.length;let zoomed=false;const cmdRows=R.filter(o=>o.rank==='Captain'||o.rank==='Lieutenant').map(o=>srow(ab(o)+' '+o.name+' #'+o.shield,o.pct)).join('');
+   M.upd=function(t){
+    if(t>=0.5&&!zoomed){zoomed=true;if(loc.zz)map.setView(loc.c,loc.zz);}
+    if(t<0.5)zoomed=false;
+    const zc=loc.zones.map(()=>0),pc=loc.pres.map(()=>0);let inside=0;
+    dots.forEach(d=>{let p,g=0;const end=d.rt[d.rt.length-1];
+     if(t<0.5){p=at(d.rt,d.dr,clamp((t/0.5-d.s)/(1-d.s)));}
+     else{g=clamp((t-0.5-d.zi*0.03)/0.2);p=lerp(end,d.tg,g);}
+     d.m.setLatLng(p);d.st=t<0.5?'En route to the '+(fence?'geofence':'venue')+' from '+d.o.pct:g>=1?'At post '+loc.zones[d.zi].code+' '+loc.zones[d.zi].n:'Moving to post '+loc.zones[d.zi].code;
+     const arr=fence?pip(p,fence):dist(p,loc.c)<0.004;
+     if(arr){pc[d.gi]++;inside++;} if(g>=1)zc[d.zi]++;});
+    const placed=zc.reduce((a,b)=>a+b,0);
+    const ph=t<0.5?'Officers moving in from '+loc.pres.length+' precinct'+(loc.pres.length>1?'s':''):placed<tot?'Entering the '+(fence?'geofence':'venue')+' and moving to posts':'All '+tot+' officers accounted for at posts';
+    setStat(clk(loc.clock[0]+t*loc.clock[1]),ph,`<div class="row"><b>${fence?'Inside geofence':'Arrived at venue'}</b><span class="sp"></span><b>${inside} of ${tot}</b></div><div class="row"><b>At assigned posts</b><span class="sp"></span><b>${placed} of ${tot}</b></div><div class="mut" style="margin:6px 0;font-size:14px">Click any pin for name, shield, rank, precinct and supervisor.</div><div class="eyebrow" style="margin-top:6px">Command staff</div>${cmdRows}<div class="eyebrow" style="margin-top:10px">By precinct</div>`+loc.pres.map((p,gi)=>srow(p.n,pc[gi]+' / '+p.cnt)).join('')+'<div class="eyebrow" style="margin-top:10px">By post</div>'+loc.zones.map((z,zi)=>srow(z.code+' '+z.n,zc[zi]+' / '+z.cnt)).join(''),placed/tot);
+   };
+   M.upd(0);startPlay();
+  });
+ } else {
+  M.dur=24000;M.loop=true;
+  pin(loc.c,r.short);
+  const n=Math.min(r.officers,3),dots=[];
+  const R=buildRoster(id);for(let i=0;i<n;i++){const mm=L.marker(loc.c,{icon:icon('gold','PO '+(i+1))}).addTo(map);mm.bindPopup(()=>popupHtml(R[i],'On patrol at the site'));dots.push(mm);}
+  L.circle(loc.c,{radius:90,color:'#d4a843',weight:1,fillOpacity:.04}).addTo(map);
+  M.upd=function(t){dots.forEach((m,i)=>{const a=2*Math.PI*(t+i/n);m.setLatLng([loc.c[0]+0.0008*Math.sin(a),loc.c[1]+0.0010*Math.cos(a)]);});
+   setStat('Live','Officers on patrol at the site',srow('Officers on detail',String(r.officers))+srow('Assignment','Per the paid-detail request')+srow('Status','On post, check-ins current'),t);};
+  M.upd(0);startPlay();
+ }
+}
+const Jobs=(function(){
+const FNs=['James','Maria','Daniel','Angela','Michael','Keisha','Anthony','Priya','Robert','Elena','Marcus','Sofia','Kevin','Jasmine','Brian','Natalia','Carlos','Denise','Eric','Fatima','Tyrone','Grace','Victor','Lauren','Andre','Monica','Samuel','Tanya','Luis','Rachel','Omar','Patricia','Derek','Nadia','Jonathan','Yolanda','Raymond','Hannah','Miguel','Vanessa'];
+const LNs=['Alvarez','Brennan','Caldwell','Delgado','Eastman','Farrell','Gutierrez','Hawkins','Iverson','Jimenez','Kowalski','Lombardi','Mendoza','Nakamura','Okafor','Pereira','Quinn','Rosario','Sandoval','Thornton','Underwood','Vasquez','Whitfield','Yamamoto','Zielinski','Abernathy','Bianchi','Castellano','Duffy','Espinoza','Fitzgerald','Gallo','Holloway','Ibrahim','Jankowski','Keller','Larkin','Moreno','Novak','Oyelaran','Petrov','Ramsey','Salazar','Tran','Ulloa','Vickers','Walsh','Xavier','Yoon','Zamora'];
+const rnd=rng(26122026),usedN={},usedS={};
+function person(rank,pct,extra){let nm,sh;do{nm=FNs[Math.floor(rnd()*FNs.length)]+' '+LNs[Math.floor(rnd()*LNs.length)];}while(usedN[nm]);usedN[nm]=1;do{sh=10000+Math.floor(rnd()*21999);}while(usedS[sh]);usedS[sh]=1;return Object.assign({name:nm,rank,shield:sh,pct},extra);}
+const abj=o=>o.rank==='Sergeant'?'Sgt.':o.rank==='Police Officer'?'P.O.':'';
+/* ---- Job A: 24-hour NYPD building detail ---- */
+const SITE=[40.7149,-74.0149],PRE=[40.7197,-74.0098];
+const POSTA={P1:[40.7150,-74.0145],P2:[40.7144,-74.0152],P3:[40.7155,-74.0153],P4:[40.7152,-74.0149],CP:[40.7149,-74.0141]};
+const SPOT={roof:[40.7153,-74.0149],stair:[40.7150,-74.0153]};
+const POSTNAME={P1:'P1 Main entrance',P2:'P2 Loading dock',P3:'P3 North egress',P4:'P4 Roving: roof and stairwells',CP:'Command post (lobby)'};
+const SHIFTS={day:{n:'Day shift',h:'07:00 to 15:00',c:'#d4a843'},mid:{n:'Mid shift',h:'15:00 to 23:00',c:'#6aa7d8'},night:{n:'Night shift',h:'23:00 to 07:00',c:'#b79bff'}};
+const PA={},PLIST=[];
+['day','mid','night'].forEach(sh=>{for(let k=0;k<5;k++){const pct=(sh==='mid'&&k>=3)?'6th Precinct':'1st Precinct';const o=person(k===0?'Sergeant':'Police Officer',pct,{shift:sh,post:k===0?'CP':'P'+k,id:sh[0]+k});PA[o.id]=o;PLIST.push(o);}});
+PLIST.forEach(o=>{o.sup=o.id.slice(1)==='0'?null:PA[o.shift[0]+'0'];});
+const HO=(a,b,items)=>({out:a,inn:b,items,ack:'Goldman Sachs facilities manager (name withheld)'});
+const ALL=['Client','NYPD','Insurer'];
+const STA=[
+{t:'Fri 10:15',title:'Request created',text:'The Goldman Sachs facilities director creates the request: security around the Lower Manhattan headquarters, 24-hour coverage in 3 shifts, 4 officers per shift.',sh:{},view:[40.7173,-74.0123,15],cap:['Request created by client, 3 shifts, 24-hour coverage']},
+{t:'Fri 10:20',title:'Submitted to NYPD',text:'The request reaches the NYPD Paid Detail queue with site address, hours, post list and the client contact. Gallagher is notified of the exposure.',sh:{},view:[40.7173,-74.0123,15]},
+{t:'Fri 14:05',title:'NYPD approves and assigns',text:'NYPD approves the detail and assigns 3 supervisors and 12 officers. The roster is released to the client, the officers and Gallagher.',sh:{},view:[40.7173,-74.0123,15],cap:['NYPD approval, 3 supervisors and 12 officers named']},
+{t:'Fri 15:30',title:'Coverage bound, NYPD named additional insured',text:'The client liability policy is bound. The City of New York and the NYPD are named additional insureds. The certificate is delivered to the NYPD.',sh:{},view:[40.7173,-74.0123,15],bound:true,cap:['Certificate of insurance issued, NYPD and City additional insured']},
+{t:'Mon 06:25',title:'Day shift dispatched from the 1st Precinct',text:'Day shift musters at the precinct and heads to the site.',sh:{day:'stage'},view:[40.7173,-74.0123,15]},
+{t:'Mon 06:55',title:'Day shift arrives and checks in with the client',text:'All 5 day-shift members reach their posts. The sergeant checks in with the client contact, confirms post orders and logs the arrival.',sh:{day:'post'},view:[SITE[0],SITE[1],17],cap:['Day shift on site 06:55, client check-in recorded']},
+{t:'Mon 08:35',title:'Task: entry and egress check',task:{p:'d2',kind:'Entry and egress check',where:'Loading dock and rear door',res:'Completed. Photo and time stamp uploaded.'},text:'A random task is pushed to an officer. Doors and exits are checked and photographed.',sh:{day:'post'},view:[SITE[0],SITE[1],17]},
+{t:'Mon 10:10',title:'Task: roof patrol',task:{p:'d4',kind:'Roof patrol',where:'Roof',spot:'roof',res:'Completed. Access hatch secure. Photo uploaded.'},text:'The roving officer patrols the roof. Route and time are recorded.',sh:{day:'post'},view:[SITE[0],SITE[1],17]},
+{t:'Mon 11:50',title:'Task: stairwell patrol',task:{p:'d4',kind:'Stairwell patrol',where:'Stairwells A and B',spot:'stair',res:'Completed. Stair door 4 found propped, closed and reported to the client.'},text:'Stairwells are patrolled. A propped fire door is closed and annotated.',sh:{day:'post'},view:[SITE[0],SITE[1],17],cap:['Fire door found propped and corrected, a loss-control finding']},
+{t:'Mon 13:20',title:'Task: egress check (north)',task:{p:'d3',kind:'Egress check',where:'North egress',res:'Completed. Clear.'},text:'North egress is checked and logged.',sh:{day:'post'},view:[SITE[0],SITE[1],17]},
+{t:'Mon 14:25',title:'Mid shift dispatched',text:'Mid shift musters at the precinct and heads to the site while the day shift stays on post.',sh:{day:'post',mid:'stage'},view:[40.7173,-74.0123,15]},
+{t:'Mon 15:00',title:'Handover: Day to Mid',ho:HO('d0','m0',['Open items reviewed: stair door 4 propped earlier, resolved','Keys, passes and radios counted and signed','Post-by-post briefing completed','Client contact told of the supervisor change','Incident log: none']),text:'Both supervisors walk the site together. The checklist is signed by the outgoing and incoming NYPD supervisors, and the new supervisor is recorded.',sh:{day:'post',mid:'post'},view:[SITE[0],SITE[1],17],cap:['Handover 1 signed, new supervisor recorded']},
+{t:'Mon 15:25',title:'Day shift released',text:'The day shift is released. Mid shift holds all posts.',sh:{day:'stage',mid:'post'},view:[SITE[0],SITE[1],16]},
+{t:'Mon 16:20',title:'Mission change: extra patrol for a delivery window',alert:{lvl:'minor',label:'MISSION CHANGE',to:['Client','NYPD supervisor','Insurer']},text:'The client asks for an extra loading dock patrol from 17:00 to 18:00 for a delivery. Low-level alert logged and acknowledged by the supervisor. No change in risk.',sh:{mid:'post'},view:[SITE[0],SITE[1],17],cap:['Mission change (minor): loading dock patrol extended']},
+{t:'Mon 17:05',title:'Task: roof patrol',task:{p:'m4',kind:'Roof patrol',where:'Roof',spot:'roof',res:'Completed. Clear.'},text:'Roof patrol by the mid-shift roving officer.',sh:{mid:'post'},view:[SITE[0],SITE[1],17]},
+{t:'Mon 18:40',title:'Task: entry and egress check',task:{p:'m1',kind:'Entry and egress check',where:'Main entrance',res:'Completed. Photo uploaded.'},text:'Main entrance and lobby doors are checked.',sh:{mid:'post'},view:[SITE[0],SITE[1],17]},
+{t:'Mon 20:30',title:'Task: stairwell patrol',task:{p:'m4',kind:'Stairwell patrol',where:'Stairwells A and B',spot:'stair',res:'Completed. Clear.'},text:'Stairwells are patrolled.',sh:{mid:'post'},view:[SITE[0],SITE[1],17]},
+{t:'Mon 21:50',title:'Task: loading dock check',task:{p:'m2',kind:'Loading dock check',where:'Loading dock',res:'Completed. Delivery verified with the client.'},text:'Evening delivery verified.',sh:{mid:'post'},view:[SITE[0],SITE[1],17]},
+{t:'Mon 22:25',title:'Night shift dispatched',text:'Night shift musters and heads to the site.',sh:{mid:'post',night:'stage'},view:[40.7173,-74.0123,15]},
+{t:'Mon 23:00',title:'Handover: Mid to Night',ho:HO('m0','n0',['Open items: none','Keys, passes and radios counted and signed','Post-by-post briefing completed','Client security desk told of the supervisor change','Incident log: none']),text:'Second recorded handover. The new night supervisor is recorded and the same task list restarts.',sh:{mid:'post',night:'post'},view:[SITE[0],SITE[1],17],cap:['Handover 2 signed, new supervisor recorded']},
+{t:'Tue 00:50',title:'Task: roof patrol',task:{p:'n4',kind:'Roof patrol',where:'Roof',spot:'roof',res:'Completed. Clear.'},text:'Night roof patrol.',sh:{mid:'stage',night:'post'},view:[SITE[0],SITE[1],17]},
+{t:'Tue 02:35',title:'Task: entry and egress check',task:{p:'n1',kind:'Entry and egress check',where:'Main entrance',res:'Completed. Photo uploaded.'},text:'Entry and egress check.',sh:{night:'post'},view:[SITE[0],SITE[1],17]},
+{t:'Tue 04:15',title:'Task: stairwell patrol',task:{p:'n4',kind:'Stairwell patrol',where:'Stairwells A and B',spot:'stair',res:'Completed. Clear.'},text:'Stairwell patrol.',sh:{night:'post'},view:[SITE[0],SITE[1],17]},
+{t:'Tue 05:40',title:'Task: egress check (north)',task:{p:'n3',kind:'Egress check',where:'North egress',res:'Completed. Clear.'},text:'North egress check.',sh:{night:'post'},view:[SITE[0],SITE[1],17]},
+{t:'Tue 07:00',title:'Detail complete',text:'The night shift is released. The complete record is closed: 12 officers, 3 supervisors, 12 tasks, 2 handovers, no incidents. Invoice and the insurance file are generated.',sh:{night:'stage'},view:[40.7173,-74.0123,15],done:true,cap:['Detail closed, no incidents, full record to Gallagher']}
+];
+/* ---- Job B: ADS executive mission ---- */
+const WALL=[40.7069,-74.0113],TEB=[40.8501,-74.0608],KH=[50.4501,30.5234],KA=[50.3450,30.8947],LA=[51.4700,-0.4543],LH=[51.5100,-0.1470],HOME=[40.7736,-73.9566],MT1=[50.4536,30.5160],LMT=[51.5154,-0.0922];
+const OPS=[person('Team lead','ADS',{tier:'Shadow Tier 5',bg:'Former U.S. Army Special Forces',id:'ADS-0141',role:'Team lead'}),person('Operator','ADS',{tier:'Shadow Tier 5',bg:'Former U.S. Secret Service, protective detail',id:'ADS-0157',role:'Close protection'}),person('Operator','ADS',{tier:'Shadow Tier 5',bg:'Former Special Forces medic',id:'ADS-0163',role:'Medic and driver'}),person('Operator','ADS',{tier:'Shadow Tier 4',bg:'Former U.S. Secret Service, advance agent',id:'ADS-0178',role:'Advance and intelligence'})];
+const FR=['Client EA','Client CEO office','ADS operations','ADS team','Insurer (Gallagher)','Primary carrier','Secondary carrier'];
+const STB=[
+{t:'Day -14, 09:10',title:'Trip request from the executive assistant',text:'The Morgan Stanley executive assistant submits the trip: Wall Street to Teterboro, flight to Kyiv, 5 days, hotels and itinerary attached. Requirement: the highest-tier operators. Risk flag: HIGH, active war zone.',pos:{},view:[40.78,-74.03,10],cap:['Request: 5-day trip, highest-tier operators, risk flag HIGH']},
+{t:'Day -14, 11:30',title:'Request received by Apollo Defense Strategy',text:'ADS reviews the request. This is a private mission, not an NYPD detail. Gallagher is notified of the exposure.',pos:{},view:[40.78,-74.03,10]},
+{t:'Day -12, 15:00',title:'Quote and mission security plan sent',text:'ADS quotes $750,000 for a 4-operator team and sends its mission-specific security plan, which covers routes, hotel, medical and evacuation.',pos:{},view:[40.78,-74.03,10],cap:['Quote $750,000, 4 operators, mission security plan v1']},
+{t:'Day -11, 10:20',title:'Quote and plan approved',text:'Morgan Stanley approves the plan and the quote. Contract executed.',pos:{},view:[40.78,-74.03,10],cap:['Plan and quote approved by client']},
+{t:'Day -10, 09:00',title:'Insurance stack bound, both ways',text:'Morgan Stanley policy is primary, ADS policy is secondary, and each names the other as additional insured. War-risk endorsement and evacuation are bound.',pos:{},view:[40.78,-74.03,10],bound:true,cap:['Two-way insurance stack bound, war-risk endorsement included']},
+{t:'Day 1, 05:30',title:'Pickup on Wall Street',text:'The team collects the CEO on Wall Street. Pickup time and location are captured.',pos:{team:WALL},view:[WALL[0],WALL[1],14],cap:['Pickup 05:30, Wall Street, 4 operators and principal']},
+{t:'Day 1, 05:45',title:'Drive to Teterboro',drive:{max:63,avg:41,brake:1},text:'Speed, route and stops are captured during the drive to the airport.',pos:{team:TEB},route:{team:[WALL,TEB]},view:[40.78,-74.03,11],cap:['Drive to airport: max 63 mph, avg 41 mph, 1 hard brake']},
+{t:'Day 1, 07:10',title:'Departure from Teterboro',hideTeam:true,text:'Charter flight details are recorded: tail number SHDW-CH1 (illustrative), Teterboro to Kyiv, about 5 hours of flight time (demo itinerary).',pos:{jet:KA},from:{jet:TEB},fit:[TEB,KA],cap:['Flight 1: SHDW-CH1, Teterboro to Kyiv, wheels-up 07:10']},
+{t:'Day 1, 16:40',title:'Arrive Kyiv, transfer to hotel (risk 8.6)',text:'The team moves the principal to the hotel. The hotel is scored 8.6 of 10 on the hotspot map.',pos:{team:KH},from:{team:KA},view:[50.44,30.58,11],risk:9.0,cap:['Landing Kyiv, hotel: risk score 8.6 of 10']},
+{t:'Day 1, 17:50',title:'Mission change: first meeting moved 40 minutes later',alert:{lvl:'minor',label:'MISSION CHANGE',to:['Client EA','ADS team','Insurer (Gallagher)']},text:'The client moves the first meeting 40 minutes later. Low-level alert logged and acknowledged by the team lead. Route and timing are updated in the plan.',pos:{team:KH},view:[50.45,30.54,12],cap:['Mission change (minor): meeting 1 moved +40 min']},
+{t:'Day 1, 19:30',title:'Itinerary: first meeting site',text:'The team follows the schedule to the first meeting site and returns. Every movement is captured.',pos:{team:MT1},view:[50.44,30.54,13],cap:['Itinerary day 1: meeting site and return, no deviations']},
+{t:'Day 2, 07:50',title:'Threat indicators rise',text:'Open-source and team intelligence show a deteriorating situation around the hotel. The mission risk score rises.',pos:{team:KH},view:[50.45,30.54,13],risk:9.6,cap:['Threat indicators logged, risk score 9.6']},
+{t:'Day 2, 08:05',title:'FRAGO issued: immediate evacuation',alert:{lvl:'major',label:'FRAGO',to:FR},text:'The team lead issues a fragmentary order (FRAGO) in the app. Issuer, time, reason and plan change are captured and a major alert goes to all parties at once.',pos:{team:KH},view:[50.45,30.54,13],frago:true,risk:9.6,cap:['FRAGO 08:05 by team lead, all parties alerted in under 1 minute']},
+{t:'Day 2, 08:10',title:'Evacuation to the airport',drive:{max:71,avg:52,brake:2},text:'The team moves the principal to the airport at once. Speed, route and stops are recorded. Time from FRAGO to departing the hotel: 5 minutes. Principal at the airport 10:35 (demo).',pos:{team:KA},route:{team:[KH,KA]},view:[50.4,30.7,11],frago:true,risk:7.2,cap:['Evacuation: 5 min FRAGO to move, max 71 mph, avg 52 mph, 2 hard brakes']},
+{t:'Day 2, 12:30',title:'Flight to London',hideTeam:true,text:'Flight details are logged: Kyiv to London.',pos:{jet:LA},from:{jet:KA},fit:[KA,LA],frago:true,risk:6.1,cap:['Flight 2: Kyiv to London, wheels-up 12:30']},
+{t:'Day 2, 13:40',title:'Mission change: new hotel entered by the executive assistant',alert:{lvl:'minor',label:'MISSION CHANGE',to:['Client EA','ADS team','Insurer (Gallagher)']},hideTeam:true,text:'In the air, the assistant enters the new London hotel in the app. The team and Gallagher receive it at once. Hotel risk score: 2.1 of 10.',pos:{jet:LA},view:[51.2,-0.4,9],frago:true,newhotel:true,risk:6.1,cap:['New hotel: London, risk score 2.1 of 10, entered by the assistant']},
+{t:'Day 2, 15:10',title:'Arrive at the London hotel',text:'The team moves the principal to the London hotel.',pos:{team:LH},from:{team:LA},view:[51.5,-0.3,11],frago:true,newhotel:true,risk:3.4,cap:['Arrival London hotel 15:10']},
+{t:'Days 3 and 4',title:'London itinerary',text:'The remaining meetings run in London on the original schedule.',pos:{team:LMT},view:[51.51,-0.12,13],frago:true,newhotel:true,risk:3.4,cap:['Itinerary days 3 and 4 completed, no deviations']},
+{t:'Day 5, 09:00',title:'Fly London to Teterboro',hideTeam:true,text:'Return flight logged.',pos:{jet:TEB},from:{jet:LA},fit:[LA,TEB],frago:true,newhotel:true,risk:3.2,cap:['Flight 3: London to Teterboro']},
+{t:'Day 5, 16:20',title:'Drive from Teterboro to Manhattan',drive:{max:58,avg:36,brake:0},text:'The team drives the principal home. Speed and route are captured.',pos:{team:HOME},from:{team:TEB},route:{team:[TEB,HOME]},view:[40.80,-73.99,11],frago:true,newhotel:true,risk:3.0,cap:['Drive home: max 58 mph, avg 36 mph, 0 hard brakes']},
+{t:'Day 5, 17:15',title:'CEO delivered home, mission complete',text:'The principal is delivered to his residence. The mission is closed with no injury or loss.',pos:{team:HOME},view:[HOME[0],HOME[1],14],frago:true,newhotel:true,done:true,risk:3.0,cap:['Mission closed: no injury, no loss']},
+{t:'Day 6, 10:00',title:'Risk file closed and shared with both parties',text:'The full record is cataloged for Morgan Stanley and ADS. Gallagher reviews the mission data to price future cover at the mission level.',pos:{team:HOME},view:[HOME[0],HOME[1],11],frago:true,newhotel:true,done:true,risk:3.0,cap:['Risk file closed, shared with both parties']}
+];
+const JOBS={'RQ-0471':{steps:STA,type:'A'},'RQ-0472':{steps:STB,type:'B'}};
+const COVB=[['PRIMARY: Morgan Stanley program','Kidnap, ransom and extortion with war-risk endorsement','$10M'],['PRIMARY: Morgan Stanley program','Accidental death, dismemberment and catastrophic injury','$10M'],['PRIMARY: Morgan Stanley program','Medical and security evacuation, crisis response','$5M'],['PRIMARY: Morgan Stanley program','Political violence and war risk','$10M'],['SECONDARY: ADS program','High-stakes professional liability, including catastrophic injury','$10M'],['SECONDARY: ADS program','General liability and hired / non-owned auto','$5M'],['SECONDARY: ADS program','Operator accident, medical and repatriation cover','$2M per operator']];
+let jm=null,ents={},statics=[],lines=[],tw=null,playing=false,timer=null,live={speed:0};
+const cur=()=>JOBS[S.job];const step=()=>cur().steps[S.jobStep];
+const chp=(t,c)=>`<span class="chip c-${c}">${t}</span>`;
+const mkchips=a=>a.map(x=>`<span class="pill">${x}</span>`).join('');
+/* positions */
+function posA(i){const res={},sp=STA[i];PLIST.forEach(o=>{const m=sp.sh[o.shift];let ll=null;if(m==='stage')ll=[PRE[0]+(((o.shield%7)-3)*0.00006),PRE[1]+(((o.shield%5)-2)*0.00006)];else if(m==='post'){ll=POSTA[o.post]||POSTA.CP;if(sp.task&&sp.task.p===o.id&&sp.task.spot)ll=SPOT[sp.task.spot];else ll=[ll[0]+((o.id.charCodeAt(1)%3)-1)*0.00004,ll[1]];}res[o.id]=ll;});return res;}
+function posB(i){const res={team:null,jet:null};for(let j=0;j<=i;j++){const p=STB[j].pos||{};for(const k in p)res[k]=p[k];}if(STB[i].hideTeam)res.team=null;return res;}
+const positions=i=>S.job==='RQ-0471'?posA(i):posB(i);
+/* map */
+function ic(color,label,cls){return L.divIcon({className:'',html:`<div class="jdot ${cls||''}" style="background:${color}"></div>${label?`<span class="jlbl">${label}</span>`:''}`,iconSize:[16,16],iconAnchor:[8,8]});}
+function popA(o){return `<b>${abj(o)} ${o.name}</b><br>Rank: ${o.rank}<br>Shield #${o.shield}<br>Command: ${o.pct}<br>Shift: ${SHIFTS[o.shift].n} (${SHIFTS[o.shift].h})<br>Post: ${POSTNAME[o.post]}<br>Reports to: ${o.sup?abj(o.sup)+' '+o.sup.name+' (#'+o.sup.shield+')':'NYPD Paid Detail Unit'}`;}
+function popB(){return '<b>ADS team and principal</b><br>'+OPS.map(o=>`${o.name}, ${o.tier}, ${o.role}<br><span style="color:#9b978c">${o.bg}</span>`).join('<br>')+'<br>Principal: Morgan Stanley CEO (name withheld)';}
+function buildMap(){
+ statics.forEach(x=>jm.removeLayer(x));statics=[];lines.forEach(x=>jm.removeLayer(x.l));lines=[];for(const k in ents)jm.removeLayer(ents[k].m);ents={};
+ const pin=(ll,tip,color,lab)=>{const m=L.marker(ll,{icon:ic(color||'#efe9db',lab||'','')}).addTo(jm).bindTooltip(tip);statics.push(m);};
+ if(S.job==='RQ-0471'){pin(SITE,'Goldman Sachs headquarters','#efe9db','HQ');pin(PRE,'1st Precinct, 16 Ericsson Pl','#9b978c','1st Pct');Object.keys(POSTA).forEach(k=>{if(k!=='CP')pin(POSTA[k],POSTNAME[k],'#555');});
+  PLIST.forEach(o=>{const sup=o.id.slice(1)==='0';const m=L.marker(PRE,{icon:ic(SHIFTS[o.shift].c,sup?abj(o)+' '+o.name.split(' ')[1]:'',sup?'jsup':'')});m.bindPopup(()=>popA(o));ents[o.id]={m,on:false,ll:null};});}
+ else{pin(WALL,'Morgan Stanley, Wall Street','#efe9db','Wall St');pin(TEB,'Teterboro Airport','#9b978c','TEB');pin(HOME,'CEO residence (demo location)','#9b978c','Home');pin(KH,'Kyiv hotel: risk 8.6 of 10','#d9605a','Hotel 8.6');pin(KA,'Kyiv airport (per demo itinerary)','#9b978c','KYIV AIR');pin(LA,'London airport','#9b978c','LHR');pin(LH,'London hotel: risk 2.1 of 10','#5bb98c','Hotel 2.1');
+  [[50.4525,30.5190,2200],[50.4440,30.5320,1800],[50.4601,30.5110,1500]].forEach(h=>{statics.push(L.circle([h[0],h[1]],{radius:h[2],color:'#d9605a',weight:1,fillOpacity:.14}).addTo(jm).bindTooltip('Hotspot (illustrative risk map)'));});
+  [[TEB,KA,7],[KA,LA,14],[LA,TEB,18]].forEach(f=>{lines.push({l:L.polyline([f[0],f[1]],{color:'#d4a843',weight:2,dashArray:'6 6',opacity:.8}),from:f[2]});});
+  const tm=L.marker(WALL,{icon:ic('#d4a843','ADS team + principal','jsup')});tm.bindPopup(popB);ents.team={m:tm,on:false,ll:null};
+  ents.jet={m:L.marker(TEB,{icon:ic('#ffffff','Charter SHDW-CH1','jsup')}),on:false,ll:null};}}
+function stopTw(){if(tw){cancelAnimationFrame(tw.raf);tw=null;}}
+function applyMap(animate){if(!jm)return;const i=S.jobStep,sp=step(),target=positions(i);stopTw();
+ lines.forEach(x=>{if(i>=x.from){if(!jm.hasLayer(x.l))x.l.addTo(jm);}else if(jm.hasLayer(x.l))jm.removeLayer(x.l);});
+ const moves=[];
+ Object.keys(ents).forEach(k=>{const e=ents[k],t=target[k];
+  if(!t){if(e.on){jm.removeLayer(e.m);e.on=false;e.ll=null;}return;}
+  let from=(sp.from&&sp.from[k])||e.ll;
+  if(!e.on){e.m.addTo(jm);e.on=true;if(!from)from=t;e.m.setLatLng(from);e.ll=from;}
+  if(animate&&from&&dist(from,t)>0.00005)moves.push({k,from,to:t});else{e.m.setLatLng(t);e.ll=t;}
+  const el=e.m.getElement&&e.m.getElement();if(el){const d=el.querySelector('.jdot');if(d){if(sp.task&&sp.task.p===k)d.classList.add('jpulse');else d.classList.remove('jpulse');}}});
+ if(sp.fit)jm.fitBounds(sp.fit,{padding:[60,60],animate:true});else if(sp.view)jm.flyTo([sp.view[0],sp.view[1]],sp.view[2],{duration:animate?1.2:0});
+ if(!moves.length){live.speed=0;return;}
+ const dur=sp.fit?4500:3800,t0=performance.now(),rp=sp.route||{},paths={};
+ Promise.all(moves.map(mv=>{const r=rp[mv.k];return r&&S.job==='RQ-0472'?getRoute(r[0],r[1]).then(p=>{paths[mv.k]=p;}):Promise.resolve();})).then(()=>{const token={};tw=token;
+  const frame=now=>{if(tw!==token)return;const p=clamp((now-t0)/dur);
+   moves.forEach(mv=>{const path=paths[mv.k]||[mv.from,mv.to],d=cum(path),ll=at(path,d,p);ents[mv.k].m.setLatLng(ll);ents[mv.k].ll=ll;});
+   live.speed=sp.drive?Math.round(18+(sp.drive.max-18)*Math.sin(Math.PI*clamp(p))*(0.9+0.1*Math.sin(p*40))):0;
+   const el=document.getElementById('jspeed');if(el)el.textContent=live.speed?live.speed+' mph':'stopped';
+   if(p<1)token.raf=requestAnimationFrame(frame);else{moves.forEach(mv=>{ents[mv.k].ll=mv.to;ents[mv.k].m.setLatLng(mv.to);});live.speed=0;tw=null;}};
+  token.raf=requestAnimationFrame(frame);});}
+/* panels */
+function score(){const s=cur().steps,i=S.jobStep;if(S.job==='RQ-0471')return 3.1;let v=9.0;for(let j=0;j<=i;j++)if(s[j].risk!==undefined)v=s[j].risk;return v;}
+function alertsUpTo(){const o=[];cur().steps.forEach((x,j)=>{if(x.alert&&j<=S.jobStep)o.push({x,j});});return o;}
+function logHtmlJ(upto){const s=cur().steps;let h='';for(let j=upto;j>=0;j--){const x=s[j];h+=`<div class="card" style="margin-bottom:8px;${j===upto?'border-color:#8d7230;background:#16130a':''}"><div class="mut" style="font-size:13px">${x.t} &middot; step ${j+1}</div><b>${x.title}</b> ${x.alert?(x.alert.lvl==='major'?chp('MAJOR: '+x.alert.label,'bad'):chp(x.alert.label+' (minor)','warn')):''}<div>${x.text}</div>${x.task?`<div class="mut">Assigned to ${abj(PA[x.task.p])} ${PA[x.task.p].name} (#${PA[x.task.p].shield}): ${x.task.res}</div>`:''}</div>`;}return h;}
+function teamHtml(){if(S.job==='RQ-0471')return rosterA();return rosterB();}
+function rosterA(){return `<table><tr><th>Name</th><th>Rank</th><th>Shield</th><th>Command</th><th>Shift and post</th><th>Reports to</th></tr>${PLIST.map(o=>`<tr><td>${abj(o)} ${o.name}</td><td>${o.rank}</td><td class="mono">${o.shield}</td><td>${o.pct}</td><td>${SHIFTS[o.shift].n}<div class="mut">${POSTNAME[o.post]}</div></td><td>${o.sup?abj(o.sup)+' '+o.sup.name:'NYPD Paid Detail Unit'}</td></tr>`).join('')}</table><div class="mut" style="margin-top:6px">Names and shield numbers are fictional demonstration data.</div>`;}
+function rosterB(){return `<table><tr><th>Operator</th><th>Shadow tier</th><th>Role</th><th>Background</th><th>ID</th></tr>${OPS.map(o=>`<tr><td>${o.name}</td><td>${o.tier}</td><td>${o.role}</td><td>${o.bg}</td><td class="mono">${o.id}</td></tr>`).join('')}</table><div class="mut" style="margin-top:6px">Fictional demonstration data. Tier names are illustrative.</div>`;}
+function covHtml(){const r=byId(S.job),b=step().bound||S.jobStep>=cur().steps.findIndex(x=>x.bound);
+ const rows=r.cov.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td>${money(c[2])}</td><td>${b?chp('Bound','ok'):chp('Pending','warn')}</td></tr>`).join('');
+ let h=`<table><tr><th>Cover</th><th>Limit</th><th>Premium</th><th></th></tr>${rows}<tr><td><b>Total</b></td><td></td><td><b>${money(total(r))}</b></td><td></td></tr></table><div style="margin-top:10px">Additional insureds: ${r.ai.map(a=>`<span class="pill">${a}</span>`).join('')}</div>`;
+ if(S.job==='RQ-0472')h+=`<div class="note"><b>Insurance goes both ways.</b> Morgan Stanley's program is primary. ADS's program is secondary and sits excess over it. Each party names the other as additional insured, with waiver of subrogation and an other-insurance clause that sets the order. Standard kidnap and ransom policies often exclude active war zones, so the war-risk endorsement is a separate bound layer.</div>`;
+ else h+=`<div class="note">The client liability policy names the NYPD and the City as additional insureds. NYPD officers do not need Shadow-arranged cover.</div>`;return h;}
+function riskHtml(){const sc=score(),sp=step();const cl=sc>=7?'bad':sc>=4?'warn':'ok';
+ let h=`<div class="card" style="margin-bottom:10px"><div class="mut">${S.job==='RQ-0471'?'Site risk score':'Mission risk score'}</div><div class="${cl}" style="font-size:36px;font-family:'Cormorant Garamond',serif">${sc.toFixed(1)} / 10</div>${S.job==='RQ-0472'?`<div class="mut">${sp.risk===9.6?'Raised: threat indicators near the hotel':sp.frago?'Lowered after the evacuation and relocation':'Pre-mission assessment'}</div>`:''}</div>`;
+ if(S.job==='RQ-0471'){const done=cur().steps.slice(0,S.jobStep+1).filter(x=>x.task).length;h+=`<table><tr><td class="mut">Handover compliance</td><td>${cur().steps.slice(0,S.jobStep+1).some(x=>x.ho)?'Signed, new supervisor recorded each time':'n/a yet'}</td></tr><tr><td class="mut">Tasks completed</td><td>${done} of 12 reached</td></tr><tr><td class="mut">Loss-control finding</td><td>${S.jobStep>=7?'Propped fire door found and corrected':'None yet'}</td></tr><tr><td class="mut">Incidents</td><td>0</td></tr><tr><td class="mut">Indicative premium (illustrative)</td><td>${money(total(byId(S.job)))} for the engagement</td></tr></table>`;}
+ else h+=`<table><tr><td class="mut">Destination advisory</td><td>US State Department Level 4: Do not travel (Ukraine)</td></tr><tr><td class="mut">Hotel hotspot score</td><td>${sp.newhotel?'London 2.1 / 10 (replaced Kyiv 8.6 / 10)':'Kyiv 8.6 / 10'}</td></tr><tr><td class="mut">Team</td><td>4 operators, Tier 4 to 5, special forces and Secret Service backgrounds</td></tr><tr><td class="mut">Plan changes</td><td>${alertsUpTo().filter(a=>a.x.alert.lvl==='major').length} FRAGO (major), ${alertsUpTo().filter(a=>a.x.alert.lvl==='minor').length} mission change(s) (minor)</td></tr><tr><td class="mut">FRAGO response</td><td>${sp.frago?'5 minutes from order to leaving the hotel':'n/a'}</td></tr><tr><td class="mut">Indicative mission premium (illustrative)</td><td>$118,000 pre-trip. With this captured record, a repeat mission with the same controls is indicated near $109,000.</td></tr></table><div class="mut" style="margin-top:8px">Mission-level data (movement, hotel scores, response time) lets Gallagher price each mission instead of a flat annual rate.</div>`;
+ return h;}
+function teleHtml(){const rows=cur().steps.slice(0,S.jobStep+1).filter(x=>x.drive);
+ return `<div class="card" style="margin-bottom:10px"><div class="mut">Live speed</div><div style="font-size:30px" id="jspeed">${live.speed?live.speed+' mph':'stopped'}</div></div>`+(rows.length?`<table><tr><th>Leg</th><th>Max</th><th>Avg</th><th>Hard brakes</th></tr>${rows.map(x=>`<tr><td>${x.title}<div class="mut">${x.t}</div></td><td>${x.drive.max} mph</td><td>${x.drive.avg} mph</td><td>${x.drive.brake}</td></tr>`).join('')}</table>`:'<div class="mut">No driving legs yet.</div>');}
+function capHtml(){const rows=[];cur().steps.slice(0,S.jobStep+1).forEach(x=>{(x.cap||[]).forEach(c=>rows.push([x.t,c]));});return `<div class="mut" style="margin-bottom:6px">Captured automatically and shared with ${S.job==='RQ-0472'?'both parties (Morgan Stanley and ADS)':'the client, NYPD and Gallagher'}.</div><table><tr><th>When</th><th>Captured for insurance</th></tr>${rows.slice().reverse().map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;}
+function hoHtml(){const l=cur().steps.slice(0,S.jobStep+1).filter(x=>x.ho);if(!l.length)return '<div class="mut">No handovers yet. The first is at 15:00.</div>';return l.map(x=>{const h=x.ho,a=PA[h.out],b=PA[h.inn];return `<div class="card" style="margin-bottom:8px"><b>${x.title}</b> <span class="mut">${x.t}</span><table><tr><td class="mut">Outgoing supervisor</td><td>${abj(a)} ${a.name} #${a.shield}, ${a.pct}</td></tr><tr><td class="mut">New supervisor recorded</td><td><b>${abj(b)} ${b.name} #${b.shield}</b>, ${b.pct}</td></tr><tr><td class="mut">Client acknowledgment</td><td>${h.ack}</td></tr></table>${h.items.map(t=>`<div class="ok">&#10003; ${t}</div>`).join('')}</div>`;}).join('');}
+function tasksHtml(){const l=cur().steps.slice(0,S.jobStep+1).filter(x=>x.task);if(!l.length)return '<div class="mut">No tasks yet.</div>';return `<table><tr><th>Time</th><th>Task</th><th>Officer</th><th>Result</th></tr>${l.map(x=>{const o=PA[x.task.p];return `<tr><td>${x.t}</td><td>${x.task.kind}<div class="mut">${x.task.where}</div></td><td>${abj(o)} ${o.name}<div class="mut">#${o.shield}</div></td><td class="${/propped/.test(x.task.res)?'warn':'ok'}">${x.task.res}</td></tr>`;}).join('')}</table>`;}
+function alertsHtml(){const l=alertsUpTo();return `<div class="note"><b>FRAGO</b> (fragmentary order) is a <b class="bad">major change</b>. It alerts every party at once. A <b class="warn">mission change</b> is a minor, low-level alert that is logged and acknowledged.</div>`+(l.length?`<table><tr><th>When</th><th>Level</th><th>What</th><th>Notified</th></tr>${l.slice().reverse().map(a=>`<tr><td class="mono">${a.x.t}</td><td>${a.x.alert.lvl==='major'?chp('MAJOR: '+a.x.alert.label,'bad'):chp(a.x.alert.label,'warn')}</td><td>${a.x.title}</td><td>${mkchips(a.x.alert.to)}</td></tr>`).join('')}</table>`:'<div class="mut">No alerts yet.</div>');}
+const TABSA=['Timeline','Alerts','Team','Handovers','Tasks','Coverage','Risk & pricing','Captured data'];
+const TABSB=['Timeline','Alerts','Team','Coverage','Risk & pricing','Telemetry','Captured data'];
+function tabs(){return S.job==='RQ-0471'?TABSA:TABSB;}
+function content(){const t=S.jobTab;if(t==='Timeline')return logHtmlJ(S.jobStep);if(t==='Alerts')return alertsHtml();if(t==='Team')return teamHtml();if(t==='Handovers')return hoHtml();if(t==='Tasks')return tasksHtml();if(t==='Coverage')return covHtml();if(t==='Risk & pricing')return riskHtml();if(t==='Telemetry')return teleHtml();return capHtml();}
+function bannerHtml(){const sp=step();if(!sp.alert)return '';const a=sp.alert;
+ if(a.lvl==='major')return `<div class="card" style="border-color:#d9605a;background:#1a0f0f;margin-bottom:12px"><div class="row"><b class="bad" style="font-size:22px">MAJOR CHANGE: ${a.label}</b><div class="sp"></div>${chp('alert sent to all parties','bad')}</div><div>${sp.title}. ${sp.t}</div><div style="margin-top:6px">Notified: ${mkchips(a.to)}</div></div>`;
+ return `<div class="card" style="border-color:#6a5223;background:#17130a;margin-bottom:12px"><b class="warn">Mission change (minor)</b> &middot; ${sp.title}<div class="mut">Low-level alert to: ${a.to.join(', ')}</div></div>`;}
+function update(anim){
+ const sp=step(),N=cur().steps.length;
+ const r=byId(S.job),bi=cur().steps.findIndex(x=>x.bound);if(S.jobStep>=bi&&r.status!=='Bound')r.status='Bound';
+ $('#jstep').textContent='Step '+(S.jobStep+1)+' of '+N+'  |  '+sp.t;$('#jscrub').max=N-1;$('#jscrub').value=S.jobStep;
+ $('#jalert').innerHTML=bannerHtml();
+ const tb=tabs();if(tb.indexOf(S.jobTab)<0)S.jobTab=tb[0];
+ $('#jtabs').innerHTML=tb.map(t=>`<button class="${t===S.jobTab?'on':''}" onclick="Jobs.tab('${t}')">${t}</button>`).join('');
+ $('#jct').innerHTML=content();
+ if(anim!==null)applyMap(anim);}
+function loadMapLib(cb){cb();}
+return {
+ html(){const r=byId(S.job);
+  return `<div class="eyebrow">Live jobs</div><h1>${r.short}</h1><div class="sub">${S.job==='RQ-0471'?'A 24-hour NYPD detail in 3 shifts. Gallagher sees the request, the approval, the coverage, every officer by name and rank, the tasks, each handover and the new supervisor.':'A private five-day executive mission run by Apollo Defense Strategy. This is not an NYPD job. Gallagher sees the two-way insurance stack, the movement data, the hotel risk scores and every plan change.'}</div>
+  <div class="row" style="margin-bottom:8px"><select onchange="Jobs.setJob(this.value)"><optgroup label="Step-by-step jobs">${Object.keys(JOBS).map(k=>`<option value="${k}" ${k===S.job?'selected':''}>${byId(k).short}</option>`).join('')}</optgroup><optgroup label="Other jobs (open in tracker or map)">${REQ.filter(x=>!JOBS[x.id]).map(x=>`<option value="${x.id}">${x.short}</option>`).join('')}</optgroup></select><div class="sp"></div><span class="mono" id="jstep"></span><button class="btn" onclick="Jobs.go(S.jobStep-1)">Back</button><button class="btn fill" onclick="Jobs.go(S.jobStep+1)">Advance</button><button class="btn" id="jplay" onclick="Jobs.play()">Play</button><button class="btn" onclick="Jobs.go(0,false)">Reset</button></div>
+  <input id="jscrub" type="range" min="0" value="0" style="width:100%;margin-bottom:10px" oninput="Jobs.go(+this.value,false)"><div id="jalert"></div>
+  <div class="grid" style="grid-template-columns:1.5fr 1fr"><div><div id="jmap"></div></div><div class="card" style="max-height:620px;overflow:auto"><div class="tabs" id="jtabs" style="margin-top:0;flex-wrap:wrap"></div><div id="jct"></div></div></div>`;},
+ mount(){if(typeof L==='undefined'){$('#jmap').innerHTML='<div class="note" style="margin:20px">The map needs an internet connection to load.</div>';update(null);return;}
+  jm=L.map('jmap').setView([40.72,-74.01],14);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:18,attribution:'Esri, OpenStreetMap contributors'}).addTo(jm);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:18}).addTo(jm);
+  setTimeout(()=>{if(jm)jm.invalidateSize();},200);buildMap();update(false);},
+ unmount(){clearInterval(timer);playing=false;stopTw();if(jm){jm.remove();jm=null;}ents={};statics=[];lines=[];},
+ go(i,anim){const N=cur().steps.length;S.jobStep=Math.max(0,Math.min(N-1,i));update(anim===false?false:true);},
+ setJob(k){if(!JOBS[k]){if(TRK[k]){S.trackSel=k;S.stage=0;S.sv=0;go('track');}else{S.sel=k;S.sv=0;go('map');}return;}S.job=k;S.jobStep=0;S.jobTab='Timeline';render();},
+ tab(t){S.jobTab=t;$('#jtabs').querySelectorAll('button').forEach(b=>b.className=b.textContent===t?'on':'');$('#jct').innerHTML=content();},
+ play(){playing=!playing;const b=$('#jplay');if(b)b.textContent=playing?'Pause':'Play';clearInterval(timer);if(playing)timer=setInterval(()=>{if(S.jobStep>=cur().steps.length-1){Jobs.play();return;}Jobs.go(S.jobStep+1);},5200);},
+ roster(id){return Object.assign(id==='RQ-0471'?PLIST.slice():OPS.slice(),{off:[]});},
+ rosterHtml(id){const keep=S.job;S.job=id;const h=id==='RQ-0471'?rosterA():rosterB();S.job=keep;return `<h2 style="margin-top:18px">Assigned personnel</h2>${h}`;},
+ logHtml(id){const keep=S.job,ks=S.jobStep;S.job=id;S.jobStep=JOBS[id].steps.length-1;const h=`<h2 style="margin-top:18px">Job record</h2>${logHtmlJ(S.jobStep)}`;S.job=keep;S.jobStep=ks;return h;}
+};})();
+
+function screenOps(){return Jobs.html();}
+function render(){
+ $('#nav').innerHTML=nav.map(n=>`<button class="${S.screen===n[0]?'on':''}" onclick="go('${n[0]}')">${n[1]}</button>`).join('');
+ const m={feed:screenFeed,req:screenReq,track:screenTrack,cov:screenCov,ven:screenVen,uw:screenUW,xs:screenXS,claim:screenClaim,map:screenMap,rep:screenRep,ops:screenOps,out:screenOut};
+ const mk=S.screen==='map'?'map:'+S.sel:S.screen==='track'?'track:'+S.trackSel:null;
+ let keep=null;
+ if(mk&&M.map&&M.key===mk){keep=document.getElementById('lmap');if(keep&&keep.parentNode)keep.parentNode.removeChild(keep);}
+ $('#main').innerHTML=m[S.screen]();
+ if(S.screen==='ops')Jobs.mount();else Jobs.unmount();
+ if(mk){ if(keep){const ph=document.getElementById('lmap');ph.replaceWith(keep);M.map.invalidateSize();updBtn();} else mapInit(mk); }
+ else { stopAnim(); if(M.map){M.map.remove();M.map=null;M.key=null;} }
+}
+render();
+</script></body></html>
