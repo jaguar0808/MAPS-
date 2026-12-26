@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DDOT APP - Clickable Demos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Barlow+Condensed:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090a;--card:#131316;--line:#2a2a2f;--gold:#d4af5a;--gold2:#b8923f;--txt:#f1ece0;--mut:#9b968b;--dc:#c8102e;--green:#5bbf7a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:'Barlow Condensed',Arial Narrow,sans-serif;font-size:17px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+.demo{background:#1b1405;border-bottom:1px solid var(--gold2);padding:7px 16px;font-size:13px}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:42px;margin:4px 0 6px}h2{font-family:'Cormorant Garamond',serif;font-size:28px;margin:30px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px}.brand b{font-size:34px;letter-spacing:.14em;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-top:2px solid var(--dc);padding:16px}a.card:hover{border-color:var(--gold)}
+.card h3{font-family:'Cormorant Garamond',serif;font-size:24px;margin:2px 0 4px}.mut{color:var(--mut)}.go{color:var(--gold);margin-top:10px;display:inline-block}
+.btn{background:transparent;color:var(--txt);border:1px solid var(--line);padding:8px 14px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;font-size:11px;cursor:pointer}
+.note{border:1px dashed #5a4a20;background:#0f0d07;color:#bdb08a;padding:10px 12px;margin-top:20px;font-size:15px}
+</style></head><body>
+<div class="demo"><b class="mono" style="color:var(--gold)">Clickable models - demo data</b> All people, sites, incidents, customers and costs are fictional. Logos are placeholders.</div>
+<div class="wrap">
+<div class="brand"><svg width="38" height="30" viewBox="0 0 34 28"><rect x="0" y="4" width="34" height="4" fill="#c8102e"/><rect x="0" y="12" width="34" height="4" fill="#c8102e"/><g fill="#c8102e"><path d="M6 20l1.2 3.4 3.6 0-2.9 2.1 1.1 3.5-3-2.1-3 2.1 1.1-3.5-2.9-2.1 3.6 0z" transform="translate(0,-4) scale(.8)"/></g></svg><b>DDOT</b><span class="mono" style="color:var(--gold)">Powered by SHDW</span></div>
+<h1>DDOT APP</h1><div class="mut">Choose a clickable demo. Each opens in the same browser, so you can keep several tabs open at once.</div>
+<h2>Operations</h2>
+<div class="grid">
+<a class="card" href="DDOT_Operations_Dashboard_Clickable.html"><div class="mono" style="color:var(--gold)">Dashboard</div><h3>Operations Dashboard</h3><div class="mut">TMC incidents, ROP patrol, safety techs, crossing guards, special events, joint blotter, alerts and post setup. Roles: Director, Program Managers and the TMC operator, who does not see financial information.</div><span class="go mono">Open &rarr;</span></a>
+<a class="card" href="DDOT_Field_App_Clickable.html"><div class="mono" style="color:var(--gold)">Field app</div><h3>Operations Field App</h3><div class="mut">The worker app for safety techs, crossing guards and ROP drivers.</div><span class="go mono">Open &rarr;</span></a>
+</div>
+<h2>Inspections</h2>
+<div class="grid">
+<a class="card" href="DDOT_Inspections_Dashboard_Clickable.html"><div class="mono" style="color:var(--gold)">Program Manager: Wanda Battle</div><h3>Inspections Dashboard</h3><div class="mut">Esri map of all 8 wards with construction sites, new website requests and the 15 inspectors moving. Create and assign jobs, schedules, forms, hours and miles, and performance by ward and inspector.</div><span class="go mono">Open &rarr;</span></a>
+<a class="card" href="DDOT_Inspections_Field_App_Clickable.html"><div class="mono" style="color:var(--gold)">Inspectors</div><h3>Inspections Field App</h3><div class="mut">Sign in with name@dc.gov, clock in, pick a job on the board, go to the site, check off items with photos and finalize. Try wesley.grant@dc.gov.</div><span class="go mono">Open &rarr;</span></a>
+<a class="card" href="DDOT_Inspections_Customer_Portal_Clickable.html"><div class="mono" style="color:var(--gold)">Customers</div><h3>Inspections Customer Portal</h3><div class="mut">Request an inspection, get start and violation notices, correct items and notify the inspector, and receive the certificate of completion.</div><span class="go mono">Open &rarr;</span></a>
+</div>
+<div class="note"><b>Tip for the inspections demo:</b> open the dashboard, the field app and the customer portal in three tabs. Actions in one show up in the others. <button class="btn" style="margin-left:8px" onclick="if(confirm('Reset the inspections demo data?')){try{localStorage.removeItem('ddoti.v2')}catch(e){}alert('Reset. Reload any open inspections tabs.')}">Reset inspections demo</button></div>
+</div></body></html>

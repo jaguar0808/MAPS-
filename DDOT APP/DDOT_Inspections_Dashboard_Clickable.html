@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DDOT Inspections Dashboard (Clickable Model)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Barlow+Condensed:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>window.L||document.write('<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"><\/script>')</script>
+<style>
+:root{--bg:#09090a;--card:#131316;--card2:#18181c;--line:#2a2a2f;--gold:#d4af5a;--gold2:#b8923f;--txt:#f1ece0;--mut:#9b968b;--green:#5bbf7a;--orange:#e8913a;--red:#d9483b;--blue:#5b8def;--purple:#9b6bff;--dc:#c8102e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:'Barlow Condensed',Arial Narrow,sans-serif;font-size:15px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+.demo{background:#1b1405;border-bottom:1px solid var(--gold2);padding:7px 16px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.demo select{width:auto;padding:3px 8px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.dd{display:flex;align-items:center;gap:8px}.dd b{font-size:30px;letter-spacing:.14em;font-weight:600}
+.pill{border:1px solid var(--gold2);color:var(--gold);padding:2px 8px}
+.btn{background:var(--gold);color:#111;border:0;padding:9px 16px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:500;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}.btn.gold-o{background:transparent;color:var(--gold);border:1px solid var(--gold2)}.btn.red{background:transparent;color:var(--red);border:1px solid var(--red)}.btn.green{background:transparent;color:var(--green);border:1px solid var(--green)}.btn.sm{padding:5px 9px;font-size:10px}.btn:disabled{opacity:.4;cursor:not-allowed}
+.mut{color:var(--mut)}.ok{color:var(--green)}.warn{color:var(--orange)}.bad{color:var(--red)}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:32px;margin:2px 0 10px}h3{font-family:'Cormorant Garamond',serif;font-size:22px;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);padding:14px;margin-bottom:12px}
+input,select,textarea{background:#0e0e10;border:1px solid var(--line);color:var(--txt);padding:8px;font-family:inherit;font-size:15px;width:100%}label.l{display:block;margin:8px 0 4px;color:var(--gold)}
+.wrap{max-width:1500px;margin:0 auto;padding:12px 16px 40px}
+.agency{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--dc);padding:12px 16px;display:flex;gap:14px;align-items:center;margin-bottom:10px;position:relative}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.tab{border:1px solid var(--line);padding:9px 15px;cursor:pointer;background:var(--card2);text-transform:uppercase;font-size:13px;letter-spacing:.06em}.tab.on{background:var(--gold);color:#111;border-color:var(--gold);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}.tile{background:var(--card);border:1px solid var(--line);border-top:2px solid #777;border-radius:6px;padding:10px 12px}
+.tile .n{font-size:30px;font-weight:600;line-height:1.1}.tile.g{border-top-color:var(--green)}.tile.o{border-top-color:var(--orange)}.tile.y{border-top-color:var(--gold)}.tile.b{border-top-color:var(--blue)}.tile.r{border-top-color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);text-align:left;padding:6px;border-bottom:1px solid var(--line)}td{padding:6px;border-bottom:1px solid #1c1c20;vertical-align:top}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#map{height:560px;border:1px solid var(--line);background:#0a0a0b;position:relative;z-index:0}
+.chip{display:inline-block;border:1px solid var(--line);padding:1px 7px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;margin:1px 3px 1px 0}
+.c-ok{color:var(--green);border-color:#2b5d49}.c-warn{color:var(--orange);border-color:#6a5223}.c-bad{color:var(--red);border-color:#6b2f2c}.c-blue{color:var(--blue);border-color:#2c4a63}.c-gold{color:var(--gold);border-color:var(--gold2)}
+.wc{border:1px solid var(--line);background:var(--card2);padding:8px 10px;cursor:pointer}.wc:hover{border-color:var(--gold)}
+.bar{height:8px;background:#1d1d22}.bar i{display:block;height:8px;background:var(--gold2)}
+.toast{position:fixed;right:16px;top:60px;z-index:9999;display:flex;flex-direction:column;gap:6px}.toast div{background:#1b1405;border:1px solid var(--gold2);padding:8px 12px;max-width:340px;font-size:14px}
+.idot{width:14px;height:14px;border-radius:50%;border:2px solid #000}.ilbl{position:absolute;left:18px;top:-3px;white-space:nowrap;font:600 11px 'JetBrains Mono',monospace;color:#f1ece0;background:rgba(0,0,0,.75);padding:1px 4px}
+.leaflet-popup-content-wrapper{background:#111113;color:#f1ece0;border:1px solid #8d7230;border-radius:2px}.leaflet-popup-tip{background:#111113}.leaflet-popup-content{font:15px/1.35 'Barlow Condensed',sans-serif}
+iframe{width:100%;height:250px;border:0;background:#0c0c0e}
+.fe{padding:6px 0;border-bottom:1px solid var(--line)}.fe .t{font-size:12px;color:var(--mut)}
+@media(max-width:1000px){.grid2,.g3,.g4,.g2{grid-template-columns:1fr}}
+</style></head><body>
+<div class="demo"><a href="index.html" style="color:var(--gold)">&larr; All DDOT apps</a> <b class="mono" style="color:var(--gold)">Clickable model - demo data</b><span class="mut">DDOT Inspections Dashboard. All people, sites, customers and results are fictional. Demo clock: Tue, Jan 12, 2027, <b id="clk">7:30 AM</b></span>
+<span class="mut">Speed</span><select id="spd" onchange="DI.setSpeed(+this.value)"><option value="0">Paused</option><option value="1">1x</option><option value="2" selected>2x</option><option value="4">4x</option><option value="8">8x</option></select><button class="btn ghost sm" onclick="if(confirm('Reset the demo (all pages)?')){DI.reset();location.reload()}">Reset demo</button>
+<span class="mut">Open the <a href="DDOT_Inspections_Field_App_Clickable.html" style="color:var(--gold)">field app</a> and the <a href="DDOT_Inspections_Customer_Portal_Clickable.html" style="color:var(--gold)">customer portal</a> in other tabs: they share this data.</span></div>
+<div class="top"><div class="brand"><div class="dd"><svg width="34" height="28" viewBox="0 0 34 28"><rect x="0" y="4" width="34" height="4" fill="#c8102e"/><rect x="0" y="12" width="34" height="4" fill="#c8102e"/><g fill="#c8102e"><path d="M6 20l1.2 3.4 3.6 0-2.9 2.1 1.1 3.5-3-2.1-3 2.1 1.1-3.5-2.9-2.1 3.6 0z" transform="translate(0,-4) scale(.8)"/></g></svg><b>DDOT</b></div><span class="mono pill">Inspections</span><span class="mono mut">Logo is a placeholder</span></div><div class="mut">Signed in: <b style="color:var(--gold)">Wanda Battle</b>, Program Manager, Inspections</div></div>
+<div class="wrap">
+<div class="agency"><div style="font-size:34px;color:var(--dc)">&#9733;</div><div><div style="font-family:'Cormorant Garamond',serif;font-size:26px">DDOT Inspections Dashboard</div><div class="mut">Construction sites and building inspections, all 8 wards</div></div><div class="mono mut" style="position:absolute;right:14px;top:10px">Powered by SHDW</div></div>
+<div class="tabs" id="tabs"></div>
+<div id="view"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.addEventListener('error',function(e){var b=document.getElementById('errbox');if(!b){b=document.createElement('div');b.id='errbox';b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#3d1b19;border:1px solid #d9483b;color:#f1ece0;padding:8px 12px;font:13px monospace';document.body&&document.body.appendChild(b);}b.textContent='Page error: '+e.message+' ('+(e.filename||'').split('/').pop()+':'+e.lineno+')';});</script>
+<script>
+/* DDOT Inspections: shared demo data and state. Fictional demo data only. */
+(function(){
+var DI=window.DI={};
+var KEY='ddoti.v2',TODAY='2027-01-12';
+DI.TODAY=TODAY;
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+DI.rng=rng;DI.hash=hash;
+var R=rng(20270112);
+function pick(a,r){return a[Math.floor((r||R)()*a.length)];}
+/* ---------- geography ---------- */
+DI.WARDS=[{n:1,c:[38.925,-77.035]},{n:2,c:[38.905,-77.045]},{n:3,c:[38.945,-77.080]},{n:4,c:[38.962,-77.030]},{n:5,c:[38.925,-76.985]},{n:6,c:[38.888,-77.000]},{n:7,c:[38.890,-76.945]},{n:8,c:[38.840,-76.995]}];
+DI.OUT=[[38.9958,-77.0410],[38.8934,-76.9094],[38.7915,-77.0407],[38.9345,-77.1198]];
+var KX=Math.cos(38.9*Math.PI/180);
+function clip(poly,nx,ny,c){var out=[];for(var i=0;i<poly.length;i++){var a=poly[i],b=poly[(i+1)%poly.length];var fa=nx*a[1]*KX+ny*a[0]-c,fb=nx*b[1]*KX+ny*b[0]-c;if(fa<=0)out.push(a);if((fa<=0)!==(fb<=0)){var t=fa/(fa-fb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}}return out;}
+DI.schematicWards=function(){return DI.WARDS.map(function(w){var p=DI.OUT.slice();DI.WARDS.forEach(function(o){if(o.n===w.n)return;var ax=w.c[1]*KX,ay=w.c[0],bx=o.c[1]*KX,by=o.c[0];var nx=bx-ax,ny=by-ay,c=(nx*(ax+bx)/2+ny*(ay+by)/2);p=clip(p,nx,ny,c);});return {n:w.n,rings:[p],live:false};});};
+DI.loadWards=function(cb){var done=false;function fb(){if(done)return;done=true;cb(DI.schematicWards());}
+ try{var c=new AbortController();setTimeout(function(){c.abort();},7000);
+ fetch('https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries_WebMercator/MapServer/53/query?where=1%3D1&outFields=*&outSR=4326&f=geojson',{signal:c.signal}).then(function(r){return r.json();}).then(function(j){
+  var out=[];(j.features||[]).forEach(function(f){var pr=f.properties||{};var n=parseInt(String(pr.WARD||pr.NAME||pr.WARD_ID||'').replace(/\D/g,''),10);if(!n)return;var g=f.geometry,polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;var rings=[];polys.forEach(function(pg){pg.forEach(function(ring){rings.push(ring.map(function(c){return [c[1],c[0]];}));});});out.push({n:n,rings:rings,live:true});});
+  if(out.length>=8&&!done){done=true;cb(out);}else fb();}).catch(fb);}catch(e){fb();}};
+DI.dist=function(a,b){var dy=(b[0]-a[0])*111320,dx=(b[1]-a[1])*111320*Math.cos(a[0]*Math.PI/180);return Math.hypot(dx,dy);};
+DI.lerp=function(a,b,u){return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];};
+DI.nearestWard=function(ll){var best=1,bd=1e9;DI.WARDS.forEach(function(w){var d=DI.dist(ll,w.c);if(d<bd){bd=d;best=w.n;}});return best;};
+DI.fmt=function(m){m=Math.round(m);var h=Math.floor(m/60),mi=m%60,ap=h>=12?'PM':'AM';var hh=h%12||12;return hh+':'+String(mi).padStart(2,'0')+' '+ap;};
+/* ---------- people, customers, types ---------- */
+var INAMES=['Jordan Ellis','Priya Nair','Dominic Hart','Alicia Monroe','Terrence Boyd','Camille Ortiz','Wesley Grant','Imani Brooks','Gregory Lowe','Sandra Whitfield','Hassan Qureshi','Nicole Dupree','Victor Mancini','Leah Abernathy','Raymond Sato'];
+var IWARD=[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8],OFFTODAY={'I-02':1,'I-10':1,'I-14':1};
+DI.INSP=INAMES.map(function(n,i){var id='I-'+String(i+1).padStart(2,'0'),w=DI.WARDS[IWARD[i]-1].c;return {id:id,name:n,ward:IWARD[i],off:!!OFFTODAY[id],title:i%4===0?'Senior Inspector':'Inspector',veh:'V-'+(30+i),home:[w[0]+(R()-.5)*0.01,w[1]+(R()-.5)*0.01]};});
+DI.PM={name:'Wanda Battle',title:'Program Manager, Inspections'};
+DI.FIELD_USER='I-07';DI.fu=function(){var s=DI.state();return s.fu||'I-07';};
+DI.insp=function(id){return DI.INSP.filter(function(x){return x.id===id;})[0];};
+DI.CUSTS=['Capitol Ridge Builders','Anacostia Development Group','Rock Creek Contractors','Potomac Yard Partners','Union Market Holdings','Brightwood Renovations','Navy Yard Constructors','Shaw Row Homes LLC','Kenilworth Civil Works','Georgetown Preservation Co.','Petworth Property Group','Congress Heights Builders'];
+DI.TYPES=[{k:'foundation',n:'Foundation',form:'F-101'},{k:'framing',n:'Framing',form:'F-102'},{k:'electrical',n:'Electrical rough-in',form:'F-103'},{k:'plumbing',n:'Plumbing',form:'F-104'},{k:'public',n:'Public space and sidewalk',form:'F-105'},{k:'erosion',n:'Erosion and sediment control',form:'F-106'},{k:'final',n:'Final and certificate of completion',form:'F-107'}];
+DI.type=function(k){return DI.TYPES.filter(function(t){return t.k===k;})[0];};
+DI.FORMS=[
+{id:'F-101',name:'Foundation inspection',v:1,items:['Excavation depth and bearing soil verified','Footing dimensions match approved plans','Rebar size, spacing and cover','Formwork and anchor bolts','Drainage and waterproofing']},
+{id:'F-102',name:'Framing inspection',v:1,items:['Studs, joists and header sizes','Fireblocking and draftstopping','Shear walls and hold-downs','Stair framing','Roof framing and connectors']},
+{id:'F-103',name:'Electrical rough-in',v:1,items:['Service and panel clearances','Grounding and bonding','GFCI and AFCI protection','Box fill and cable support','Temporary power safety']},
+{id:'F-104',name:'Plumbing',v:1,items:['Pipe sizing and material','Drain, waste and vent slopes','Pressure test result','Backflow prevention','Fixture supports']},
+{id:'F-105',name:'Public space and sidewalk',v:1,items:['Permit posted and visible','Pedestrian protection and detour signage','Excavation shoring and barricades','Sidewalk and curb restoration','Traffic control plan followed']},
+{id:'F-106',name:'Erosion and sediment control',v:1,items:['Silt fence and inlet protection','Stabilized construction entrance','Stockpile cover','Concrete washout area','Stormwater plan on site']},
+{id:'F-107',name:'Final inspection and certificate of completion',v:1,items:['All prior inspections closed','Life-safety systems tested','Site cleaned and restored','Approved plans match as-built','Certificate of completion ready']}];
+DI.CODES=[
+['IBC 3306','Protection of pedestrians: sidewalk shed or barrier missing or damaged'],
+['IBC 1015','Guards: open-sided edge without compliant guardrail'],
+['IBC 1011','Stairways: riser or tread dimensions not compliant'],
+['IBC 1006','Means of egress: exit path blocked or not marked'],
+['NEC 210.8','GFCI protection not provided where required'],
+['NEC 250','Grounding and bonding not complete'],
+['IPC 305','Pipe supports and protection not compliant'],
+['DOEE ESC','Erosion and sediment control measures not maintained'],
+['DCMR 12A','Work performed without an approved permit or beyond the permit scope'],
+['DDOT PSC','Public space: required signage, barricades or restoration not in place']];
+/* ---------- sites ---------- */
+var STREETS=['Georgia Ave NW','14th St NW','Benning Rd NE','Good Hope Rd SE','M St SE','H St NE','Wisconsin Ave NW','Connecticut Ave NW','Pennsylvania Ave SE','Minnesota Ave NE','South Capitol St SW','Rhode Island Ave NE','Kennedy St NW','Martin Luther King Jr Ave SE','Florida Ave NE','K St NW','North Capitol St NE','Wheeler Rd SE','Nannie Helen Burroughs Ave NE','Rock Creek Church Rd NW'];
+var SK=['Mixed-use building','Rowhouse addition','Sidewalk and curb reconstruction','Water main excavation','Warehouse conversion','Apartment renovation','Bridge approach repair','Utility trench','Office fit-out'];
+DI.SITES=[];
+DI.WARDS.forEach(function(w){for(var k=0;k<9;k++){var ll=[w.c[0]+(R()-.5)*0.026,w.c[1]+(R()-.5)*0.03];DI.SITES.push({id:'S-W'+w.n+'-'+String(k+1).padStart(2,'0'),ward:w.n,ll:ll,addr:(100+Math.floor(R()*3900))+' '+pick(STREETS),kind:pick(SK),cust:DI.CUSTS[(w.n*3+k)%12],radius:80});}});
+DI.site=function(id){return DI.SITES.filter(function(s){return s.id===id;})[0];};
+DI.cust=function(s){return s.cust;};
+/* ---------- schedules ---------- */
+function dates(){var o=[];for(var d=4;d<=29;d++){var wd=new Date(2027,0,d).getDay();if(wd>0&&wd<6)o.push('2027-01-'+String(d).padStart(2,'0'));}return o;}
+DI.DAYS=dates();
+function uid(date,ward,insp,seq){return 'INS-'+date.replace(/-/g,'')+'-W'+ward+'-'+insp.replace('-','')+'-'+String(seq).padStart(3,'0');}
+DI.uid=uid;
+DI.JOBS=[];
+(function(){var r=rng(77);DI.INSP.forEach(function(ins,ii){var ws=DI.SITES.filter(function(s){return s.ward===ins.ward;});DI.DAYS.forEach(function(date,di){var today=date===TODAY;if(today&&ins.off)return;if(!today&&((ii*3+di)%7===0))return;var n=3+Math.floor(r()*3);var t=480;var prev=ins.home;for(var q=0;q<n;q++){var site=ws[Math.floor(r()*ws.length)];var ty=DI.TYPES[Math.floor(r()*DI.TYPES.length)];var travel=Math.max(10,Math.round(DI.dist(prev,site.ll)*1.35/ (24000/60)));if(q===0)travel=0;t+=travel;var dur=35+Math.floor(r()*40);DI.JOBS.push({key:date+'|'+ins.id+'|'+(q+1),uid:uid(date,ins.ward,ins.id,q+1),date:date,insp:ins.id,ward:ins.ward,site:site.id,type:ty.k,start:t,dur:dur,seq:q+1,cust:site.cust});t+=dur;prev=site.ll;}});});})();
+/* website requests pool (initial 8 + feed) */
+DI.REQPOOL=[];
+(function(){var r=rng(991);var FUT=DI.DAYS.filter(function(d){return d>TODAY;});for(var i=0;i<60;i++){var s=DI.SITES[Math.floor(r()*DI.SITES.length)];var ty=DI.TYPES[Math.floor(r()*DI.TYPES.length)];DI.REQPOOL.push({id:'REQ-27-'+String(1040+i).padStart(4,'0'),site:s.id,ward:s.ward,cust:s.cust,type:ty.k,pref:FUT[Math.floor(r()*FUT.length)],notes:['Please call on arrival','Gate code at the trailer','Weather hold possible','Re-inspection of prior corrections','New permit, first inspection'][Math.floor(r()*5)]});}})();
+/* ---------- state ---------- */
+var S=null,subs=[];
+function fresh(){return {simBase:450,tBase:Date.now(),speed:2,paused:false,reqs:DI.REQPOOL.slice(0,8).map(function(q){return Object.assign({received:450,status:'new'},q);}),poolIdx:8,extra:[],js:{},log:[],keys:{},msgs:[],notices:[],forms:[],me:null,mePhotos:{},viol:{},ver:{}};}
+DI.load=function(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.simBase!==undefined)S=s;}catch(e){}if(!S)S=fresh();return S;};
+DI.state=function(){return S||DI.load();};
+DI.save=function(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}subs.forEach(function(f){try{f();}catch(e){}});};
+DI.on=function(f){subs.push(f);};
+DI.reset=function(){S=fresh();DI.save();};
+window.addEventListener('storage',function(e){if(e.key===KEY){try{S=JSON.parse(e.newValue);}catch(x){}subs.forEach(function(f){try{f();}catch(er){}});}});
+DI.load();
+/* clock */
+DI.clock=function(){var s=DI.state();var m=s.paused?s.simBase:s.simBase+(Date.now()-s.tBase)/1000*s.speed;return Math.min(m,1080);};
+DI.setSpeed=function(v){var s=DI.state();s.simBase=DI.clock();s.tBase=Date.now();if(v===0){s.paused=true;}else{s.paused=false;s.speed=v;}DI.save();};
+/* all jobs incl. extra assigned */
+DI.allJobs=function(){return DI.JOBS.concat(DI.state().extra);};
+DI.job=function(key){return DI.allJobs().filter(function(j){return j.key===key;})[0];};
+DI.jobsOf=function(insp,date){return DI.allJobs().filter(function(j){return j.insp===insp&&j.date===date;}).sort(function(a,b){return a.start-b.start;});};
+DI.js=function(key){return DI.state().js[key]||{};};
+DI.setJs=function(key,o){var s=DI.state();s.js[key]=Object.assign(s.js[key]||{},o);DI.save();};
+DI.statusOf=function(j){var o=DI.js(j.key);if(o.st)return o.st;var c=DI.clock();if(j.date!==TODAY)return 'scheduled';if(c<j.start-20)return 'scheduled';if(c<j.start)return 'enroute';return 'scheduled';};
+/* position of an inspector at the demo clock */
+DI.pos=function(id){var s=DI.state(),ins=DI.insp(id);if(ins.off)return ins.home;
+ if(id===DI.fu()&&s.me)return s.me;
+ var c=DI.clock(),js=DI.jobsOf(id,TODAY);if(!js.length)return ins.home;
+ var prevEnd=js[0].start-25,prevLL=ins.home;
+ for(var i=0;i<js.length;i++){var j=js[i],site=DI.site(j.site);var arrive=j.start,depart=prevEnd;if(c<arrive){var span=Math.max(1,arrive-depart);return DI.lerp(prevLL,site.ll,Math.max(0,Math.min(1,(c-depart)/span)));}if(c<=j.start+j.dur){return [site.ll[0]+0.00012,site.ll[1]+0.00012];}prevEnd=j.start+j.dur;prevLL=site.ll;}
+ var back=Math.min(1,(c-prevEnd)/25);return DI.lerp(prevLL,ins.home,Math.max(0,back));};
+DI.current=function(id){var c=DI.clock(),js=DI.jobsOf(id,TODAY);for(var i=0;i<js.length;i++){var j=js[i];if(c>=j.start-20&&c<=j.start+j.dur)return j;if(c<j.start-20)return j;}return null;};
+DI.milesToday=function(id){var c=DI.clock(),js=DI.jobsOf(id,TODAY),ins=DI.insp(id);if(ins.off||!js.length)return 0;var prev=ins.home,prevEnd=js[0].start-25,m=0;for(var i=0;i<js.length;i++){var site=DI.site(js[i].site),d=DI.dist(prev,site.ll)*1.35/1609;var arrive=js[i].start;if(c>=arrive)m+=d;else{m+=d*Math.max(0,Math.min(1,(c-prevEnd)/Math.max(1,arrive-prevEnd)));return m;}prev=site.ll;prevEnd=js[i].start+js[i].dur;}return m;};
+DI.hoursToday=function(id){var c=DI.clock(),js=DI.jobsOf(id,TODAY),ins=DI.insp(id);if(ins.off||!js.length)return 0;var st=js[0].start-25;return Math.max(0,(c-st)/60);};
+DI.working=function(){return DI.INSP.filter(function(x){return !x.off;});};
+/* log, messages, notices */
+DI.log=function(e){var s=DI.state();e.t=e.t===undefined?DI.clock():e.t;e.id=s.log.length+1;s.log.push(e);if(s.log.length>400)s.log.shift();DI.save();return e;};
+DI.msg=function(from,to,text){var s=DI.state();s.msgs.push({t:DI.clock(),from:from,to:to,text:text});DI.log({type:'Message',who:from,text:'To '+to+': '+text});};
+DI.notice=function(n){var s=DI.state();n.t=DI.clock();n.id=s.notices.length+1;s.notices.push(n);DI.save();return n;};
+/* simulated field activity for everyone except the field-app user */
+DI.autoTick=function(){var s=DI.state(),c=DI.clock(),changed=false;
+ DI.allJobs().forEach(function(j){if(j.date!==TODAY||j.insp===DI.fu())return;var ins=DI.insp(j.insp);if(ins.off)return;var site=DI.site(j.site);
+  function once(k,t,fn){var key=j.key+':'+k;if(c>=t&&!s.keys[key]){s.keys[key]=1;fn();changed=true;}}
+  once('arr',j.start,function(){s.js[j.key]=Object.assign(s.js[j.key]||{},{st:'onsite'});s.log.push({id:s.log.length+1,t:j.start,type:'Check-in',who:ins.name,text:'Geofenced check-in at '+site.addr+' (ward '+j.ward+')',job:j.uid,lat:site.ll[0],lng:site.ll[1]});});
+  once('beg',j.start+2,function(){s.js[j.key]=Object.assign(s.js[j.key]||{},{st:'inprogress'});s.log.push({id:s.log.length+1,t:j.start+2,type:'Inspection started',who:ins.name,text:'Started '+DI.type(j.type).n+' inspection. Customer notified.',job:j.uid});s.notices.push({id:s.notices.length+1,t:j.start+2,cust:site.cust,job:j.uid,kind:'started',text:ins.name+' has started the '+DI.type(j.type).n+' inspection at '+site.addr+'.'});});
+  once('end',j.start+j.dur,function(){var fail=(DI.hash(j.key)%100)<24;if(fail){var cd=DI.CODES[DI.hash(j.key+'c')%DI.CODES.length];s.js[j.key]=Object.assign(s.js[j.key]||{},{st:'violations',viol:[{code:cd[0],text:cd[1],photo:1}]});s.log.push({id:s.log.length+1,t:j.start+j.dur,type:'Violation',who:ins.name,text:'Not compliant: '+cd[0]+'. Photos logged. Customer notified.',job:j.uid});s.notices.push({id:s.notices.length+1,t:j.start+j.dur,cust:site.cust,job:j.uid,kind:'violation',text:'Inspection found an item that does not meet code: '+cd[0]+' - '+cd[1]+'. Please correct it and notify the inspector.',codes:[cd],photos:1});}else{s.js[j.key]=Object.assign(s.js[j.key]||{},{st:'awaiting'});s.log.push({id:s.log.length+1,t:j.start+j.dur,type:'Notice of completion',who:ins.name,text:'Inspection passed. Notice of completion sent to the Program Manager.',job:j.uid});}});
+ });
+ if(changed)DI.save();};
+/* website feed */
+DI.feedTick=function(){var s=DI.state();if(s.poolIdx>=DI.REQPOOL.length)return;var q=Object.assign({received:DI.clock(),status:'new'},DI.REQPOOL[s.poolIdx]);s.poolIdx++;s.reqs.push(q);DI.log({type:'Website request',who:'DDOT website',text:q.id+': '+DI.type(q.type).n+' inspection requested at '+DI.site(q.site).addr+' by '+q.cust+'.'});};
+DI.assign=function(reqId,insp,date,start){var s=DI.state(),q=s.reqs.filter(function(x){return x.id===reqId;})[0];if(!q)return null;var n=DI.jobsOf(insp,date).length+1,ins=DI.insp(insp);var j={key:date+'|'+insp+'|'+n,uid:uid(date,ins.ward,insp,n),date:date,insp:insp,ward:ins.ward,site:q.site,type:q.type,start:start,dur:50,seq:n,cust:q.cust,req:q.id,extra:1};s.extra.push(j);q.status='assigned';q.job=j.uid;DI.log({type:'Assigned',who:DI.PM.name,text:q.id+' assigned to '+ins.name+' as '+j.uid+'.',job:j.uid});DI.save();return j;};
+/* forms rolled out */
+DI.formList=function(){return DI.FORMS.concat(DI.state().forms.filter(function(f){return f.rolled;}));};
+/* metrics (synthetic history + live today) */
+var MUL={day:1,week:5,month:21,quarter:63,year:252};
+DI.MUL=MUL;
+DI.perf=function(kind,id,period){var set=kind==='insp'?[DI.insp(id)]:kind==='ward'?DI.INSP.filter(function(x){return x.ward===id;}):DI.INSP;var tot={n:0,pass:0,min:0,ontime:0,reins:0,hours:0,miles:0,days:0};set.forEach(function(ins){var h=DI.hash(ins.id+period),r=rng(h);var perDay=3.6+r()*1.2,pass=0.70+r()*0.18,ontime=0.86+r()*0.12,reins=0.10+r()*0.12,mins=44+r()*20,hrs=6.6+r()*1.6,mi=24+r()*30;var days=MUL[period]*(ins.off&&period==='day'?0:1);if(period==='day'&&ins.off){days=0;}tot.n+=perDay*days;tot.pass+=pass*perDay*days;tot.min+=mins*perDay*days;tot.ontime+=ontime*perDay*days;tot.reins+=reins*perDay*days;tot.hours+=hrs*days;tot.miles+=mi*days;tot.days+=days;});
+ var n=tot.n||1;return {done:Math.round(tot.n),passRate:Math.round(tot.pass/n*100),avgMin:Math.round(tot.min/n),onTime:Math.round(tot.ontime/n*100),reinsp:Math.round(tot.reins/n*100),hours:Math.round(tot.hours),miles:Math.round(tot.miles),staff:set.length};};
+DI.series=function(kind,id,period,metric){var set=kind==='insp'?[DI.insp(id)]:kind==='ward'?DI.INSP.filter(function(x){return x.ward===id;}):DI.INSP;var count=period==='day'?14:period==='month'?12:period==='quarter'?8:3;var out=[];for(var i=0;i<count;i++){var v=0;set.forEach(function(ins){var r=rng(DI.hash(ins.id+period+i+metric));var b=metric==='miles'?24+r()*30:6.6+r()*1.6;v+=b*MUL[period];});out.push(Math.round(v));}return out;};
+DI.seriesLabels=function(period){var o=[];if(period==='day'){var d=DI.DAYS.slice(0,14);return d.map(function(x){return x.slice(5);});}if(period==='month')return ['Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan'].map(function(x){return x;});if(period==='quarter')return ['Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26','Q3 26','Q4 26'];return ['2024','2025','2026'];};
+})();
+
+</script>
+<script>
+var $=function(id){return document.getElementById(id);};
+var TABS=[['ov','Overview'],['jobs','Jobs and requests'],['sch','Schedules'],['forms','Forms'],['hm','Hours and miles'],['perf','Performance'],['staff','Staff'],['act','Activity and messages']];
+var TAB='ov',MAP=null,WARDL={},SITEMK={},INSPMK={},REQMK={},SELSITE=null,LASTLOG=0,WARDDATA=null;
+var DONE={awaiting:1,finalized:1,violations:1,corrected:1,reinspect:1};
+function chip(t,c){return '<span class="chip c-'+c+'">'+t+'</span>';}
+function stChip(s){var m={scheduled:['Scheduled','blue'],enroute:['En route','gold'],onsite:['On site','gold'],inprogress:['In progress','gold'],awaiting:['Awaiting finalization','warn'],finalized:['Finalized','ok'],violations:['Violations, customer notified','bad'],corrected:['Customer says corrected','warn'],reinspect:['Reinspection scheduled','blue']};var x=m[s]||['Scheduled','blue'];return chip(x[0],x[1]);}
+function toast(t){var e=document.createElement('div');e.textContent=t;$('toast').appendChild(e);setTimeout(function(){e.remove();},6000);}
+function tabsHtml(){$('tabs').innerHTML=TABS.map(function(t){return '<div class="tab '+(t[0]===TAB?'on':'')+'" onclick="goTab(\''+t[0]+'\')">'+t[1]+'</div>';}).join('');}
+function goTab(k){TAB=k;tabsHtml();renderTab();window.scrollTo(0,0);}
+var si=function(id){return DI.site(id);};
+var tyn=function(k){return DI.type(k).n;};
+function todayJobs(){return DI.allJobs().filter(function(j){return j.date===DI.TODAY;});}
+function stat(j){return DI.statusOf(j);}
+/* ---------------- Overview ---------------- */
+function ovHtml(){return '<div class="tiles" id="tiles"></div><div class="mono mut" style="margin-bottom:6px">Ward performance, this month (click a ward to zoom)</div><div class="g4" id="wcards" style="grid-template-columns:repeat(8,1fr);margin-bottom:12px"></div>'+
+ '<div class="grid2"><div><div class="row" style="display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap"><span class="mono mut">Map layers</span><label><input type="checkbox" checked onchange="lay(\'wards\',this.checked)" style="width:auto"> Wards</label><label><input type="checkbox" checked onchange="lay(\'sites\',this.checked)" style="width:auto"> Sites</label><label><input type="checkbox" checked onchange="lay(\'insp\',this.checked)" style="width:auto"> Inspectors</label><label><input type="checkbox" checked onchange="lay(\'req\',this.checked)" style="width:auto"> New requests</label><button class="btn ghost sm" onclick="MAP.setView([38.905,-77.015],11)">Whole city</button></div><div id="map"></div><div class="mut" style="font-size:12px;margin-top:4px" id="mapNote"></div></div>'+
+ '<div><div class="card"><div class="mono" style="color:var(--gold)">Street view</div><div id="svName" class="mut" style="margin:4px 0">Click a site on the map</div><div id="svBox"></div><a id="svLink" href="#" target="_blank" rel="noopener" style="color:var(--gold)"></a></div><div class="card"><div class="mono" style="color:var(--gold)">Live data feed</div><div id="feed" style="max-height:300px;overflow:auto"></div></div></div></div>';}
+function initMap(){if(typeof L==='undefined'){$('map').innerHTML='<div style="padding:20px" class="mut">The map needs an internet connection.</div>';return;}
+ MAP=L.map('map').setView([38.905,-77.015],11);
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:18,attribution:'Esri, OpenStreetMap contributors'}).addTo(MAP);
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:18}).addTo(MAP);
+ WARDL={};SITEMK={};INSPMK={};REQMK={};
+ DI.loadWards(function(ws){WARDDATA=ws;ws.forEach(function(w){var pl=L.polygon(w.rings,{color:'#d4af5a',weight:1.5,fillColor:'#d4af5a',fillOpacity:.06});pl.addTo(MAP);pl.on('click',function(){MAP.fitBounds(pl.getBounds());});WARDL[w.n]=pl;var c=pl.getBounds().getCenter();L.marker(c,{icon:L.divIcon({className:'',html:'<div style="color:#d4af5a;font:600 13px JetBrains Mono,monospace;text-shadow:0 0 4px #000;white-space:nowrap">WARD '+w.n+'</div>',iconSize:[60,14],iconAnchor:[30,7]}),interactive:false}).addTo(MAP);});$('mapNote').textContent=ws[0].live?'Ward boundaries: DC GIS (Ward - 2022).':'Ward boundaries are schematic because the live DC GIS layer could not load.';updMap();});
+ DI.SITES.forEach(function(s){var m=L.circleMarker(s.ll,{radius:5,color:'#000',weight:1,fillColor:'#777',fillOpacity:.95}).addTo(MAP);m.bindTooltip(s.addr+' - '+s.kind+' - '+s.cust);m.on('click',function(){svShow(s.id);});SITEMK[s.id]=m;});
+ DI.INSP.forEach(function(ins){var m=L.marker(DI.pos(ins.id),{icon:L.divIcon({className:'',html:'<div class="idot" style="background:'+(ins.off?'#555':'#5bbf7a')+'"></div><span class="ilbl">'+ins.name.split(' ')[1]+'</span>',iconSize:[14,14],iconAnchor:[7,7]})}).addTo(MAP);m.bindPopup(function(){return inspPopup(ins);});INSPMK[ins.id]=m;});
+ svShow(DI.SITES[0].id);}
+function inspPopup(ins){var j=DI.current(ins.id);return '<b>'+ins.name+'</b> ('+ins.id+')<br>'+ins.title+', ward '+ins.ward+'<br>Status: '+(ins.off?'Off today':'Working')+'<br>'+(j?'Job: '+j.uid+'<br>'+si(j.site).addr+'<br>'+tyn(j.type)+', '+stat(j):'No job right now')+'<br>Hours today: '+DI.hoursToday(ins.id).toFixed(1)+', miles today: '+DI.milesToday(ins.id).toFixed(1);}
+function svShow(id){SELSITE=id;var s=si(id);$('svName').textContent=s.addr+' - '+s.kind+' (ward '+s.ward+', '+s.cust+')';$('svBox').innerHTML='<iframe src="https://maps.google.com/maps?layer=c&cbll='+s.ll[0]+','+s.ll[1]+'&cbp=12,0,,0,5&source=embed&output=svembed" allowfullscreen loading="lazy"></iframe>';var a=$('svLink');a.href='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+s.ll[0]+','+s.ll[1];a.textContent='Open in Google Street View';}
+function lay(k,on){var set=k==='wards'?WARDL:k==='sites'?SITEMK:k==='insp'?INSPMK:REQMK;Object.keys(set).forEach(function(i){if(on)set[i].addTo(MAP);else MAP.removeLayer(set[i]);});}
+function siteColor(id){var st=null,order={violations:5,onsite:4,inprogress:4,awaiting:3,finalized:2,enroute:1,scheduled:1};todayJobs().forEach(function(j){if(j.site!==id)return;var s=stat(j);if(!st||(order[s]||0)>(order[st]||0))st=s;});if(!st)return '#777';if(st==='violations')return '#d9483b';if(st==='finalized'||st==='awaiting')return '#5bbf7a';if(st==='onsite'||st==='inprogress')return '#d4af5a';return '#e8913a';}
+function updMap(){if(!MAP)return;DI.SITES.forEach(function(s){var m=SITEMK[s.id];if(m)m.setStyle({fillColor:siteColor(s.id)});});
+ DI.INSP.forEach(function(ins){var m=INSPMK[ins.id];if(m)m.setLatLng(DI.pos(ins.id));});
+ var st=DI.state();st.reqs.forEach(function(q){if(q.status!=='new'){if(REQMK[q.id]){MAP.removeLayer(REQMK[q.id]);delete REQMK[q.id];}return;}if(!REQMK[q.id]){var m=L.circleMarker(si(q.site).ll,{radius:9,color:'#5b8def',weight:2,fillOpacity:0}).addTo(MAP);m.bindTooltip('New request '+q.id+': '+tyn(q.type)+' at '+si(q.site).addr);REQMK[q.id]=m;}});
+ var rank=DI.WARDS.map(function(w){return {n:w.n,p:DI.perf('ward',w.n,'month').passRate};});Object.keys(WARDL).forEach(function(n){var p=rank.filter(function(x){return x.n==+n;})[0].p;var col=p>=82?'#5bbf7a':p>=76?'#d4af5a':'#d9483b';WARDL[n].setStyle({fillColor:col,fillOpacity:.14,color:col});});}
+function updOv(){var ins=DI.INSP,wk=ins.filter(function(x){return !x.off;}),tj=todayJobs(),done=tj.filter(function(j){return DONE[stat(j)];}).length,aw=tj.filter(function(j){return stat(j)==='awaiting';}).length,vi=tj.filter(function(j){return stat(j)==='violations';}).length,nr=DI.state().reqs.filter(function(q){return q.status==='new';}).length,on=tj.filter(function(j){var s=stat(j);return s==='onsite'||s==='inprogress';}).length;
+ $('tiles').innerHTML=[['Inspectors working',wk.length+' / 15','g'],['Off today',ins.length-wk.length,'b'],['Inspections today',done+' / '+tj.length,'y'],['On site now',on,'y'],['Awaiting your finalization',aw,aw?'o':'g'],['Violations awaiting correction',vi,vi?'r':'g'],['New website requests',nr,nr?'o':'g']].map(function(t){return '<div class="tile '+t[2]+'"><div class="n">'+t[1]+'</div>'+t[0]+'</div>';}).join('');
+ $('wcards').innerHTML=DI.WARDS.map(function(w){var p=DI.perf('ward',w.n,'month');var wj=tj.filter(function(j){return j.ward===w.n;}),wd=wj.filter(function(j){return DONE[stat(j)];}).length,wi=ins.filter(function(x){return x.ward===w.n&&!x.off;}).length;return '<div class="wc" onclick="if(WARDL['+w.n+'])MAP.fitBounds(WARDL['+w.n+'].getBounds())"><div class="mono" style="color:var(--gold)">Ward '+w.n+'</div><div style="font-size:22px;font-weight:600">'+p.passRate+'%</div><div class="mut" style="font-size:12px">first-pass</div><div class="bar"><i style="width:'+p.passRate+'%"></i></div><div class="mut" style="font-size:12px;margin-top:3px">Today '+wd+'/'+wj.length+' done<br>'+wi+' working, '+p.onTime+'% on time</div></div>';}).join('');
+ $('feed').innerHTML=DI.state().log.slice().reverse().slice(0,25).map(function(e){return '<div class="fe"><div class="t">'+DI.fmt(e.t)+' - '+e.type+(e.job?' - '+e.job:'')+'</div><div>'+e.who+': '+e.text+'</div></div>';}).join('')||'<div class="mut">No activity yet. Press play and watch the feed.</div>';
+ updMap();}
+/* ---------------- Jobs ---------------- */
+function inspOpts(ward,sel){return DI.INSP.filter(function(x){return !x.off&&(!ward||x.ward===ward);}).map(function(x){return '<option value="'+x.id+'" '+(x.id===sel?'selected':'')+'>'+x.name+' (W'+x.ward+')</option>';}).join('');}
+function jobsHtml(){var st=DI.state(),reqs=st.reqs.filter(function(q){return q.status==='new';});
+ var h='<div class="grid2"><div><div class="card"><h3>Requests from the DDOT website</h3><div class="mut" style="margin-bottom:6px">Online requests arrive here automatically, already placed in the right ward. Assign each to an inspector in that ward.</div>';
+ h+=reqs.length?'<table><tr><th>Request</th><th>Received</th><th>Customer and site</th><th>Type and ward</th><th>Assign</th></tr>'+reqs.map(function(q){var s=si(q.site);return '<tr><td class="mono">'+q.id+'</td><td>'+DI.fmt(q.received)+'<div class="mut" style="font-size:12px">prefers '+q.pref.slice(5)+'</div></td><td>'+q.cust+'<div class="mut" style="font-size:12px">'+s.addr+'</div><div class="mut" style="font-size:12px">'+q.notes+'</div></td><td>'+tyn(q.type)+'<div>'+chip('Ward '+q.ward,'gold')+'</div></td><td style="min-width:200px"><select id="as_'+q.id+'">'+inspOpts(q.ward)+'</select><div style="display:flex;gap:4px;margin-top:4px"><select id="ad_'+q.id+'">'+DI.DAYS.filter(function(d){return d>=DI.TODAY;}).map(function(d){return '<option value="'+d+'" '+(d===q.pref?'selected':'')+'>'+d.slice(5)+'</option>';}).join('')+'</select><input id="at_'+q.id+'" type="time" value="14:00"></div><button class="btn sm" style="margin-top:4px" onclick="doAssign(\''+q.id+'\')">Create job and assign</button></td></tr>';}).join('')+'</table>':'<div class="mut">No new requests right now. New ones arrive about every 40 seconds.</div>';
+ h+='</div><div class="card"><h3>Create a job manually</h3><div class="g3"><div><label class="l mono">Site</label><select id="mSite">'+DI.SITES.map(function(s){return '<option value="'+s.id+'">W'+s.ward+' - '+s.addr+'</option>';}).join('')+'</select></div><div><label class="l mono">Inspection type</label><select id="mType">'+DI.TYPES.map(function(t){return '<option value="'+t.k+'">'+t.n+'</option>';}).join('')+'</select></div><div><label class="l mono">Date and time</label><div style="display:flex;gap:4px"><select id="mDate">'+DI.DAYS.filter(function(d){return d>=DI.TODAY;}).map(function(d){return '<option value="'+d+'" '+(d===DI.TODAY?'selected':'')+'>'+d.slice(5)+'</option>';}).join('')+'</select><input id="mTime" type="time" value="15:00"></div></div></div><label class="l mono">Inspector</label><select id="mInsp">'+inspOpts()+'</select><div style="margin-top:8px"><button class="btn" onclick="doManual()">Create and assign job</button></div></div></div>';
+ h+='<div><div class="card"><h3>Needs your action</h3>'+actionList()+'</div></div></div>';
+ h+='<div class="card"><h3>Today\'s jobs</h3><div style="max-height:420px;overflow:auto"><table><tr><th>Job ID</th><th>Inspector</th><th>Site</th><th>Type</th><th>Time</th><th>Status</th></tr>'+todayJobs().sort(function(a,b){return a.start-b.start;}).map(function(j){var ins=DI.insp(j.insp);return '<tr><td class="mono">'+j.uid+'</td><td>'+ins.name+'</td><td>'+si(j.site).addr+'<div class="mut" style="font-size:12px">'+j.cust+'</div></td><td>'+tyn(j.type)+'</td><td>'+DI.fmt(j.start)+'</td><td>'+stChip(stat(j))+'</td></tr>';}).join('')+'</table></div></div>';
+ return h;}
+function actionList(){var tj=DI.allJobs().filter(function(j){var s=stat(j);return s==='awaiting'||s==='violations'||s==='corrected';});if(!tj.length)return '<div class="mut">Nothing waiting on you.</div>';
+ return tj.map(function(j){var s=stat(j),ins=DI.insp(j.insp),o=DI.js(j.key);var h='<div class="fe"><div class="mono">'+j.uid+'</div><div>'+ins.name+' at '+si(j.site).addr+' '+stChip(s)+'</div>';
+  if(s==='awaiting')h+='<div class="mut" style="font-size:13px">Notice of completion received. Review the forms and photos, then finalize.</div><button class="btn sm green" style="margin-top:4px" onclick="finalize(\''+j.key+'\')">Finalize and send certificate</button>';
+  if(s==='violations')h+='<div class="mut" style="font-size:13px">'+(o.viol||[]).map(function(v){return v.code;}).join(', ')+'. Waiting for the customer to correct.'+(o.reinspect?' Reinspection set for '+o.reinspect+'.':'')+'</div>';
+  if(s==='corrected')h+='<div class="mut" style="font-size:13px">The customer says the items are corrected. Put them on the reinspection schedule.</div><div style="display:flex;gap:4px;margin-top:4px"><select id="ri_'+j.key+'" style="width:auto">'+DI.DAYS.filter(function(d){return d>DI.TODAY;}).map(function(d){return '<option value="'+d+'">'+d.slice(5)+'</option>';}).join('')+'</select><button class="btn sm" onclick="reinspect(\''+j.key+'\')">Schedule reinspection</button></div>';
+  return h+'</div>';}).join('');}
+function doAssign(id){var insp=$('as_'+id).value,date=$('ad_'+id).value,t=$('at_'+id).value.split(':');var j=DI.assign(id,insp,date,(+t[0])*60+(+t[1]));toast('Assigned as '+j.uid);renderTab();updOvSafe();}
+function doManual(){var s=DI.state(),sid=$('mSite').value,site=si(sid);var q={id:'REQ-PM-'+(s.reqs.length+1),site:sid,ward:site.ward,cust:site.cust,type:$('mType').value,pref:$('mDate').value,notes:'Created by the Program Manager',received:DI.clock(),status:'new'};s.reqs.push(q);var t=$('mTime').value.split(':');var j=DI.assign(q.id,$('mInsp').value,$('mDate').value,(+t[0])*60+(+t[1]));toast('Created and assigned: '+j.uid);renderTab();updOvSafe();}
+function finalize(key){var j=DI.job(key),ins=DI.insp(j.insp),s=si(j.site);DI.setJs(key,{st:'finalized'});DI.log({type:'Finalized',who:DI.PM.name,text:'Finalized '+j.uid+'. Notice of completion and certificate sent to '+j.cust+'.',job:j.uid});DI.notice({cust:j.cust,job:j.uid,kind:'completion',text:'Your '+tyn(j.type)+' inspection at '+s.addr+' is complete. The forms and your certificate of completion are attached.',forms:[DI.type(j.type).form,'Certificate of completion']});toast('Finalized '+j.uid);renderTab();}
+function reinspect(key){var j=DI.job(key),d=$('ri_'+key).value,s=si(j.site);DI.setJs(key,{st:'reinspect',reinspect:d});DI.log({type:'Reinspection',who:DI.PM.name,text:j.uid+' reinspection scheduled for '+d+' with '+DI.insp(j.insp).name+'.',job:j.uid});DI.notice({cust:j.cust,job:j.uid,kind:'reinspect',text:'Reinspection scheduled for '+d+' at '+s.addr+'.'});toast('Reinspection scheduled for '+d);renderTab();}
+/* ---------------- Schedules ---------------- */
+var SCH={who:'all',view:'day'};
+function schHtml(){var h='<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="schW" style="width:auto" onchange="SCH.who=this.value;renderTab()"><option value="all">All 15 inspectors</option>'+DI.INSP.map(function(x){return '<option value="'+x.id+'" '+(x.id===SCH.who?'selected':'')+'>'+x.name+' (W'+x.ward+')</option>';}).join('')+'</select>'+['day','week','month'].map(function(v){return '<button class="btn '+(SCH.view===v?'':'ghost')+' sm" onclick="SCH.view=\''+v+'\';renderTab()">'+v+'</button>';}).join('')+'</div></div>';
+ var set=SCH.who==='all'?DI.INSP:[DI.insp(SCH.who)];
+ if(SCH.view==='day'){h+='<div class="card"><h3>Today, Tue Jan 12</h3><table><tr><th>Inspector</th><th>Status</th><th>Inspections today</th></tr>'+set.map(function(ins){var js=DI.jobsOf(ins.id,DI.TODAY);return '<tr><td>'+ins.name+'<div class="mut" style="font-size:12px">Ward '+ins.ward+'</div></td><td>'+(ins.off?chip('Off today','blue'):chip('Working','ok'))+'</td><td>'+(js.length?js.map(function(j){return '<div>'+DI.fmt(j.start)+' - <b>'+tyn(j.type)+'</b>, '+si(j.site).addr+' '+stChip(stat(j))+'</div>';}).join(''):'<span class="mut">None</span>')+'</td></tr>';}).join('')+'</table></div>';}
+ else if(SCH.view==='week'){var wk=DI.DAYS.filter(function(d){return d>='2027-01-11'&&d<='2027-01-15';});h+='<div class="card"><h3>This week, Jan 11 to 15</h3><div style="overflow:auto"><table><tr><th>Inspector</th>'+wk.map(function(d){return '<th>'+d.slice(5)+'</th>';}).join('')+'</tr>'+set.map(function(ins){return '<tr><td>'+ins.name+'</td>'+wk.map(function(d){var js=DI.jobsOf(ins.id,d);return '<td>'+(js.length?js.map(function(j){return '<div style="font-size:13px">'+DI.fmt(j.start)+' '+tyn(j.type)+'<div class="mut">'+si(j.site).addr+'</div></div>';}).join(''):'<span class="mut">Off</span>')+'</td>';}).join('')+'</tr>';}).join('')+'</table></div></div>';}
+ else{h+='<div class="card"><h3>January 2027</h3><div style="overflow:auto"><table><tr><th>Inspector</th>'+DI.DAYS.map(function(d){return '<th>'+d.slice(8)+'</th>';}).join('')+'<th>Total</th></tr>'+set.map(function(ins){var tot=0;return '<tr><td>'+ins.name+'</td>'+DI.DAYS.map(function(d){var n=DI.jobsOf(ins.id,d).length;tot+=n;return '<td title="'+DI.jobsOf(ins.id,d).map(function(j){return tyn(j.type)+' - '+si(j.site).addr;}).join('; ')+'" style="text-align:center">'+(n||'<span class="mut">-</span>')+'</td>';}).join('')+'<td><b>'+tot+'</b></td></tr>';}).join('')+'</table></div><div class="mut" style="font-size:12px;margin-top:6px">Hover a number to see that day\'s inspections.</div></div>';}
+ return h;}
+/* ---------------- Forms ---------------- */
+function formsHtml(){var st=DI.state();var all=DI.FORMS.map(function(f){return Object.assign({base:1,rolled:1,ver:st.ver[f.id]||f.v},f);}).concat(st.forms);
+ return '<div class="grid2"><div class="card"><h3>Form library</h3><table><tr><th>Form</th><th>Items</th><th>Version</th><th>In the field</th><th></th></tr>'+all.map(function(f){var v=f.base?(st.ver[f.id]||f.v):f.v;return '<tr><td>'+f.name+'<div class="mut mono">'+f.id+'</div></td><td>'+f.items.length+'</td><td>v'+v+'</td><td>'+(f.rolled?chip('Rolled out','ok'):chip('Draft','warn'))+'</td><td>'+(f.base?'<button class="btn sm ghost" onclick="rollUpdate(\''+f.id+'\')">Roll out update</button>':(!f.rolled?'<button class="btn sm" onclick="rollOut(\''+f.id+'\')">Roll out to field</button>':''))+'</td></tr>';}).join('')+'</table></div>'+
+ '<div class="card"><h3>Build a new form</h3><label class="l mono">Form name</label><input id="fName" placeholder="Example: Scaffold safety inspection"><label class="l mono">Checklist items (one per line)</label><textarea id="fItems" rows="7" placeholder="Scaffold base plates and sills\nGuardrails and toe boards\nAccess ladder secured"></textarea><div style="margin-top:8px"><button class="btn" onclick="newForm()">Save form</button></div><div class="mut" style="font-size:13px;margin-top:6px">Saved forms stay in draft until you roll them out. Rolled-out forms appear in the field app with a notice.</div></div></div>';}
+function newForm(){var n=$('fName').value.trim(),it=$('fItems').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);if(!n||!it.length){toast('Add a name and at least one item.');return;}var st=DI.state();st.forms.push({id:'F-2'+String(st.forms.length+1).padStart(2,'0'),name:n,v:1,items:it,rolled:false});DI.save();toast('Form saved as a draft.');renderTab();}
+function rollOut(id){var st=DI.state(),f=st.forms.filter(function(x){return x.id===id;})[0];f.rolled=true;DI.save();DI.log({type:'Form rollout',who:DI.PM.name,text:'Rolled out "'+f.name+'" (v'+f.v+') to all field inspectors.'});toast('Rolled out to the field.');renderTab();}
+function rollUpdate(id){var st=DI.state();st.ver[id]=(st.ver[id]||1)+1;DI.save();var f=DI.FORMS.filter(function(x){return x.id===id;})[0];DI.log({type:'Form rollout',who:DI.PM.name,text:'Rolled out an update to "'+f.name+'" (v'+st.ver[id]+') to all field inspectors.'});toast('Update rolled out.');renderTab();}
+/* ---------------- Hours and miles ---------------- */
+var HM={scope:'all',period:'month'};
+function bars(vals,labels,unit){var mx=Math.max.apply(null,vals)||1;var w=520,h=170,bw=w/vals.length;return '<svg viewBox="0 0 '+w+' '+(h+24)+'" width="100%">'+vals.map(function(v,i){var bh=v/mx*h;return '<rect x="'+(i*bw+4)+'" y="'+(h-bh)+'" width="'+(bw-8)+'" height="'+bh+'" fill="#b8923f"/><text x="'+(i*bw+bw/2)+'" y="'+(h-bh-3)+'" text-anchor="middle" fill="#f1ece0" font-size="10">'+v.toLocaleString()+'</text><text x="'+(i*bw+bw/2)+'" y="'+(h+14)+'" text-anchor="middle" fill="#9b968b" font-size="10">'+labels[i]+'</text>';}).join('')+'</svg>';}
+function hmHtml(){var sc=HM.scope,kind=sc==='all'?'all':sc[0]==='W'?'ward':'insp',id=sc==='all'?0:sc[0]==='W'?+sc.slice(1):sc;var p=DI.perf(kind,id,HM.period);var live=DI.INSP.reduce(function(a,x){return a+DI.hoursToday(x.id);},0),lm=DI.INSP.reduce(function(a,x){return a+DI.milesToday(x.id);},0);
+ var h='<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select style="width:auto" onchange="HM.scope=this.value;renderTab()"><option value="all">All inspectors</option>'+DI.WARDS.map(function(w){return '<option value="W'+w.n+'" '+(HM.scope==='W'+w.n?'selected':'')+'>Ward '+w.n+'</option>';}).join('')+DI.INSP.map(function(x){return '<option value="'+x.id+'" '+(HM.scope===x.id?'selected':'')+'>'+x.name+'</option>';}).join('')+'</select>'+['day','month','quarter','year'].map(function(v){return '<button class="btn '+(HM.period===v?'':'ghost')+' sm" onclick="HM.period=\''+v+'\';renderTab()">'+v+'</button>';}).join('')+'</div></div>';
+ h+='<div class="tiles"><div class="tile y"><div class="n">'+p.hours.toLocaleString()+'</div>Hours worked ('+HM.period+')</div><div class="tile b"><div class="n">'+p.miles.toLocaleString()+'</div>Miles traveled ('+HM.period+')</div><div class="tile g"><div class="n">'+live.toFixed(0)+'</div>Hours worked so far today (all)</div><div class="tile o"><div class="n">'+lm.toFixed(0)+'</div>Miles so far today (all)</div></div>';
+ h+='<div class="g2"><div class="card"><h3>Hours worked</h3>'+bars(DI.series(kind,id,HM.period,'hours'),DI.seriesLabels(HM.period),'h')+'</div><div class="card"><h3>Miles traveled</h3>'+bars(DI.series(kind,id,HM.period,'miles'),DI.seriesLabels(HM.period),'mi')+'</div></div>';
+ h+='<div class="card"><h3>By inspector ('+HM.period+')</h3><table><tr><th>Inspector</th><th>Ward</th><th>Hours</th><th>Miles</th><th>Today: hours</th><th>Today: miles</th></tr>'+DI.INSP.filter(function(x){return kind==='all'||(kind==='ward'&&x.ward===id)||(kind==='insp'&&x.id===id);}).map(function(x){var q=DI.perf('insp',x.id,HM.period);return '<tr><td>'+x.name+'</td><td>'+x.ward+'</td><td>'+q.hours.toLocaleString()+'</td><td>'+q.miles.toLocaleString()+'</td><td>'+(x.off?'<span class="mut">Off</span>':DI.hoursToday(x.id).toFixed(1))+'</td><td>'+(x.off?'<span class="mut">Off</span>':DI.milesToday(x.id).toFixed(1))+'</td></tr>';}).join('')+'</table></div>';
+ return h;}
+/* ---------------- Performance ---------------- */
+var PF={by:'ward',period:'month'};
+function perfHtml(){var rows=PF.by==='ward'?DI.WARDS.map(function(w){return {name:'Ward '+w.n,p:DI.perf('ward',w.n,PF.period)};}):DI.INSP.map(function(x){return {name:x.name+' (W'+x.ward+')',p:DI.perf('insp',x.id,PF.period)};});
+ return '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap">'+['ward','inspector'].map(function(v){return '<button class="btn '+(PF.by===v?'':'ghost')+' sm" onclick="PF.by=\''+v+'\';renderTab()">By '+v+'</button>';}).join('')+['day','week','month','quarter','year'].map(function(v){return '<button class="btn '+(PF.period===v?'':'ghost')+' sm" onclick="PF.period=\''+v+'\';renderTab()">'+v+'</button>';}).join('')+'</div></div><div class="card"><table><tr><th>'+(PF.by==='ward'?'Ward':'Inspector')+'</th><th>Inspections</th><th>First-pass rate</th><th>Avg minutes on site</th><th>On-time arrival</th><th>Reinspection rate</th><th>Hours</th><th>Miles</th></tr>'+rows.map(function(r){var p=r.p;return '<tr><td>'+r.name+'</td><td>'+p.done.toLocaleString()+'</td><td>'+p.passRate+'%<div class="bar"><i style="width:'+p.passRate+'%"></i></div></td><td>'+p.avgMin+'</td><td>'+p.onTime+'%</td><td>'+p.reinsp+'%</td><td>'+p.hours.toLocaleString()+'</td><td>'+p.miles.toLocaleString()+'</td></tr>';}).join('')+'</table><div class="mut" style="font-size:12px;margin-top:6px">History is synthetic demo data. Today\'s live results appear on the Overview tab.</div></div>';}
+/* ---------------- Staff ---------------- */
+function staffHtml(){var wk=DI.INSP.filter(function(x){return !x.off;}).length;return '<div class="tiles"><div class="tile g"><div class="n">'+wk+'</div>Working today</div><div class="tile b"><div class="n">'+(15-wk)+'</div>Off today</div></div><div class="g3">'+DI.INSP.map(function(ins){var j=DI.current(ins.id),p=DI.pos(ins.id),js=DI.jobsOf(ins.id,DI.TODAY),done=js.filter(function(x){return DONE[stat(x)];}).length;return '<div class="card"><div style="display:flex;justify-content:space-between"><b>'+ins.name+'</b>'+(ins.off?chip('Off today','blue'):chip('Working','ok'))+'</div><div class="mut">'+ins.id+' - '+ins.title+' - Ward '+ins.ward+' - '+ins.veh+'</div>'+(ins.off?'<div class="mut" style="margin-top:6px">Not scheduled today.</div>':'<div style="margin-top:6px">Now: '+(j?tyn(j.type)+' at '+si(j.site).addr+' '+stChip(stat(j)):'Between jobs')+'</div><div class="mut" style="font-size:13px">Location '+p[0].toFixed(4)+', '+p[1].toFixed(4)+'</div><div class="mut" style="font-size:13px">Done '+done+'/'+js.length+' - '+DI.hoursToday(ins.id).toFixed(1)+' h - '+DI.milesToday(ins.id).toFixed(1)+' mi</div>')+'</div>';}).join('')+'</div>';}
+/* ---------------- Activity and messages ---------------- */
+function actHtml(){var st=DI.state();var lg=st.log.slice().reverse().map(function(e){return '<div class="fe"><div class="t">'+DI.fmt(e.t)+' - '+e.type+(e.job?' - '+e.job:'')+(e.lat?' - '+e.lat.toFixed(4)+', '+e.lng.toFixed(4):'')+'</div><div>'+e.who+': '+e.text+'</div></div>';}).join('')||'<div class="mut">Nothing yet.</div>';
+ var ms=st.msgs.slice().reverse().map(function(m){return '<div class="fe"><div class="t">'+DI.fmt(m.t)+' - '+m.from+' to '+m.to+'</div><div>'+m.text+'</div></div>';}).join('');
+ return '<div class="grid2"><div class="card"><h3>Data feed (like the joint blotter)</h3><div style="max-height:560px;overflow:auto">'+lg+'</div></div><div class="card"><h3>Message the field</h3><label class="l mono">To</label><select id="mTo"><option value="All inspectors">All inspectors</option>'+DI.WARDS.map(function(w){return '<option>Ward '+w.n+' inspectors</option>';}).join('')+DI.INSP.map(function(x){return '<option>'+x.name+'</option>';}).join('')+'</select><label class="l mono">Message</label><textarea id="mTxt" rows="3"></textarea><div style="margin-top:8px"><button class="btn" onclick="sendMsg()">Send</button></div><div style="margin-top:10px;max-height:300px;overflow:auto">'+ms+'</div></div></div>';}
+function sendMsg(){var t=$('mTxt').value.trim();if(!t)return;DI.msg(DI.PM.name,$('mTo').value,t);renderTab();}
+/* ---------------- shell ---------------- */
+function renderTab(){var v=$('view');
+ if(TAB==='ov'){if(!$('tiles')||!MAP){v.innerHTML=ovHtml();MAP=null;initMap();}updOv();return;}
+ if(MAP){MAP.remove();MAP=null;}
+ v.innerHTML={jobs:jobsHtml,sch:schHtml,forms:formsHtml,hm:hmHtml,perf:perfHtml,staff:staffHtml,act:actHtml}[TAB]();}
+function updOvSafe(){if(TAB==='ov'&&$('tiles'))updOv();}
+var tickN=0;
+function tick(){tickN++;DI.autoTick();$('clk').textContent=DI.fmt(DI.clock());if(tickN%40===0&&!DI.state().paused)DI.feedTick&&(DI.feedTick(),DI.save());
+ var lg=DI.state().log;lg.forEach(function(e){if(e.id>LASTLOG){if(LASTLOG>0&&(e.type==='Check-in'||e.type==='Violation'||e.type==='Notice of completion'||e.type==='Website request'||e.type==='Message'))toast((e.type==='Check-in'?'Geofence alert: ':'')+e.who+': '+e.text);LASTLOG=e.id;}});
+ if(TAB==='ov'&&MAP)updMap();if(tickN%2===0){if(TAB==='ov'&&$('tiles'))updOv();if(TAB==='staff')v_staff();}}
+function v_staff(){$('view').innerHTML=staffHtml();}
+DI.on(function(){if(TAB!=='ov'&&TAB!=='forms'&&TAB!=='jobs'&&TAB!=='act')return;if(TAB==='ov')updOvSafe();else renderTab();});
+LASTLOG=(DI.state().log.slice(-1)[0]||{id:0}).id;tabsHtml();renderTab();$('spd').value=DI.state().paused?'0':String(DI.state().speed);
+setInterval(tick,1000);
+</script></body></html>
