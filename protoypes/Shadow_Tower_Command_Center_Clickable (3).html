@@ -1,0 +1,298 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Shadow - NYPD Detail Command Center (Empire State Building)</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Barlow+Condensed:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}body{overflow-x:auto;margin:0;font-family:'Barlow Condensed',Arial Narrow,sans-serif;font-size:16px;background:#09090a;color:#e5e7eb}
+header{padding:12px 20px;border-bottom:1px solid #2a2a2f;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;margin:0;color:#fff}.back{color:#d4af5a;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.sub{color:#9ca3af;font-size:13px;margin-top:3px}
+.badge{background:#7f1d1d;color:#fff;font-size:11px;padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:middle;font-family:Arial,sans-serif}
+button,select,input{background:#111827;color:#e5e7eb;border:1px solid #374151;border-radius:8px;padding:8px 11px;font-size:14px;font-family:inherit}
+button{cursor:pointer;background:#1f2937}button:hover{border-color:#d4af5a}button.pri{background:#d4af5a;border-color:#d4af5a;color:#111;font-weight:600}button.warn{background:#b45309;border-color:#b45309;color:#fff}button.sm{padding:3px 9px;font-size:12px}button.on{border-color:#d4af5a;color:#d4af5a}
+.banner{margin:12px 20px 0;background:#17130a;border:1px solid #b8923f;border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.4;color:#e8e1cf;display:flex;gap:14px;align-items:flex-start}
+.banner b{color:#d4af5a}.banner .x{margin-left:auto;flex:0 0 auto}
+.tabs{display:flex;gap:8px;padding:12px 20px 0;align-items:center;flex-wrap:wrap}
+.kpi{display:flex;flex-wrap:wrap;gap:24px;padding:10px 20px;border-bottom:1px solid #2a2a2f}.kpi div{font-size:12px;color:#9ca3af}.kpi span{display:block;font-size:24px;color:#fff;font-weight:600}
+.wrap{display:grid;grid-template-columns:560px minmax(440px,1fr) 340px;gap:12px;padding:12px 20px;min-width:1400px;align-items:start;grid-template-areas:"bld plan off" "exp blot off"}
+.two{display:grid;grid-template-columns:1fr;gap:12px;padding:0 20px 12px;align-items:start}
+.leftcol{display:contents}.cwrap{display:grid;grid-template-columns:minmax(420px,1.3fr) minmax(360px,1fr);gap:12px;padding:12px 20px;align-items:start}
+.panel{background:#131316;border:1px solid #2a2a2f;border-radius:12px;padding:10px}
+h3{margin:2px 0 8px;font-size:12px;color:#d4af5a;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.05em}svg{display:block;width:100%}
+.w{display:flex;gap:8px;align-items:center;padding:6px;border-bottom:1px solid #2a2a2f;font-size:13px;cursor:pointer}.w:hover,.w.sel{background:#1e293b}
+.dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}.w b{color:#fff}.w small{color:#9ca3af;display:block;font-size:12px}.st{margin-left:auto;font-size:12px;text-align:right}
+.ok{color:#34d399}.am{color:#fbbf24}.bl{color:#60a5fa}.mut{color:#9ca3af}.rd{color:#f87171}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.row>*{flex:1 1 auto}
+#wl{max-height:300px;overflow-y:auto}#log{max-height:170px;overflow-y:auto;font-size:13px}.m{border-bottom:1px solid #2a2a2f;padding:6px 2px}.m i{color:#9ca3af;font-style:normal}
+.leg{padding:8px 20px 18px;font-size:12px;color:#9ca3af;max-width:1250px}
+.card{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px;font-size:13px}.card div{background:#111827;border:1px solid #2a2a2f;border-radius:8px;padding:6px 8px}.card span{display:block;color:#9ca3af;font-size:10px;text-transform:uppercase}
+.bt{max-height:260px;overflow-y:auto;font-size:13px}.be{display:flex;gap:8px;padding:5px 2px;border-bottom:1px solid #2a2a2f}.be i{font-style:normal;color:#9ca3af;flex:0 0 62px;font-family:'JetBrains Mono',monospace;font-size:11px}
+.chip{font-size:10px;padding:1px 6px;border-radius:999px;border:1px solid;flex:0 0 auto;align-self:flex-start;margin-top:2px;font-family:'JetBrains Mono',monospace;text-transform:uppercase}
+.c-dis{color:#60a5fa;border-color:#60a5fa}.c-arr{color:#fbbf24;border-color:#fbbf24}.c-chk{color:#34d399;border-color:#34d399}.c-msg{color:#c084fc;border-color:#c084fc}.c-off{color:#f87171;border-color:#f87171}
+.po{margin:6px 0;border:1px solid #2a2a2f;border-radius:10px;padding:8px}.po summary{cursor:pointer;color:#fff}.po ol{margin:6px 0 6px 18px;padding:0;color:#cfc8b8;font-size:13px;line-height:1.4}
+.pinmv{transition:transform .5s linear}.pin{width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 0 6px #000;display:flex;align-items:center;justify-content:center}.pin b{transform:rotate(45deg);font-size:9px;color:#111;font-family:Arial,sans-serif}.zoom{animation:z .9s ease-out}@keyframes z{from{transform:scale(.55);opacity:0}to{transform:scale(1);opacity:1}}
+.pulse{animation:p 1.4s infinite}@keyframes p{50%{box-shadow:0 0 0 4px rgba(212,175,90,.35)}}
+</style></head><body>
+<header><div><a class="back" href="index.html">&larr; All views</a><h1>Shadow Command Center: NYPD Paid Detail <span class="badge">DEMO: simulated data</span></h1><div class="sub">Detail location: Empire State Building, 350 Fifth Avenue, New York. Officers, shield numbers and post orders are placeholders.</div></div>
+<div><button id="bp" onclick="togglePlay()">Pause</button> <select onchange="setSpeed(this.value)"><option value="1">Normal speed</option><option value="2">2x</option><option value="4">4x</option></select> <button onclick="resetDemo()">Reset demo</button></div></header>
+<div class="banner" id="syn"><div><b>What you are looking at.</b> This is the Shadow command center for an NYPD paid detail at the Empire State Building. Fifty officers deploy from the three nearest precincts (Midtown South 14th, 13th and 10th) and are posted on 19 floors in teams of 2 or 3: 1 captain, 3 lieutenants, 7 sergeants, 8 detectives and 31 police officers. Press <b>Start deployment</b> to watch officers travel on the street map, arrive, ride to their posted floors and check in on the blotter. Click any officer to open their floor plan, see how far they are from teammates and send messages. All data is simulated.</div><button class="sm x" onclick="$('syn').style.display='none'">Hide</button></div>
+<div class="tabs"><button id="tabC" onclick="setMode('city')">1. City view</button><button id="tabB" onclick="setMode('bld')">2. Building view</button><button class="pri" id="dep" onclick="dispatch()">Start deployment</button><span id="dstat" class="mut" style="font-size:13px"></span></div>
+
+<section id="cityView"><div class="cwrap">
+<div class="panel"><h3>Deployment from the nearest precinct <span class="mut" style="text-transform:none;letter-spacing:0">(schematic Midtown grid, not to survey scale)</span></h3><div class="row" style="align-items:center"><button id="cmM" class="sm on" onclick="cm('map')" style="flex:0 0 auto">Esri map</button><button id="cmS" class="sm" onclick="cm('sch')" style="flex:0 0 auto">Schematic grid</button><span class="mut" style="font-size:12px">Gold square = deploying precinct. Dots = officers (gold captain, purple lieutenant, blue sergeant, teal detective, white officer).</span></div><div id="cmap" style="height:640px;border-radius:10px;overflow:hidden;background:#111827;color:#9ca3af;font-size:12px;padding:10px">Loading Esri map...</div><svg id="csvg" viewBox="0 0 760 700" style="display:none"></svg></div>
+<div>
+<div class="panel"><h3>Precincts near the detail</h3><div id="ptab" style="font-size:13px"></div></div>
+<div class="panel" style="margin-top:12px"><h3>Deployment roster</h3><div id="croster" style="max-height:300px;overflow-y:auto"></div></div>
+<div class="panel" style="margin-top:12px"><h3>Detail blotter</h3><div class="bt" id="blotC"></div></div>
+</div></div></section>
+
+<section id="bldView" style="display:none">
+<div class="kpi"><div>Officers on site<span id="k1"></span></div><div>Floors occupied<span id="k2"></span></div><div>Checked in at post<span id="k8"></span></div><div>In the lobby<span id="k3"></span></div><div>Messages sent<span id="k4"></span></div><div>Acknowledged<span id="k5"></span></div><div>Moving now<span id="k6"></span></div><div>Lone officers (nobody within radius)<span id="k7"></span></div></div>
+<div class="wrap">
+<div class="leftcol"><div class="panel" style="grid-area:bld"><h3>Building</h3><svg id="bld" viewBox="0 0 300 740" onclick="bldClick(event)" style="cursor:pointer;max-width:300px;margin:0 auto"></svg></div>
+<div class="panel" style="grid-area:exp"><div id="vExp"><h3>Exploded tower view <span class="mut" style="text-transform:none;letter-spacing:0">(click a floor plate or a spot on the floor ruler to open that floor's plan in the middle panel; click an officer to track them. The gold outline marks the floor being shown)</span></h3><div style="display:grid;grid-template-columns:56px 1fr;gap:8px"><svg id="rail" viewBox="0 0 52 560" style="height:640px;cursor:pointer" onclick="railClick(event)"></svg><div id="stage" style="overflow-y:auto;max-height:720px"><svg id="esvg" viewBox="0 0 720 800"></svg></div></div></div></div></div>
+<div class="panel" style="grid-area:blot"><h3>Detail blotter</h3><div class="row" style="align-items:center"><button class="pri sm" onclick="checkAll()" style="flex:0 0 auto">Check in all officers at post</button><label style="font-size:13px;flex:0 0 auto"><input type="checkbox" id="auto" style="width:auto" onchange="auto=this.checked"> Auto check-in (simulate officers tapping)</label></div><div class="bt" id="blotB" style="max-height:760px"></div></div>
+<div class="panel" style="grid-area:plan"><div id="vPlan"><h3 id="fh">Floor view</h3><div class="row" style="align-items:center"><span class="mut" style="flex:0 0 auto;font-size:13px">Proximity radius</span><select id="rad" onchange="rad=+this.value;render()"><option value="5">5 m</option><option value="10" selected>10 m</option><option value="20">20 m</option><option value="30">30 m</option></select><label style="font-size:13px;flex:0 0 auto"><input type="checkbox" id="pl" checked onchange="render()" style="width:auto"> Show distance lines</label></div><svg id="plan" viewBox="0 0 600 340"></svg><div id="card" class="card"></div><h3 style="margin-top:12px">Nearby officers</h3><div id="nb" style="max-height:230px;overflow-y:auto"></div><h3 style="margin-top:12px">Team activity</h3><div id="ta" style="max-height:170px;overflow-y:auto;font-size:13px"></div></div></div>
+<div style="grid-area:off">
+<div class="panel"><h3>Officers</h3><div id="wl"></div></div>
+<div class="panel" style="margin-top:12px"><h3>Send message</h3>
+<div class="row"><select id="to"></select></div>
+<div class="row"><button class="pri" onclick="quick('lobby')">Everyone meet in the lobby</button></div>
+<div class="row"><button onclick="quick('post')">Return all to posted floors</button></div>
+<div class="row"><select id="mf"></select><button onclick="quick('floor')">Move to floor</button></div>
+<div class="row"><button onclick="quick('hold')">Hold position</button><button onclick="quick('patrol')">Resume patrol</button><button class="warn" onclick="quick('stairs')">Evacuate to lobby</button></div>
+<div class="row"><input id="ct" placeholder="Custom message..." style="flex:3"><button onclick="quick('custom')">Send</button></div>
+<h3 style="margin-top:10px">Message log</h3><div id="log"></div></div>
+</div></div>
+<div class="two"><div class="panel"><h3>Posts and post orders <span class="mut" style="text-transform:none;letter-spacing:0">(illustrative orders)</span></h3><div id="posts" style="max-height:620px;overflow-y:auto"></div></div>
+</div>
+<div class="panel" style="margin:0 20px 12px"><h3>Street level: surroundings of 350 Fifth Avenue</h3>
+<div class="row" style="align-items:center"><select id="bm" onchange="setBase(this.value)" style="flex:0 0 auto"><option value="street">Esri streets</option><option value="sat">Esri satellite</option></select><button class="pri" onclick="startReplay()" style="flex:0 0 auto">Replay officers arriving from precinct</button><span id="rpst" class="mut" style="font-size:13px;flex:0 0 auto"></span><button onclick="recenter()" style="flex:0 0 auto">Recenter on building</button><button onclick="openMly()" style="flex:0 0 auto">Open in Mapillary (new tab)</button><input id="mt" type="password" placeholder="Optional: Mapillary access token to load street photos below" style="flex:2 1 280px"><button class="pri" onclick="loadMly(cur[0],cur[1])" style="flex:0 0 auto">Load street-level photos</button></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div id="mly" style="height:380px;border-radius:10px;overflow:hidden;background:#111827;position:relative"><div id="mlymsg" style="padding:14px;color:#9ca3af;font-size:13px">Street-level photos appear here. Paste a free Mapillary access token above, then click the map or press Load. Without a token, use "Open in Mapillary" to view the street in a new tab.</div></div><div class="mut" style="font-size:12px;margin-top:4px">Imagery courtesy of Mapillary contributors; coverage varies by block.</div></div><div><div id="emap" style="height:380px;border-radius:10px;overflow:hidden;background:#111827;color:#9ca3af;font-size:12px;padding:10px">Loading Esri map...</div><div class="mut" style="font-size:12px;margin-top:4px">Click the map to choose a spot. Esri basemap tiles require an internet connection.</div></div>
+</div></div>
+</section>
+<div class="leg">Precinct locations are approximate. The three nearest precincts by straight-line distance supply the officers (24 from Midtown South, 14 from the 13th and 12 from the 10th); Midtown South (14th Precinct, 357 West 35th Street) serves the Empire State Building area. Building outline: simplified Art Deco profile with setbacks at floors 5, 21, 25, 30, 72, 81 and 85, the observatory at 86 and the mast above; floors 87 to 101 are not occupiable and the 102nd floor observatory sits in the mast. Floor plans are schematic. In the real app the barometer gives the floor; position and heading come from step counting, gyroscope and compass and drift until a beacon or elevator core resets them (dashed ring). Post orders, ranks, shield numbers, positions, speeds and accuracy values are simulated. Street-level panel uses Esri basemap tiles and optional Mapillary photos; Esri API keys are needed for production use.</div>
+<script>
+const $=id=>document.getElementById(id);
+const ROLES={'Captain':'#d4af5a','Lieutenant':'#c084fc','Sergeant':'#60a5fa','Detective':'#2dd4bf','Police Officer':'#cbd5e1'};
+const AB={'Captain':'CPT','Lieutenant':'LT','Sergeant':'SGT','Detective':'DET','Police Officer':'PO'};
+const ESB={lat:40.7484,lng:-73.9857};
+function loc(la,ln){const e=(ln-ESB.lng)*84380,n=(la-ESB.lat)*110574;return{x:e*.8746-n*.4848,y:e*.4848+n*.8746,d:Math.hypot(e,n)}}
+const PREC=[{n:'Midtown South (14th) Precinct',num:'14',addr:'357 W 35th St',lat:40.7524,lng:-73.9951},{n:'13th Precinct',num:'13',addr:'230 E 21st St',lat:40.7387,lng:-73.9825},{n:'10th Precinct',num:'10',addr:'230 W 20th St',lat:40.7420,lng:-73.9996},{n:'17th Precinct',num:'17',addr:'167 E 51st St',lat:40.7570,lng:-73.9707},{n:'Midtown North (18th) Precinct',num:'18',addr:'306 W 54th St',lat:40.7647,lng:-73.9871}];
+PREC.forEach(p=>p.L=loc(p.lat,p.lng));
+const DEPS=PREC.slice().sort((a,b)=>a.L.d-b.L.d).slice(0,3),DEP=DEPS[0],SHARE=[24,14,12];DEPS.forEach((p,i)=>p.share=SHARE[i]);
+const ZONES={lobby:['Ground control',['Hold the Fifth Avenue entrance and lobby; keep the meet point and elevator banks clear.','Check detail contractors and visitors against the approved list at the lobby desk.','Report any crowd build-up on Fifth Avenue to the detail commander immediately.','Radio check with the commander every 30 minutes.']],
+ low:['Lower tower',['Walk the floor and stairwells together each hour; log any open or propped doors.','Keep elevator lobbies and exits unobstructed.','Escort anyone without a pass to the lobby.','Check in on arrival and again after any relocation.']],
+ mid:['Mid tower',['Patrol the floor as a team; confirm tenant access doors are secured.','Watch freight and service elevator traffic.','Report any unattended packages to the commander and hold the area.','Radio check with the post supervisor every 30 minutes.']],
+ up:['Upper tower',['Control access to the elevator bank; approved personnel only.','Keep stair doors closed and monitored.','Note and report any equipment or maintenance work on the floor.','Be ready to relocate to the lobby on command.']],
+ obs:['Observatory',['Manage visitor queue and crowd flow on the observation deck.','Keep emergency exits and stair access clear at all times.','Report any medical or safety incident to the commander at once.','Coordinate with lobby control before any evacuation order.']]};
+const PFLOORS=[1,5,9,14,18,22,27,31,36,41,46,52,58,64,70,76,82,86,102],PSIZES=[3,3,2,3,3,2,3,3,2,3,3,2,3,3,2,3,3,2,2];
+const PLEAD=['Captain','Lieutenant','Sergeant','Detective','Sergeant','Detective','Sergeant','Lieutenant','Detective','Sergeant','Detective','Sergeant','Detective','Lieutenant','Detective','Sergeant','Detective','Sergeant','Detective'];
+const POSTS=PFLOORS.map((f,i)=>{const z=f==1?'lobby':f<=30?'low':f<=67?'mid':f<=85?'up':'obs',n=PSIZES[i];return{id:i+1,name:'Post '+(i+1)+': '+ZONES[z][0],where:(f==1?'Lobby and Fifth Avenue entrance (floor 1)':'Floor '+f)+', team of '+n,off:[[PLEAD[i],f]].concat(Array(n-1).fill(['Police Officer',f])),orders:ZONES[z][1]}});
+let TEAM=[],ACT=[],rep={on:false,t:0,end:0},vmode='exp',pins=[],rad=10,W=[],MSG=[],BL=[],sel=null,vf=30,play=true,spd=1,timer=null,mid=0,mode='city',deployed=false,auto=false,swDone=false;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function fname(f){return f==1?'Lobby (floor 1)':f==86?'Observatory (floor 86)':f==102?'Top observatory (floor 102)':'Floor '+f}
+function card8(h){return['N','NE','E','SE','S','SW','W','NW'][Math.round((((h%360)+360)%360)/45)%8]}
+const TIERS=[[1,5,150,1.0],[6,20,98,.66],[21,24,90,.6],[25,29,82,.55],[30,71,76,.5],[72,80,64,.42],[81,84,54,.36],[85,85,42,.3],[86,86,34,.26],[102,102,16,.14]];
+function tier(f){return TIERS.find(t=>f>=t[0]&&f<=t[1])||TIERS[0]}
+const GY=720,SC=.46,FT=1050/86;
+const yOf=f=>f==102?GY-1250*SC:GY-f*FT*SC;
+function geo(f){const t=tier(f)[3];return{wm:130*t,hm:130*t*(300*t+24)/(540*t+30)}}
+function dSame(a,b){const g=geo(a.floor);return Math.hypot((a.x-b.x)*g.wm/100,(a.y-b.y)*g.hm/100)}
+function fm(f){return f==102?1250*.3048:f*FT*.3048}
+function dist3(a,b){return a.floor==b.floor?dSame(a,b):Math.abs(fm(a.floor)-fm(b.floor))}
+function bear(a,b){const g=geo(a.floor);return card8((Math.atan2((b.x-a.x)*g.wm,-(b.y-a.y)*g.hm)*180/Math.PI+360)%360)}
+const acc=w=>2+(1-w.conf)*25;
+const onSite=w=>w.state!='staged'&&w.state!='enroute';
+const S=()=>W.filter(onSite);
+function nearest(w){let b=null;S().forEach(o=>{if(o===w)return;const d=dist3(w,o);if(!b||d<b[1])b=[o,d]});return b}
+function now(){return new Date().toLocaleTimeString([], {hour12:false})}
+function bl(txt,cls,who){BL.push({t:now(),txt,cls,who:who||''})}
+const dly=i=>Math.floor(i/5)*2+(i%5);
+function mk(){W=[];ACT=[];rep={on:false,t:0,end:0};TEAM=POSTS.map(p=>({id:p.id,m:[],ax:null,ay:null,tx:0,ty:0,mode:'hold',tm:rnd(4,8),sp:null,rot:rnd(0,6.28)}));let n=0;const cnt={};POSTS.forEach(p=>p.off.forEach(o=>{n++;let c=0,pr=DEPS[0];for(let k=0;k<DEPS.length;k++){c+=DEPS[k].share;if(n<=c){pr=DEPS[k];break}}cnt[pr.num]=(cnt[pr.num]||0)+1;const nn=('0'+cnt[pr.num]).slice(-2);W.push({id:W.length,si:cnt[pr.num]-1,prec:pr,name:AB[o[0]]+' '+pr.num+'-'+nn,role:o[0],post:p.id,pf:o[1],floor:0,x:50,y:50,hd:0,conf:.9,state:'staged',tf:o[1],ph:0,lastMsg:null,trail:[],chk:false,atp:false,L:pr.L,p:0,delay:0,sp:1/22,ox:rnd(-14,14),oy:rnd(-14,14),go:0});TEAM[p.id-1].m.push(W.length-1)}))}
+function resetDemo(){MSG=[];BL=[];sel=null;vf=30;mid=0;deployed=false;swDone=false;mk();bl('Detail created: Empire State Building, '+W.length+' officers on '+POSTS.length+' posts. Deploying from the nearest precincts: '+DEPS.map(p=>p.n+' ('+p.share+', '+Math.round(p.L.d)+' m)').join('; ')+'.','dis');setMode('city');render()}
+function togglePlay(){play=!play;$('bp').textContent=play?'Pause':'Play'}
+function setSpeed(v){spd=+v;start()}
+function start(){clearInterval(timer);timer=setInterval(()=>{if(play)for(let i=0;i<spd;i++)tick()},500)}
+function setMode(m){mode=m;if(m=='bld'&&sel===null){const f0=S()[0];if(f0){sel=f0.id;vf=f0.floor;$('to').dataset.sig='';$('to').value='w'+f0.id}}if(m=='city'&&cmapObj)setTimeout(()=>{cmapObj.invalidateSize();fitC()},50);$('cityView').style.display=m=='city'?'block':'none';$('bldView').style.display=m=='bld'?'block':'none';$('tabC').className=m=='city'?'on':'';$('tabB').className=m=='bld'?'on':'';if(m=='bld'){$('bldView').className='zoom';setTimeout(()=>{$('bldView').className=''},1000);if(emap)emap.invalidateSize()}render()}
+function dispatch(){if(deployed)return;deployed=true;W.forEach((w,i)=>{w.state='enroute';w.p=0;w.delay=dly(i)});bl('Detail dispatched: '+W.length+' officers en route to 350 Fifth Avenue from '+DEPS.map(p=>p.n+' ('+p.share+')').join(', ')+'.','dis');render()}
+function pos(w){return posP(w,w.p)}
+function posP(w,p){const L=w.L,ay=Math.abs(L.y),tot=ay+Math.abs(L.x),d=p*tot;if(d<=ay)return[L.x+w.ox,L.y-Math.sign(L.y||1)*d+w.oy];const r=d-ay;return[L.x-Math.sign(L.x||1)*r+w.ox,w.oy]}
+function arrive(w){w.state='arrived';w.floor=1;w.x=50+rnd(-16,16);w.y=78+rnd(-6,6);w.hd=rnd(0,360);w.conf=.9;w.trail=[];w.go=3+Math.floor(w.id/3);bl(w.name+' arrived at the building (lobby).','arr',w.id)}
+function inCore(w){return w.x>36&&w.x<64&&w.y>33&&w.y<67}
+function offCore(w){if(!inCore(w))return;const dx=w.x-50,dy=w.y-50;if(Math.abs(dx)/14>Math.abs(dy)/17)w.x=50+Math.sign(dx||1)*15;else w.y=50+Math.sign(dy||1)*18}
+function toward(w,x,y){return(Math.atan2(x-w.x,-(y-w.y))*180/Math.PI+360)%360}
+function step(w,s){const r=w.hd*Math.PI/180;w.x=Math.min(95,Math.max(5,w.x+Math.sin(r)*s));w.y=Math.min(95,Math.max(5,w.y-Math.cos(r)*s))}
+function trail(w){w.trail.push([w.x,w.y]);if(w.trail.length>45)w.trail.shift()}
+function goPost(w){if(w.floor==w.pf){return}w.state='moving';w.tf=w.pf;w.ph=0;w.gx=null;w.ax=null;w.lg=false;w.chk=false;w.atp=false;bl(w.name+' proceeding to post floor '+w.pf+'.','dis',w.id)}
+function teamStep(){TEAM.forEach(T=>{const pr=T.m.map(i=>W[i]).filter(w=>w.state=='arrived'&&w.floor==w.pf&&w.go==0);if(!pr.length)return;
+ if(T.ax==null){T.ax=rnd(22,78);T.ay=Math.random()<.5?rnd(16,28):rnd(72,84)}
+ T.tm--;
+ if(T.mode=='sweep'){const dx=T.tx-T.ax,dy=T.ty-T.ay,d=Math.hypot(dx,dy);if(d<2){T.mode='hold';T.tm=rnd(8,14)}else{T.ax+=dx/d*1.8;T.ay+=dy/d*1.8}}
+ else if(T.tm<=0){if(T.mode=='confer'){T.mode='hold';T.tm=rnd(8,14)}else if(Math.random()<.55&&pr.length>=2){T.mode='confer';T.tm=4;T.sp=pr[Math.floor(Math.random()*pr.length)].id;const sp=W[T.sp];ACT.push({t:now(),f:sp.floor,txt:sp.name+' briefing '+pr.filter(w=>w!==sp).map(w=>w.name).join(' and ')+' ('+POSTS[T.id-1].name.split(':')[0]+')'})}
+  else{T.mode='sweep';do{T.tx=rnd(18,82)}while(Math.abs(T.tx-T.ax)<15);T.ty=T.ay<50?rnd(16,28):rnd(72,84);ACT.push({t:now(),f:pr[0].floor,txt:pr.map(w=>w.name).join(', ')+' moving together to a new position on floor '+pr[0].floor})}}
+ if(ACT.length>40)ACT.shift()})}
+function teamMove(w){const T=TEAM[w.post-1],idx=T.m.indexOf(w.id),n=T.m.length,a=T.rot+idx*6.283/n,tx=T.ax+Math.cos(a)*3.8,ty=T.ay+Math.sin(a)*3.8,d=Math.hypot(tx-w.x,ty-w.y);
+ const mates=T.m.map(i=>W[i]).filter(o=>o!==w&&o.state=='arrived'&&o.floor==w.pf);
+ if(d>1.3){w.hd=toward(w,tx,ty);step(w,Math.min(d,T.mode=='sweep'?2.4:1.5))}
+ else{let f=null;if(T.mode=='confer'&&T.sp!=null&&T.sp!==w.id&&W[T.sp].floor==w.floor)f=W[T.sp];else if(mates.length)f=mates.sort((p,q)=>Math.hypot(p.x-w.x,p.y-w.y)-Math.hypot(q.x-w.x,q.y-w.y))[0];
+  if(f&&Math.random()<.85)w.hd=toward(w,f.x,f.y)+rnd(-20,20);else w.hd+=rnd(-60,60);step(w,.3)}
+ offCore(w);trail(w);w.conf=Math.max(.5,w.conf-.004)}
+function tick(){teamStep();if(rep.on){rep.t++;if(rep.t>=rep.end)rep.on=false}W.forEach(w=>{
+ if(w.state=='staged')return;
+ if(w.state=='enroute'){if(w.delay>0){w.delay--;return}w.p=Math.min(1,w.p+w.sp);if(w.p>=1)arrive(w);return}
+ if(w.go>0){w.go--;if(w.go==0)goPost(w);return}
+ if(w.state=='hold'){w.conf=Math.max(.3,w.conf-.002);return}
+ if(w.state=='arrived'&&w.floor==w.pf&&TEAM[w.post-1]){teamMove(w);return}
+ if(w.state=='arrived'){if(w.ax==null||w.axf!==w.floor){w.ax=w.x;w.ay=w.y;w.axf=w.floor}if(Math.hypot(w.x-w.ax,w.y-w.ay)>7)w.hd=toward(w,w.ax,w.ay)+rnd(-30,30);else w.hd+=rnd(-45,45);step(w,.8);offCore(w);trail(w);w.conf=Math.max(.5,w.conf-.004);return}
+ if(w.state=='patrol'){w.hd+=rnd(-25,25);step(w,1.8);offCore(w);w.conf=Math.max(.2,w.conf-.012);if(w.x>88||w.x<12||w.y>88||w.y<12)w.hd=toward(w,50,50)+rnd(-40,40);if(Math.hypot(w.x-50,w.y-50)<22)w.conf=.95;trail(w)}
+ else if(w.state=='moving'){
+  if(w.ph==0){w.hd=toward(w,50,50);step(w,3.2);trail(w);if(Math.hypot(w.x-50,w.y-50)<4){w.ph=1;w.conf=.95}}
+  else if(w.ph==1){const d=w.tf-w.floor;if(d==0){w.ph=2;w.trail=[]}else{const nx=w.floor+Math.sign(d)*Math.min(Math.abs(d),6);w.floor=(nx>86&&nx<102)?(d>0?102:86):nx;w.trail=[]}}
+  else if(w.ph==2){if(!w.gx){const g=(w.tf==1&&w.lg)?[50+rnd(-12,12),82+rnd(-6,6)]:[rnd(15,85),rnd(15,85)];w.gx=g[0];w.gy=g[1];if(Math.abs(w.gx-50)<14&&Math.abs(w.gy-50)<18)w.gy=w.gy<50?30:70}w.hd=toward(w,w.gx,w.gy);step(w,3.2);trail(w);if(Math.hypot(w.x-w.gx,w.y-w.gy)<3){w.state='arrived';w.gx=null;w.conf=.9}}
+ }});
+ W.forEach(w=>{if(!onSite(w))return;const atp=w.state=='arrived'&&w.floor==w.pf&&w.go==0;if(atp&&!w.chk&&!w.atp){w.atp=true;bl(w.name+' is at post, floor '+w.pf+'. Awaiting check-in.','arr',w.id)}if(!atp&&w.atp&&w.state!='arrived'){w.atp=false}
+  if(auto&&w.atp&&!w.chk&&Math.random()<.5)checkIn(w.id)});
+ if(mode=='city'&&deployed&&!swDone&&W.every(onSite)){swDone=true;bl('All officers on site. Switching to building view.','dis');setTimeout(()=>setMode('bld'),1200)}
+ render()}
+function checkIn(id){const w=W[id];if(!w||w.chk||!(w.state=='arrived'&&w.floor==w.pf))return;w.chk=true;bl(w.name+' checked in at post '+w.post+', floor '+w.pf+'.','chk',id);render()}
+function checkAll(){W.forEach(w=>{if(w.atp&&!w.chk){w.chk=true;bl(w.name+' checked in at post '+w.post+', floor '+w.pf+'.','chk',w.id)}});render()}
+function setView(v){return;vmode=v;$('vExp').style.display=v=='exp'?'block':'none';$('vPlan').style.display=v=='plan'?'block':'none';$('vtE').className='sm'+(v=='exp'?' on':'');$('vtF').className='sm'+(v=='plan'?' on':'');render()}
+function pinFloor(f){setFloor(f)}
+function railClick(e){const r=$('rail').getBoundingClientRect(),y=(e.clientY-r.top)/r.height*560;let f=Math.max(1,Math.min(102,Math.round((556-y)/552*102)));if(f>86&&f<102)f=f<94?86:102;pinFloor(f)}
+function selW(id){const w=W[id];sel=sel===id?null:id;if(sel!==null&&onSite(w)){setView('plan');vf=w.floor;$('to').dataset.sig='';$('to').value='w'+id;if(mode!='bld')setMode('bld')}render()}
+function setFloor(f){sel=null;vf=f;render()}
+function bldClick(e){const r=$('bld').getBoundingClientRect(),y=(e.clientY-r.top)/r.height*740;const ft=(GY-y)/SC;let f;if(ft>1120&&ft<1290)f=102;else{f=Math.round(ft/FT);if(f<1)f=1;if(f>86)f=86}setFloor(f)}
+function floorsList(){const a=[];for(let f=1;f<=86;f++)a.push(f);a.push(102);return a}
+function stText(w){if(w.state=='staged')return'<span class="mut">staged at precinct</span>';if(w.state=='enroute')return'<span class="bl">'+(w.delay>0?'mounting up':'en route '+eta(w))+'</span>';if(w.state=='moving')return'<span class="bl">'+(w.ph==1?'in elevator':'moving')+' &rarr; '+w.tf+'</span>';if(w.state=='hold')return'<span class="am">holding</span>';if(w.state=='patrol')return'<span class="mut">patrolling</span>';if(w.floor==w.pf)return w.chk?'<span class="ok">&#10003; checked in</span>':'<span class="am">at post</span>';return w.floor==1&&w.go>0?'<span class="am">in lobby</span>':'<span class="rd">off post</span>'}
+function eta(w){const tot=Math.abs(w.L.y)+Math.abs(w.L.x),rem=tot*(1-w.p)/6,m=Math.floor(rem/60),s=Math.round(rem%60);return'ETA '+m+':'+('0'+s).slice(-2)}
+function renderBlot(){const h=BL.length?BL.slice(-150).reverse().map(b=>'<div class="be"><i>'+b.t+'</i><span class="chip c-'+b.cls+'">'+({dis:'dispatch',arr:'on site',chk:'check-in',msg:'command',off:'off post'}[b.cls])+'</span><span>'+b.txt+'</span></div>').join(''):'<div class="mut">No entries.</div>';$('blotC').innerHTML=h;$('blotB').innerHTML=h}
+let cmapObj=null,cmode='map',cl={prec:[],off:{}};
+function ll(x,y){const e=x*.8746+y*.4848,n=-x*.4848+y*.8746;return[ESB.lat+n/110574,ESB.lng+e/84380]}
+function fitC(){if(!cmapObj)return;cmapObj.fitBounds(PREC.map(p=>[p.lat,p.lng]).concat([[ESB.lat,ESB.lng]]),{padding:[30,30]})}
+function cm(v){cmode=v;$('cmap').style.display=v=='map'?'block':'none';$('csvg').style.display=v=='map'?'none':'block';$('cmM').className='sm'+(v=='map'?' on':'');$('cmS').className='sm'+(v=='sch'?' on':'');if(v=='map'&&cmapObj){cmapObj.invalidateSize();fitC()}render()}
+function initCMap(){if(typeof L==='undefined'){$('cmap').textContent='Map library could not load (no internet connection?). Use the schematic grid.';cm('sch');return}
+ $('cmap').textContent='';cmapObj=L.map('cmap');
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'}).addTo(cmapObj);fitC();
+ PREC.forEach(p=>{const d=DEPS.includes(p);L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:'<div style="width:'+(d?16:12)+'px;height:'+(d?16:12)+'px;background:'+(d?'#d4af5a':'#475569')+';border:2px solid #fff"></div>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(cmapObj).bindTooltip(p.n+(d?' (deploying '+p.share+')':''),{permanent:d,direction:'top'})});
+ L.circleMarker([ESB.lat,ESB.lng],{radius:10,color:'#fff',fillColor:'#2563eb',fillOpacity:1}).addTo(cmapObj).bindTooltip('Empire State Building',{permanent:true,direction:'right'});
+ DEPS.forEach(p=>L.polyline([ll(p.L.x,p.L.y),ll(p.L.x,0),ll(0,0)],{color:'#d4af5a',dashArray:'6 6',weight:3}).addTo(cmapObj));
+ W.forEach(w=>{cl.off[w.id]=mkPin(w).addTo(cmapObj)})}
+function mkPin(w){return L.marker([ESB.lat,ESB.lng],{icon:L.divIcon({className:'pinmv',html:'<div class="pin" style="background:'+ROLES[w.role]+'"><b>'+AB[w.role]+'</b></div>',iconSize:[26,26],iconAnchor:[13,30]}),opacity:0,keyboard:false,zIndexOffset:500}).bindTooltip(w.name+' ('+w.role+')')}
+function updateCMap(){if(!cmapObj)return;W.forEach(w=>{const m=cl.off[w.id];if(!m)return;if(onSite(w)){m.setOpacity(0);return}let p;if(w.state=='staged'){const i=w.si;p=[w.L.x-20+(i%5)*10,w.L.y-18-Math.floor(i/5)*9]}else p=pos(w);m.setLatLng(ll(p[0],p[1]));m.setOpacity(1)})}
+function renderCity(){
+ const S0=.22,cx=380,cy=400,X=x=>cx+x*S0,Y=y=>cy-y*S0;let g='<rect width="760" height="700" fill="#0d1017"/>';
+ [[-1120,'9th Ave'],[-840,'8th Ave'],[-560,'7th Ave'],[-280,'6th Ave'],[0,'5th Ave'],[130,'Madison'],[330,'Park Ave'],[520,'Lexington']].forEach(a=>{g+='<line x1="'+X(a[0])+'" y1="0" x2="'+X(a[0])+'" y2="700" stroke="#1b2230"/><text x="'+(X(a[0])+3)+'" y="14" fill="#475569" font-size="10">'+a[1]+'</text>'});
+ for(let y=-1400;y<=1700;y+=80)g+='<line x1="0" y1="'+Y(y)+'" x2="760" y2="'+Y(y)+'" stroke="#141a26"/>';
+ g+='<line x1="0" y1="'+Y(0)+'" x2="760" y2="'+Y(0)+'" stroke="#334155"/><text x="6" y="'+(Y(0)-4)+'" fill="#64748b" font-size="10">34th St</text>';
+ DEPS.forEach(p=>{g+='<line x1="'+X(p.L.x)+'" y1="'+Y(p.L.y)+'" x2="'+X(p.L.x)+'" y2="'+Y(0)+'" stroke="#d4af5a" stroke-dasharray="4 4"/><line x1="'+X(p.L.x)+'" y1="'+Y(0)+'" x2="'+X(0)+'" y2="'+Y(0)+'" stroke="#d4af5a" stroke-dasharray="4 4"/>'});
+ PREC.forEach(p=>{const d=DEPS.includes(p);g+='<rect x="'+(X(p.L.x)-7)+'" y="'+(Y(p.L.y)-7)+'" width="14" height="14" fill="'+(d?'#d4af5a':'#334155')+'" stroke="'+(d?'#fff':'#64748b')+'"/><text x="'+(X(p.L.x)+11)+'" y="'+(Y(p.L.y)+4)+'" fill="'+(d?'#d4af5a':'#94a3b8')+'" font-size="'+(d?13:11)+'" font-weight="'+(d?700:400)+'">'+p.n+(d?' (deploying '+p.share+')':'')+'</text>'});
+ g+='<circle cx="'+X(0)+'" cy="'+Y(0)+'" r="9" fill="#2563eb" stroke="#fff" stroke-width="2"/><text x="'+(X(0)+13)+'" y="'+(Y(0)+4)+'" fill="#fff" font-size="13" font-weight="700">Empire State Building</text>';
+ const on=W.filter(onSite).length;if(on)g+='<text x="'+(X(0)+13)+'" y="'+(Y(0)+20)+'" fill="#34d399" font-size="12">'+on+' officers on site</text>';
+ W.forEach(w=>{if(onSite(w))return;let p;if(w.state=='staged'){const i=w.si;p=[w.L.x-20+(i%5)*10,w.L.y-18-Math.floor(i/5)*9]}else p=pos(w);g+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4.5" fill="'+ROLES[w.role]+'" stroke="#09090a"><title>'+w.name+'</title></circle>'});
+ g+='<g transform="translate(715,60)"><line x1="0" y1="0" x2="'+(-.4848*26)+'" y2="'+(-.8746*26)+'" stroke="#fff" stroke-width="2"/><text x="'+(-.4848*26-5)+'" y="'+(-.8746*26-6)+'" fill="#fff" font-size="12" font-weight="700">N</text></g>';
+ $('csvg').innerHTML=g;
+ $('ptab').innerHTML='<table style="width:100%;border-collapse:collapse"><tr class="mut"><td>Precinct</td><td>Address</td><td style="text-align:right">Distance</td></tr>'+PREC.slice().sort((a,b)=>a.L.d-b.L.d).map(p=>'<tr style="border-top:1px solid #2a2a2f;'+(DEPS.includes(p)?'color:#d4af5a;font-weight:600':'')+'"><td>'+p.n+(DEPS.includes(p)?' &#9733; deploys '+p.share:'')+'</td><td>'+p.addr+'</td><td style="text-align:right">'+(p.L.d/1000).toFixed(2)+' km</td></tr>').join('')+'</table>';
+ $('croster').innerHTML=W.map(w=>'<div class="w" onclick="selW('+w.id+')"><span class="dot" style="background:'+ROLES[w.role]+'"></span><div><b>'+w.name+'</b> <span class="mut">'+w.role+'</span><small>Post '+w.post+' &middot; floor '+w.pf+'</small></div><div class="st">'+stText(w)+'</div></div>').join('');
+ const en=W.filter(w=>w.state=='enroute').length;$('dstat').textContent=!deployed?'Officers staged at '+DEPS.map(p=>p.n.split(' Precinct')[0]).join(', ')+'.':(en?en+' en route':'All officers on site');updateCMap();$('dep').disabled=deployed;$('dep').style.opacity=deployed?.5:1}
+function renderExp(){const O=S(),s=new Set([1]);O.forEach(w=>s.add(w.floor));s.add(vf);const fl=[...s].sort((a,b)=>a-b),n=fl.length,H=n*108+150,K=1.15,CX=360;
+ const Q=(cx,cy,x,y)=>[cx+(x-y)*K,cy+(x+y)*K*.5];$('esvg').setAttribute('viewBox','0 0 720 '+H);
+ let g='<defs><marker id="ar3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#fff"/></marker></defs><line x1="'+CX+'" y1="40" x2="'+CX+'" y2="'+(H-30)+'" stroke="#334155" stroke-dasharray="4 5"/>';
+ const cyOf=f=>H-230-fl.indexOf(f)*108;
+ fl.forEach(f=>{const cy=cyOf(f),a=Q(CX,cy,0,0),b=Q(CX,cy,100,0),c=Q(CX,cy,100,100),d=Q(CX,cy,0,100),occ=O.filter(w=>w.floor==f),pin=(f==vf),tgt=O.some(w=>w.state=='moving'&&w.tf==f);
+  g+='<g style="cursor:pointer" onclick="pinFloor('+f+')"><polygon points="'+[a,b,c,d].map(p=>p.join(',')).join(' ')+'" fill="'+(occ.length?'#16233b':'#111b2e')+'" fill-opacity=".92" stroke="'+(tgt?'#34d399':pin?'#d4af5a':'#475569')+'" stroke-width="'+(tgt||pin?2.5:1.3)+'"/>';
+  const q=[Q(CX,cy,40,40),Q(CX,cy,60,40),Q(CX,cy,60,60),Q(CX,cy,40,60)];
+  g+='<polygon points="'+q.map(p=>p.join(',')).join(' ')+'" fill="#1e293b" stroke="#64748b"/><text x="'+Q(CX,cy,50,50)[0]+'" y="'+(Q(CX,cy,50,50)[1]+3)+'" fill="#94a3b8" font-size="11" text-anchor="middle">elevators</text>';
+  if(f==1){const m=Q(CX,cy,50,82);g+='<circle cx="'+m[0]+'" cy="'+m[1]+'" r="14" fill="none" stroke="#34d399" stroke-dasharray="3 3"/><text x="'+m[0]+'" y="'+(m[1]+24)+'" fill="#34d399" font-size="9" text-anchor="middle">meet point</text>'}
+  g+='<text x="40" y="'+(cy+62)+'" fill="#fff" font-size="20" font-weight="700">'+fname(f)+'</text><text x="40" y="'+(cy+78)+'" fill="#9ca3af" font-size="15">'+occ.length+' officer'+(occ.length==1?'':'s')+'</text></g>';
+  occ.forEach(w=>{if(sel===w.id&&w.trail.length>1)g+='<polyline fill="none" stroke="'+ROLES[w.role]+'" stroke-width="2.5" stroke-opacity=".8" points="'+w.trail.map(q=>Q(CX,cy,q[0],q[1]).join(',')).join(' ')+'"/>';const p=Q(CX,cy,w.x,w.y),r=w.hd*Math.PI/180,e=Q(CX,cy,w.x+Math.sin(r)*9,w.y-Math.cos(r)*9),rr=4+(1-w.conf)*16,col=ROLES[w.role],on=sel===w.id;
+   g+='<g onclick="event.stopPropagation();selW('+w.id+')" style="cursor:pointer"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+rr.toFixed(1)+'" fill="'+col+'" fill-opacity=".15" stroke="'+col+'" stroke-opacity=".5" stroke-dasharray="2 2"/><line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="#fff" stroke-width="1.6" marker-end="url(#ar3)"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(on?6.5:4.5)+'" fill="'+col+'" stroke="'+(w.chk?'#34d399':on?'#fff':'#09090a')+'" stroke-width="'+(w.chk||on?2:1)+'"/><text x="'+(p[0]+7)+'" y="'+(p[1]-6)+'" fill="#e5e7eb" font-size="13">'+w.name+(w.chk?' \u2713':'')+'</text></g>'})});
+ g+='<g transform="translate(640,70)"><line x1="0" y1="0" x2="'+(K*22)+'" y2="'+(-K*11)+'" stroke="#fff" marker-end="url(#ar3)"/><text x="'+(K*22+4)+'" y="'+(-K*11)+'" fill="#fff" font-size="12" font-weight="700">N</text><text x="0" y="22" fill="#9ca3af" font-size="9">plate orientation</text></g>';
+ $('esvg').innerHTML=g;
+ let r='<rect x="22" y="4" width="8" height="552" rx="3" fill="#1e293b"/>';[1,20,40,60,80,102].forEach(f=>{const y=556-f/102*552;r+='<text x="34" y="'+(y+3)+'" fill="#64748b" font-size="8">'+f+'</text>'});
+ O.forEach(w=>{const y=556-w.floor/102*552;r+='<circle cx="26" cy="'+y+'" r="3.5" fill="'+ROLES[w.role]+'"/>'});[vf].forEach(p=>{const y=556-p/102*552;r+='<line x1="10" y1="'+y+'" x2="42" y2="'+y+'" stroke="#d4af5a" stroke-width="2"/>'});$('rail').innerHTML=r}
+function renderBld(){
+ if(sel!==null&&onSite(W[sel]))vf=W[sel].floor;
+ const O=S(),cx=150;let b='<defs><marker id="ar" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#fff"/></marker></defs>';
+ b+='<rect x="0" y="'+GY+'" width="300" height="20" fill="#111827"/>';
+ TIERS.slice(0,9).forEach(t=>{const y1=yOf(Math.min(t[1],86))-FT*SC/2,y0=GY-(t[0]==1?0:(t[0]-1)*FT*SC);b+='<rect x="'+(cx-t[2]/2)+'" y="'+y1.toFixed(1)+'" width="'+t[2]+'" height="'+(y0-y1).toFixed(1)+'" fill="#1e293b" stroke="#475569"/>';
+  for(let i=1;i<6;i++)b+='<line x1="'+(cx-t[2]/2+i*t[2]/6)+'" y1="'+y1.toFixed(1)+'" x2="'+(cx-t[2]/2+i*t[2]/6)+'" y2="'+y0.toFixed(1)+'" stroke="#2a3a55"/>'});
+ const ym=yOf(86)-FT*SC/2,y102=yOf(102);
+ b+='<polygon points="'+(cx-11)+','+ym+' '+(cx+11)+','+ym+' '+(cx+6)+','+y102+' '+(cx-6)+','+y102+'" fill="#27364f" stroke="#475569"/><line x1="'+cx+'" y1="'+y102+'" x2="'+cx+'" y2="'+(GY-1454*SC)+'" stroke="#94a3b8" stroke-width="2"/>';
+ b+='<rect x="'+(cx-8)+'" y="'+(y102-3)+'" width="16" height="6" rx="2" fill="#334155" stroke="#64748b"/>';
+ [[1,'Lobby'],[5,'5'],[21,'21'],[25,'25'],[30,'30'],[72,'72'],[81,'81'],[85,'85'],[86,'86 observatory'],[102,'102 observatory']].forEach(l=>{const y=yOf(l[0]);b+='<line x1="'+(cx+(tier(l[0])[2]/2))+'" y1="'+y+'" x2="262" y2="'+y+'" stroke="#334155" stroke-dasharray="2 3"/><text x="266" y="'+(y+3)+'" fill="#64748b" font-size="9">'+l[1]+'</text>'});
+ const vy=yOf(vf),tv=tier(vf);b+='<rect x="'+(cx-tv[2]/2-4)+'" y="'+(vy-4)+'" width="'+(tv[2]+8)+'" height="8" fill="#d4af5a" fill-opacity=".25" stroke="#d4af5a"/>';
+ O.forEach(w=>{const t=tier(w.floor),p=cx-t[2]/2+6+(w.x/100)*(t[2]-12),y=yOf(w.floor),on=sel===w.id,col=ROLES[w.role],r=w.hd*Math.PI/180;
+  b+='<g onclick="event.stopPropagation();selW('+w.id+')" style="cursor:pointer"><line x1="'+p+'" y1="'+y+'" x2="'+(p+Math.sin(r)*8)+'" y2="'+y+'" stroke="#fff" stroke-width="1.2" marker-end="url(#ar)" opacity=".8"/><circle cx="'+p+'" cy="'+y+'" r="'+(on?6:4)+'" fill="'+col+'" stroke="'+(w.chk?'#34d399':on?'#fff':'#09090a')+'" stroke-width="'+(w.chk||on?2:1)+'"/></g>'});
+ $('bld').innerHTML=b;
+ const t=tier(vf),W0=540*t[3]+30,H0=300*t[3]+24,X0=300-W0/2,Y0=170-H0/2;
+ const P=(x,y)=>[X0+x/100*W0,Y0+y/100*H0];
+ let g='<defs><marker id="ar2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#fff"/></marker></defs>';
+ g+='<rect x="'+X0+'" y="'+Y0+'" width="'+W0+'" height="'+H0+'" rx="4" fill="#16233b" stroke="#64748b" stroke-width="2"/>';
+ const ix=X0+W0*.1,iy=Y0+H0*.14,iw=W0*.8,ih=H0*.72;
+ g+='<rect x="'+ix+'" y="'+iy+'" width="'+iw+'" height="'+ih+'" fill="#0f172a" stroke="#334155"/>';
+ for(let i=1;i<10;i++){const x=X0+W0*i/10;g+='<line x1="'+x+'" y1="'+Y0+'" x2="'+x+'" y2="'+iy+'" stroke="#2a3a55"/><line x1="'+x+'" y1="'+(iy+ih)+'" x2="'+x+'" y2="'+(Y0+H0)+'" stroke="#2a3a55"/>'}
+ const c0=P(36,33),c1=P(64,67);g+='<rect x="'+c0[0]+'" y="'+c0[1]+'" width="'+(c1[0]-c0[0])+'" height="'+(c1[1]-c0[1])+'" fill="#1e293b" stroke="#94a3b8"/><text x="'+((c0[0]+c1[0])/2)+'" y="'+((c0[1]+c1[1])/2+3)+'" fill="#94a3b8" font-size="11" text-anchor="middle">elevator core</text>';
+ [[8,12],[92,12],[8,88],[92,88]].forEach(s=>{const q=P(s[0],s[1]);g+='<rect x="'+(q[0]-9)+'" y="'+(q[1]-9)+'" width="18" height="18" fill="#1e293b" stroke="#64748b"/><text x="'+q[0]+'" y="'+(q[1]+3)+'" fill="#94a3b8" font-size="8" text-anchor="middle">stair</text>'});
+ if(vf==1){const m=P(50,82);g+='<circle cx="'+m[0]+'" cy="'+m[1]+'" r="18" fill="none" stroke="#34d399" stroke-dasharray="3 3"/><text x="'+m[0]+'" y="'+(m[1]+32)+'" fill="#34d399" font-size="10" text-anchor="middle">meet point</text>'}
+ if(vf==86)g+='<text x="'+(X0+8)+'" y="'+(Y0-6)+'" fill="#9ca3af" font-size="10">open-air terrace ring around enclosed gallery</text>';
+ g+='<text x="'+(X0+W0+6)+'" y="'+(Y0+12)+'" fill="#fff" font-size="12" font-weight="700">N</text><line x1="'+(X0+W0+10)+'" y1="'+(Y0+40)+'" x2="'+(X0+W0+10)+'" y2="'+(Y0+18)+'" stroke="#fff" marker-end="url(#ar2)"/>';
+ const here=O.filter(w=>w.floor==vf);
+ const gm=geo(vf);
+ if(sel!==null&&onSite(W[sel])&&W[sel].floor==vf){const s0=W[sel],sp=P(s0.x,s0.y);g+='<circle cx="'+sp[0]+'" cy="'+sp[1]+'" r="'+(rad*W0/gm.wm).toFixed(1)+'" fill="#34d399" fill-opacity=".06" stroke="#34d399" stroke-opacity=".6"/><text x="'+sp[0]+'" y="'+(sp[1]-rad*W0/gm.wm-4)+'" fill="#34d399" font-size="10" text-anchor="middle">'+rad+' m radius</text>'}
+ POSTS.forEach(p=>{const pr=here.filter(w=>w.post==p.id&&w.floor==w.pf&&w.state=='arrived');if(pr.length>=2){const c=pr.reduce((s,w)=>[s[0]+w.x/pr.length,s[1]+w.y/pr.length],[0,0]),cp=P(c[0],c[1]),rr=Math.max(...pr.map(w=>{const q=P(w.x,w.y);return Math.hypot(q[0]-cp[0],q[1]-cp[1])}))+22;g+='<circle cx="'+cp[0]+'" cy="'+cp[1]+'" r="'+rr.toFixed(1)+'" fill="#d4af5a" fill-opacity=".05" stroke="#d4af5a" stroke-opacity=".5" stroke-dasharray="5 4"/><text x="'+cp[0]+'" y="'+(cp[1]-rr-4)+'" fill="#d4af5a" font-size="10" text-anchor="middle">'+p.name.split(':')[0]+' team</text>'}});
+ if($('pl').checked){here.forEach((a,i)=>here.forEach((b2,j)=>{if(j<=i)return;if((a.state=='moving'&&a.ph==1)||(b2.state=='moving'&&b2.ph==1))return;const d=dSame(a,b2);const tm2=a.post==b2.post&&a.floor==a.pf&&b2.floor==b2.pf&&a.state=='arrived'&&b2.state=='arrived';if(tm2||(sel!==null?(a.id==sel||b2.id==sel):d<=rad)){const A=P(a.x,a.y),B=P(b2.x,b2.y),nr=d<=rad;g+='<line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+B[1]+'" stroke="'+(nr?'#34d399':tm2?'#d4af5a':'#64748b')+'" stroke-dasharray="4 4" opacity=".85"/><text x="'+((A[0]+B[0])/2)+'" y="'+((A[1]+B[1])/2-4)+'" fill="'+(nr?'#34d399':tm2?'#d4af5a':'#94a3b8')+'" font-size="10" text-anchor="middle">'+Math.round(d)+' m</text>'}}))}
+ here.forEach(w=>{if(w.trail.length>1){const on=sel===w.id;g+='<polyline fill="none" stroke="'+ROLES[w.role]+'" stroke-width="'+(on?3:1.5)+'" stroke-opacity="'+(on?.85:.3)+'" stroke-linecap="round" points="'+w.trail.map(q=>P(q[0],q[1]).join(',')).join(' ')+'"/>'}});
+ here.forEach(w=>{const p=P(w.x,w.y),r=w.hd*Math.PI/180,e=P(w.x+Math.sin(r)*7,w.y-Math.cos(r)*10),on=sel===w.id,col=ROLES[w.role],rr=6+(1-w.conf)*(on?34:26);
+  g+='<g onclick="selW('+w.id+')" style="cursor:pointer"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+rr.toFixed(1)+'" fill="'+col+'" fill-opacity=".12" stroke="'+col+'" stroke-opacity=".6" stroke-dasharray="3 3"/><line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="#fff" stroke-width="2" marker-end="url(#ar2)"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(on?8:6)+'" fill="'+col+'" stroke="'+(w.chk?'#34d399':on?'#fff':'#09090a')+'" stroke-width="'+(w.chk||on?2.5:1)+'"/><text x="'+(p[0]+10)+'" y="'+(p[1]-8)+'" fill="#e5e7eb" font-size="11" font-weight="'+(on?700:400)+'">'+w.name+(w.chk?' \u2713':'')+'</text></g>'});
+ if(!here.length)g+='<text x="300" y="175" fill="#64748b" font-size="13" text-anchor="middle">No officers on this floor</text>';
+ $('plan').innerHTML=g;$('fh').textContent=fname(vf)+' \u00b7 '+here.length+' officer'+(here.length==1?'':'s')+(sel!==null?' \u00b7 tracking '+W[sel].name:'');
+ const s=sel!==null&&onSite(W[sel])?W[sel]:null;
+ $('card').innerHTML=s?'<div><span>Officer</span><b>'+s.name+'</b> '+s.role+'</div><div><span>Post / floor</span>Post '+s.post+' &middot; floor '+s.pf+'</div><div><span>Heading</span>'+card8(s.hd)+' '+Math.round(s.hd)+'&deg;</div><div><span>Accuracy</span>&plusmn;'+Math.round(acc(s))+' m</div><div><span>Check-in</span>'+(s.chk?'<span class="ok">&#10003; checked in</span>':(s.atp?'<button class="pri sm pulse" onclick="checkIn('+s.id+')">Check in</button>':'<span class="mut">not at post</span>'))+'</div>':'<div style="grid-column:1/6;color:#9ca3af">Click an officer (on the building or this plan) to track them. Click anywhere on the building to open that floor.</div>';
+ $('nb').innerHTML=s?O.filter(o=>o!==s).map(o=>[o,dist3(s,o)]).sort((a,b)=>a[1]-b[1]).map(r=>{const o=r[0],d=r[1],same=o.floor==s.floor;return'<div class="w" onclick="selW('+o.id+')"><span class="dot" style="background:'+ROLES[o.role]+'"></span><div><b>'+o.name+'</b> <small>'+(same?'same floor, '+bear(s,o)+' of '+s.name:fname(o.floor)+', '+Math.abs(o.floor-s.floor)+' floors '+(o.floor>s.floor?'above':'below'))+'</small></div><div class="st '+(same&&d<=rad?'ok':'mut')+'">'+Math.round(d)+' m'+(same?' &plusmn;'+Math.round(Math.hypot(acc(s),acc(o))):' vertical')+'</div></div>'}).join(''):'<div class="mut" style="font-size:13px">Select an officer to see distances to everyone else.</div>';
+ $('ta').innerHTML=ACT.length?ACT.slice(-10).reverse().map(a=>'<div class="be"><i>'+a.t+'</i><span>Floor '+a.f+': '+a.txt+'</span></div>').join(''):'<div class="mut">Teams at post will show briefings and moves here.</div>';
+ $('k7').textContent=O.filter(w=>!O.some(o=>o!==w&&o.floor==w.floor&&dSame(w,o)<=rad)).length;
+ $('wl').innerHTML=W.map(w=>'<div class="w'+(sel===w.id?' sel':'')+'" onclick="selW('+w.id+')"><span class="dot" style="background:'+ROLES[w.role]+'"></span><div><b>'+w.name+'</b> <span class="mut">'+w.role+'</span><small>Post '+w.post+' (floor '+w.pf+')'+(onSite(w)?' &middot; now '+fname(w.floor)+' &middot; '+card8(w.hd)+' '+Math.round(w.hd)+'&deg; &middot; &plusmn;'+Math.round(acc(w))+' m'+(nearest(w)?'<br>nearest: '+nearest(w)[0].name+' '+Math.round(nearest(w)[1])+' m':''):'')+'</small></div><div class="st">'+stText(w)+'</div></div>').join('');
+ $('posts').innerHTML=POSTS.map(p=>{const os=W.filter(w=>w.post==p.id),c=os.filter(w=>w.chk).length;return'<div class="po"><div style="display:flex;justify-content:space-between;gap:8px"><b style="color:#fff">'+p.name+'</b><span class="'+(c==os.length?'ok':'am')+'">'+c+'/'+os.length+' checked in</span></div><div class="mut" style="font-size:13px">'+p.where+'</div><details><summary class="mut">Post orders</summary><ol>'+p.orders.map(o=>'<li>'+o+'</li>').join('')+'</ol></details>'+os.map(w=>'<div class="w" onclick="selW('+w.id+')"><span class="dot" style="background:'+ROLES[w.role]+'"></span><div><b>'+w.name+'</b> <span class="mut">'+w.role+'</span><small>Assigned floor '+w.pf+'</small></div><div class="st">'+(w.atp&&!w.chk?'<button class="pri sm pulse" onclick="event.stopPropagation();checkIn('+w.id+')">Check in</button>':stText(w))+'</div></div>').join('')+'</div>'}).join('');
+ const cur=$('to').value;let o='<option value="all">To: All officers on site ('+O.length+')</option>';[...new Set(O.map(w=>w.floor))].sort((a,b)=>a-b).forEach(f=>{o+='<option value="f'+f+'">To: everyone on '+fname(f)+'</option>'});POSTS.forEach(p=>{o+='<option value="q'+p.id+'">To: '+p.name+'</option>'});if(sel!==null&&onSite(W[sel]))o+='<option value="p'+sel+'">To: everyone within '+rad+' m of '+W[sel].name+'</option>';O.forEach(w=>{o+='<option value="w'+w.id+'">To: '+w.name+' ('+w.role+')</option>'});
+ if($('to').dataset.sig!=o){$('to').innerHTML=o;$('to').dataset.sig=o;if(cur)$('to').value=cur}
+ if(!$('mf').dataset.ok){$('mf').innerHTML=floorsList().map(f=>'<option value="'+f+'"'+(f==30?' selected':'')+'>'+fname(f)+'</option>').join('');$('mf').dataset.ok=1}
+ const tot=MSG.reduce((a,m)=>a+m.r.length,0),ak=MSG.reduce((a,m)=>a+m.r.filter(x=>x.ack).length,0);
+ $('k1').textContent=O.length;$('k2').textContent=new Set(O.map(w=>w.floor)).size;$('k8').textContent=W.filter(w=>w.chk).length+'/'+W.length;$('k3').textContent=O.filter(w=>w.floor==1).length;$('k4').textContent=MSG.length;$('k5').textContent=tot?Math.round(ak/tot*100)+'%':'-';$('k6').textContent=O.filter(w=>w.state=='moving').length;
+ $('log').innerHTML=MSG.slice().reverse().map(m=>{const ak=m.r.filter(x=>x.ack).length,ar=m.r.filter(x=>W[x.id].state=='arrived'&&W[x.id].lastMsg==m.id).length;return'<div class="m"><i>'+m.t+'</i> <b>'+m.toLabel+'</b>: '+m.text+'<br><span class="mut">Delivered '+m.r.length+'/'+m.r.length+' &middot; acknowledged '+ak+'/'+m.r.length+(['lobby','floor','stairs','post'].includes(m.kind)?' &middot; arrived '+ar+'/'+m.r.length:'')+'</span></div>'}).join('')||'<div class="mut">No messages yet.</div>'}
+function render(){renderBlot();if(mode=='city')renderCity();else{renderBld();renderExp()}updateEMap()}
+function recips(v){if(v[0]=='p'){const s=W[+v.slice(1)];return S().filter(o=>o.floor==s.floor&&dSame(s,o)<=rad).map(o=>o.id)}if(v=='all')return S().map(w=>w.id);if(v[0]=='f')return S().filter(w=>w.floor==+v.slice(1)).map(w=>w.id);if(v[0]=='q')return S().filter(w=>w.post==+v.slice(1)).map(w=>w.id);return[+v.slice(1)]}
+function label(v){if(v[0]=='p')return'Within '+rad+' m of '+W[+v.slice(1)].name;if(v=='all')return'All officers';if(v[0]=='f')return fname(+v.slice(1))+' team';if(v[0]=='q')return POSTS[+v.slice(1)-1].name;return W[+v.slice(1)].name}
+function quick(k){const v=$('to').value;
+ if(k=='lobby')sendMsg('all','lobby','Everyone meet in the lobby at the meet point.',1);
+ else if(k=='post')sendMsg('all','post','Return to your posted floor.');
+ else if(k=='stairs')sendMsg(v,'stairs','Evacuate: proceed to the lobby now.',1);
+ else if(k=='floor'){const f=+$('mf').value;sendMsg(v,'floor','Move to '+fname(f)+'.',f)}
+ else if(k=='hold')sendMsg(v,'hold','Hold position and await instructions.');
+ else if(k=='patrol')sendMsg(v,'patrol','Resume patrol.');
+ else{const t=$('ct').value.trim();if(!t)return;sendMsg(v,'custom',t.replace(/</g,'&lt;'));$('ct').value=''}}
+function sendMsg(v,kind,text,tf){const ids=recips(v);if(!ids.length){alert('No officers on site in that selection.');return}
+ const m={id:++mid,t:now(),toLabel:label(v),kind,text,r:ids.map(i=>({id:i,ack:false}))};MSG.push(m);bl('Command to '+m.toLabel+': '+text,'msg');
+ ids.forEach((i,n)=>{const w=W[i];w.lastMsg=m.id;setTimeout(()=>{m.r[n].ack=true;if(['lobby','floor','stairs','post'].includes(kind)){const t2=kind=='post'?w.pf:tf;w.go=0;if(w.floor==t2&&w.state=='arrived'){}else{w.state='moving';w.tf=t2;w.ph=0;w.gx=null;w.ax=null;w.lg=(t2==1&&kind!='post');w.chk=false;w.atp=false;if(t2!=w.pf)bl(w.name+' directed off post to floor '+t2+'.','off',w.id)}}else if(kind=='hold')w.state='hold';else if(kind=='patrol')w.state='patrol';render()},900+Math.random()*2600/Math.max(1,spd))});render()}
+let em={},repWas=false,cur=[40.7484,-73.9857],emap=null,base={},mk2=null,mly=null;
+function initMap(){if(typeof L==='undefined'){$('emap').textContent='Map library could not load (no internet connection?).';return}
+ $('emap').textContent='';emap=L.map('emap').setView(cur,17);
+ base.street=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'});
+ base.sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'});
+ base.street.addTo(emap);L.circleMarker(cur,{radius:9,color:'#fff',fillColor:'#2563eb',fillOpacity:1}).addTo(emap).bindTooltip('Empire State Building');
+ PREC.forEach(p=>{const d=DEPS.includes(p);L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:'<div style="width:'+(d?16:12)+'px;height:'+(d?16:12)+'px;background:'+(d?'#d4af5a':'#475569')+';border:2px solid #fff"></div>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(emap).bindTooltip(p.n+(d?' (deploying '+p.share+')':''),{permanent:d,direction:'top'})});
+ DEPS.forEach(p=>L.polyline([ll(p.L.x,p.L.y),ll(p.L.x,0),ll(0,0)],{color:'#d4af5a',dashArray:'6 6',weight:3}).addTo(emap));
+ W.forEach(w=>{em[w.id]=mkPin(w).addTo(emap)});
+ mk2=L.marker(cur).addTo(emap);emap.on('click',e=>{cur=[e.latlng.lat,e.latlng.lng];mk2.setLatLng(e.latlng);if($('mt').value.trim())loadMly(cur[0],cur[1])})}
+function startReplay(){if(!emap){alert('The street map needs an internet connection.');return}emap.invalidateSize();const mx=Math.max(...W.map(w=>dly(w.id)));rep={on:true,t:0,end:mx+Math.round(1/W[0].sp)+8};emap.fitBounds(PREC.map(p=>[p.lat,p.lng]).concat([[ESB.lat,ESB.lng]]),{padding:[30,30]});render()}
+function updateEMap(){if(!emap)return;W.forEach(w=>{const m=em[w.id];if(!m)return;let pt=null;if(rep.on){const dl=dly(w.id);pt=posP(w,Math.min(1,Math.max(0,(rep.t-dl)*w.sp)))}else if(w.state=='enroute')pt=pos(w);else if(w.state=='staged'&&deployed)pt=pos(w);
+  if(pt){const q=ll(pt[0],pt[1]);m.setLatLng(q);m.setOpacity(1)}else m.setOpacity(0)});if(repWas&&!rep.on){recenter();$('rpst').textContent='Replay finished. All officers arrived.'}if(rep.on){const dn=W.filter(w=>(rep.t-dly(w.id))*w.sp>=1).length;$('rpst').textContent='Replay: '+dn+' of '+W.length+' officers have arrived at the building'}repWas=rep.on}
+function setBase(v){if(!emap)return;Object.values(base).forEach(l=>emap.removeLayer(l));base[v].addTo(emap)}
+function recenter(){cur=[40.7484,-73.9857];if(emap){emap.setView(cur,17);mk2.setLatLng(cur)}}
+function openMly(){window.open('https://www.mapillary.com/app/?lat='+cur[0].toFixed(6)+'&lng='+cur[1].toFixed(6)+'&z=17&focus=map','_blank')}
+function needMly(){return new Promise((res,rej)=>{if(window.mapillary)return res();const l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/mapillary-js@4.1.2/dist/mapillary.css';document.head.appendChild(l);const s=document.createElement('script');s.src='https://unpkg.com/mapillary-js@4.1.2/dist/mapillary.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function loadMly(lat,lng){const tok=$('mt').value.trim();if(!tok){alert('Paste a Mapillary access token first, or use Open in Mapillary.');return}
+ try{const d=.0008,r=await fetch('https://graph.mapillary.com/images?access_token='+encodeURIComponent(tok)+'&fields=id&limit=1&bbox='+[lng-d,lat-d,lng+d,lat+d].join(','));const j=await r.json();
+  if(!j.data||!j.data.length){$('mly').innerHTML='<div id="mlymsg" style="padding:14px;color:#fbbf24;font-size:13px">No Mapillary photos within about 90 m of this spot. Try another point.</div>';mly=null;return}
+  await needMly();if(mly){mly.moveTo(j.data[0].id)}else{$('mly').innerHTML='';mly=new mapillary.Viewer({accessToken:tok,container:'mly',imageId:j.data[0].id})}}
+ catch(e){$('mly').innerHTML='<div id="mlymsg" style="padding:14px;color:#f87171;font-size:13px">Could not load Mapillary photos. Check the access token and internet connection.</div>';mly=null}}
+resetDemo();start();initMap();initCMap();
+</script></body></html>
