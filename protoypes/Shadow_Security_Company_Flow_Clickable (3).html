@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHDW On Demand - Security Company Flow (Clickable Model)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Barlow+Condensed:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090a;--card:#131316;--card2:#18181c;--line:#2a2a2f;--gold:#d4af5a;--gold2:#b8923f;--txt:#f1ece0;--mut:#9b968b;--green:#5bbf7a;--orange:#e8913a;--red:#d9483b;--purple:#9b6bff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:'Barlow Condensed',Arial Narrow,sans-serif;font-size:15px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+.demo{background:#1b1405;border-bottom:1px solid var(--gold2);padding:8px 16px;font-size:13px;position:sticky;top:0;z-index:40;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold);letter-spacing:.3em}
+.pill{border:1px solid var(--gold2);color:var(--gold);padding:2px 8px;margin-left:10px}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 16px 120px}
+.banner{border:1px solid #4a3d1c;background:#1a1608;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.agency{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--purple);padding:14px 16px;display:flex;gap:14px;align-items:center;margin-bottom:12px;position:relative}
+.crest{width:50px;height:50px;border:1px solid var(--purple);border-radius:8px;background:#1d1830;display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:24px}
+.btn{background:var(--gold);color:#111;border:0;padding:11px 20px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:500;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}.btn.gold-o{background:transparent;color:var(--gold);border:1px solid var(--gold2)}
+.btn.red{background:transparent;color:var(--red);border:1px solid var(--red)}.btn.sm{padding:7px 12px;font-size:11px}.btn:disabled{opacity:.4;cursor:not-allowed}
+.eyebrow{color:var(--gold)}h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:36px;margin:2px 0 12px}
+h3{font-family:'Cormorant Garamond',serif;font-size:22px;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);padding:18px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mut{color:var(--mut)}.ok{color:var(--green)}.warn{color:var(--orange)}.bad{color:var(--red)}
+.page{display:none}.page.on{display:block}
+.tile{background:var(--card);border:1px solid var(--line);padding:14px 16px}.tile .n{font-family:'Barlow Condensed';font-size:34px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.tag{border:1px solid var(--line);padding:2px 8px;font-size:12px;margin-right:6px;display:inline-block}
+.st{padding:3px 10px;border-radius:12px;border:1px solid;font-size:13px;display:inline-block}
+.st.g{color:var(--green);border-color:var(--green)}.st.o{color:var(--orange);border-color:var(--orange)}.st.r{color:var(--red);border-color:var(--red)}.st.m{color:var(--mut);border-color:var(--line)}
+.risk{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:20px;border:1px solid;font-weight:600}.risk i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.risk.low{color:var(--green)}.risk.med{color:var(--orange)}.risk.high{color:var(--red)}
+.job{background:var(--card2);border:1px solid var(--line);padding:16px;margin-bottom:12px}
+.job.acc{border-color:var(--green)}.job.dec{opacity:.55}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}.kv div span{display:block;color:var(--mut);font-size:12px}
+.aibox{border:1px solid var(--gold2);background:#17130a;padding:10px 12px;margin:10px 0}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;font-size:14px;vertical-align:top}th{color:var(--gold);font-weight:500;position:sticky;top:0;background:var(--card)}
+.scroll{max-height:360px;overflow:auto;border:1px solid var(--line)}
+.tabs{display:flex;gap:8px;margin:12px 0}.tab{border:1px solid var(--line);padding:9px 18px;cursor:pointer;background:var(--card2)}.tab.on{background:var(--gold);color:#111;border-color:var(--gold)}
+input[type=text],input[type=date],select.f,textarea{width:100%;background:#0e0e10;border:1px solid var(--line);color:var(--txt);padding:11px;font-family:inherit;font-size:15px}
+label.l{display:block;margin:10px 0 5px;color:var(--gold)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0c0c0e;border-top:1px solid var(--line);display:flex;gap:2px;overflow-x:auto;padding:6px 8px;z-index:30}
+.nav div{min-width:78px;text-align:center;padding:6px 6px 4px;color:var(--mut);cursor:pointer;border-top:2px solid transparent;font-size:11px;text-transform:uppercase;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.nav div.on{color:var(--gold);border-top-color:var(--gold)}.nav div b{display:block;font-size:17px;font-weight:400}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}.modal.on{display:flex}
+.mbox{background:var(--card);border:1px solid var(--gold2);max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:22px}
+.drawer{position:fixed;top:0;right:-440px;width:420px;max-width:100%;height:100%;background:#101013;border-left:1px solid var(--gold2);z-index:70;transition:right .25s;display:flex;flex-direction:column}
+.drawer.on{right:0}.dh{padding:14px 16px;border-bottom:1px solid var(--line)}.dm{flex:1;overflow:auto;padding:14px}.df{padding:12px;border-top:1px solid var(--line)}
+.msg{padding:9px 12px;margin:8px 0;max-width:88%;line-height:1.3}.msg.them{background:#202026}.msg.me{background:#1d180a;border:1px solid var(--gold2);margin-left:auto}.msg.sys{background:none;color:var(--mut);text-align:center;max-width:100%;font-size:13px}
+.toast{position:fixed;top:56px;right:16px;background:#1d180a;border:1px solid var(--gold);padding:12px 16px;max-width:340px;display:none;z-index:90}
+.devnote{border:1px dashed #5a4a20;background:#0f0d07;color:#bdb08a;padding:8px 10px;margin-top:10px;font-size:13px}.devnote b{color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.guard{display:flex;justify-content:space-between;gap:10px;padding:8px 6px;border-bottom:1px solid var(--line);align-items:center}.guard.dis{opacity:.45}
+.chip{display:inline-block;background:#1d180a;border:1px solid var(--gold2);color:var(--gold);padding:3px 10px;margin:3px 6px 0 0;font-size:13px}
+
+.nav div:first-child{margin-left:auto}.nav div:last-child{margin-right:auto}
+.map{height:440px;background:#0e0e10;border:1px solid var(--line)}.feed{max-height:440px;overflow:auto}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px}.grid2b{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.grid2,.grid2b{grid-template-columns:1fr}}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 6px rgba(0,0,0,.7)}.dot.sm{width:10px;height:10px;border-width:1px}
+.mi{display:flex;gap:8px;padding:9px 4px;border-bottom:1px solid var(--line);cursor:pointer}.mi:hover{background:#18181c}.mi i{width:9px;height:9px;border-radius:50%;margin-top:5px;flex:none}
+.vb{display:flex;gap:6px;align-items:flex-end;height:150px;margin-top:8px}.vc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center;font-size:11px;color:var(--mut)}.vf{width:100%;background:var(--gold2);min-height:2px}
+.brow{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:14px}.bl{width:150px;flex:none}.bt{flex:1;background:#0e0e10;height:12px}.bf{height:100%;background:var(--gold2)}.bv{width:90px;text-align:right;flex:none}
+.sc{display:inline-block;min-width:30px;text-align:center;padding:3px 8px;border-radius:4px;font-weight:600;color:#111}.sc1{background:#5bbf7a}.sc2{background:#9bcf6a}.sc3{background:#e8c13a}.sc4{background:#e8913a}.sc5{background:#d9483b;color:#fff}
+.cc{display:inline-block;border:1px solid var(--line);padding:1px 7px;margin:2px 3px 0 0;font-size:12px;color:var(--mut)}
+.sub{background:var(--card2);border:1px solid var(--line);padding:14px;margin-bottom:12px}.sub.acc{border-color:var(--green)}
+select.f.inl{width:auto;display:inline-block;padding:7px}
+</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script></head><body>
+<div class="demo"><b class="mono" style="color:var(--gold)">Clickable model - demo data</b><span class="mut">Agency view. Names, numbers and policies are fictional.</span></div>
+<div class="top"><div><span class="logo">SHADOW</span><span class="mono pill">On demand</span></div><div class="mono" style="border:1px solid var(--gold2);padding:8px 12px;color:var(--gold)">Agency - Apollo Defense</div></div>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+<div class="banner"><span>Turn on two-factor authentication so a stolen password alone can't reach your account, dispatch operators, move money, or open protectee and safety data.</span><button class="btn sm">Enable 2FA</button></div>
+<div class="agency"><div class="crest">A</div><div><div style="font-family:'Cormorant Garamond',serif;font-size:28px">Apollo Defense</div><div class="mut">Agency - Test (owner)</div></div><div class="mono mut" style="position:absolute;right:14px;top:10px">Powered by SHDW</div></div>
+
+<!-- Command center -->
+<div class="page on" id="p_cc"><div class="mono eyebrow">Operations</div><h1>Command center.</h1>
+<div class="tiles" id="ccTiles"></div>
+<div class="grid2b"><div class="card"><div class="mono eyebrow">Revenue by month - 2026</div><div id="ccRev"></div></div><div class="card"><div class="mono eyebrow">Revenue by service line</div><div id="ccMix"></div></div></div>
+<div class="grid2"><div class="card" style="padding:12px"><div class="row"><div class="mono eyebrow">Active missions - live map</div><div class="mut" style="font-size:13px">Green: events - Orange: executive protection moves - Blue: alarm sites - Gold: accepted jobs</div></div><div id="ccMap" class="map" style="margin-top:8px"></div><div class="mut" style="font-size:12px;margin-top:6px">Esri street map. Movements are simulated along straight lines between demo waypoints.</div></div>
+<div class="card"><div class="mono eyebrow">Mission feed</div><div id="ccFeed" class="feed"></div></div></div>
+<div class="card"><div class="mono eyebrow">Needs your attention</div><div id="ccAlerts"></div></div></div>
+
+<!-- Requests -->
+<div class="page" id="p_req"><div class="mono eyebrow">Staffing requests</div><h1>Open lines.</h1>
+<div class="card" style="padding:12px"><span class="mono">Open to claim (<span id="openCt">3</span>)</span></div>
+<div id="jobs"></div>
+<div class="devnote"><b>Dev notes</b><br>Incoming jobs come from the customer booking after the client accepts the insurance quote. Fields shown: client, event, location, risk badge, guards needed, armed or unarmed, additional insured request, insurance status. Accept and Decline call <i>job.accepted</i> and <i>job.declined</i>. Accept checks the company policy against the event needs (general liability, assault and battery, armed coverage, additional insured available), and only covered, license-valid guards can be assigned.</div></div>
+
+<!-- Clients -->
+<div class="page" id="p_cli"><div class="mono eyebrow">Companies you serve</div><h1>Clients.</h1>
+<div class="card"><div class="row"><div><h3>Your clients</h3><div class="mut">Message any client here. All messages stay inside Shadow.</div></div><button class="btn" onclick="toast('Add client form: not part of this prototype')">+ Add client</button></div>
+<table style="margin-top:10px"><tr><th>Client</th><th>Latest booking</th><th>YTD billings</th><th>Last message</th><th></th></tr><tbody id="cliRows"></tbody></table></div></div>
+
+<!-- Insurance -->
+<div class="page" id="p_ins"><div class="mono eyebrow">Coverage</div><h1>Insurance.</h1>
+<div class="card"><div class="row"><div class="mono eyebrow">&#9921; Your master policy <span class="st g" style="margin-left:8px;font-family:inherit;text-transform:none;letter-spacing:0">Provided</span></div><span class="st g">Verified by Gallagher - Dec 20, 2026</span></div>
+<div class="kv"><div><span>Insurer</span>Hamilton Select Insurance Inc</div><div><span>Policy #</span>HSC-DEMO-0415-27</div><div><span>Expiry</span>Sep 30, 2027</div><div><span>Per-occurrence limit</span>$1,000,000</div><div><span>General aggregate</span>$2,000,000</div><div><span>Claims</span><b class="ok">0 claims</b></div></div>
+<div><span class="chip">&#128206; general-liability-certificate.pdf</span><span class="chip">Additional insured: as required by written contract - available</span></div>
+<div style="margin-top:12px"><button class="btn gold-o sm" onclick="toast('Upload certificate: sent to Gallagher for verification')">+ Upload certificate of insurance</button></div></div>
+<div class="card"><h3>Coverage lines</h3><table><tr><th>Coverage</th><th>Status</th><th>Details</th><th></th></tr><tbody id="lines"></tbody></table></div>
+<div class="mut" style="margin:6px 0 10px">Every Shadow on your roster must carry General Liability. Your master policy covers your employees. Independent contractors carry their own.</div>
+<div class="tiles"><div class="tile"><div class="mono mut">Employees</div><div class="n">17</div></div><div class="tile"><div class="mono mut">Insured</div><div class="n ok">17/17</div></div><div class="tile"><div class="mono mut">Contractors</div><div class="n">8</div></div><div class="tile"><div class="mono mut">Contractors needing coverage</div><div class="n bad" id="needCt">2</div></div></div>
+<div class="tabs"><div class="tab on" id="tabE" onclick="insTab('E')">Employees (17)</div><div class="tab" id="tabC" onclick="insTab('C')">Independent contractors (8)</div></div>
+<div id="insE" class="scroll"><table><tr><th>Name</th><th>Role</th><th>License</th><th>Armed</th><th>Coverage</th></tr><tbody id="empRows"></tbody></table></div>
+<div id="insC" class="scroll" style="display:none"><table><tr><th>Contractor</th><th>Earned with Shadow</th><th>Last job</th><th>Current insurance</th><th>Insurance</th><th>Security license</th><th></th></tr><tbody id="conRows"></tbody></table></div>
+<div class="devnote"><b>Dev notes</b><br>Employee coverage comes from the company master policy and the roster file. Contractor insurance and license status come from Gallagher/carrier and state registry validation, re-checked on a schedule. Expired items auto-block job assignment and drop the Fully Insured badge. Earned and last-job values come from Shadow payouts.</div></div>
+
+<!-- Roster -->
+<div class="page" id="p_ros"><div class="mono eyebrow">Your team</div><h1>Roster.</h1><div class="scroll"><table><tr><th>Name</th><th>Role</th><th>License</th><th>Armed</th><th>Coverage</th></tr><tbody id="empRows2"></tbody></table></div></div>
+
+<!-- Event ops -->
+<div class="page" id="p_ev"><div class="mono eyebrow">Operations</div><h1>Event ops.</h1><div class="tiles" id="evTiles"></div>
+<div class="card" style="padding:12px"><div class="mono eyebrow">Chelsea Piers events and downtown protection moves</div><div id="evMap" class="map" style="margin-top:8px"></div></div>
+<div class="card"><h3>Chelsea Piers - events in progress</h3><div id="evRows"></div></div>
+<div class="card"><h3>Executive protection movements - Wall Street, West Village, SoHo</h3><div id="epRows"></div><div class="mut" style="font-size:12px;margin-top:6px">Principals shown by code only. All details, routes and venues are demo placeholders.</div></div></div>
+<!-- Pipeline -->
+<div class="page" id="p_pl"><div class="mono eyebrow">Sales</div><h1>Pipeline.</h1><div class="tiles" id="plTiles"></div><div class="grid2b"><div class="card"><h3>Value by stage</h3><div id="plBars"></div></div><div class="card"><h3>Weighted value by stage</h3><div id="plBars2"></div></div></div><div class="card"><div id="plRows"></div></div></div>
+<!-- People -->
+<div class="page" id="p_pe"><div class="mono eyebrow">Your team</div><h1>People.</h1><div class="tiles" id="peTiles"></div>
+<div class="card"><div class="row"><h3>Roster - 25 people</h3><div>Certification <select class="f inl" id="peF" onchange="renderPeople()"></select></div></div><div id="peRows"></div></div></div>
+<!-- Sites -->
+<div class="page" id="p_si"><div class="mono eyebrow">Alarm monitoring</div><h1>Sites.</h1><div class="tiles" id="siTiles"></div><div class="card"><div id="siRows"></div></div></div>
+<!-- Advances -->
+<div class="page" id="p_ad"><div class="mono eyebrow">Pre-detail reports</div><h1>Advances.</h1><div class="tiles" id="adTiles"></div><div class="card"><div class="mut" style="margin-bottom:8px">Each advance scores candidate sites from 1 (low risk) to 5 (high risk). Click a row for the full report.</div><div id="adRows"></div></div></div>
+<!-- Intel -->
+<div class="page" id="p_in"><div class="mono eyebrow">Threat awareness</div><h1>Intel library.</h1><div class="tabs"><div class="tab on" id="inT0" onclick="inTab(0)">All</div><div class="tab" id="inT1" onclick="inTab(1)">News feeds</div><div class="tab" id="inT2" onclick="inTab(2)">Social media signals</div></div><div class="card"><div id="inRows"></div></div><div class="mut" style="font-size:12px">Simulated feeds with fictional items for the demo.</div></div>
+<!-- Subcontracts -->
+<div class="page" id="p_su"><div class="mono eyebrow">Labor loans</div><h1>Subcontracts.</h1><div class="tiles" id="suTiles"></div><div class="mut" style="margin-bottom:10px">Other security companies request your officers to fill contracts. You set the officer pay, they pay your bill rate, and the difference is your profit.</div><div id="suRows"></div></div>
+<!-- Back office -->
+<div class="page" id="p_bo"><div class="mono eyebrow">Finance</div><h1>Back office.</h1><div class="tabs"><div class="tab on" id="boT0" onclick="boTab(0)">Business intelligence</div><div class="tab" id="boT1" onclick="boTab(1)">1099 and W-9</div><div class="tab" id="boT2" onclick="boTab(2)">Tax breakdown</div><div class="tab" id="boT3" onclick="boTab(3)">Insurance costs</div></div><div id="boBody"></div></div>
+<!-- Compliance -->
+<div class="page" id="p_co"><div class="mono eyebrow">Licensing</div><h1>Compliance.</h1><div id="coBody"></div></div>
+
+<!-- placeholder -->
+<div class="page" id="p_ph"><div class="mono eyebrow">Not in this prototype</div><h1 id="phT">Screen.</h1><div class="card mut">This tab exists in your live app and is not part of this clickable model.</div></div>
+</div>
+
+<div class="nav" id="nav"></div>
+
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="drawer" id="drawer"><div class="dh"><div class="row"><div><div class="mono eyebrow">Message client</div><div id="dName" style="font-size:20px"></div><div class="mut" id="dCtx" style="font-size:13px"></div></div><button class="btn ghost sm" onclick="closeDrawer()">Close</button></div></div>
+<div class="dm" id="dMsgs"></div><div class="df"><div class="mut" style="font-size:12px;margin-bottom:6px">Messages stay in Shadow. Phone numbers and emails are hidden.</div><div class="row" style="flex-wrap:nowrap"><input type="text" id="dIn" placeholder="Type a message" onkeydown="if(event.key=='Enter')sendMsg()"><button class="btn sm" onclick="sendMsg()">Send</button></div></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const NAV=[['cc','Command Center','&#9678;'],['ev','Event Ops','&#9719;'],['pl','Pipeline','&#9661;'],['to','Tours','&#8776;'],['pe','People','&#9786;'],['si','Sites','&#9906;'],['ad','Advances','&#8645;'],['in','Intel Library','&#9673;'],['su','Subcontracts','&#9876;'],['cli','Clients','&#9638;'],['req','Requests','&#9636;'],['ros','Roster','&#9638;'],['bo','Back Office','$'],['ins','Insurance','&#9921;'],['co','Compliance','&#10003;']];
+$('nav').innerHTML=NAV.map(n=>`<div id="n_${n[0]}" onclick="show('${n[0]}')"><b>${n[2]}</b>${n[1]}</div>`).join('');
+function show(k){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.nav div').forEach(p=>p.classList.remove('on'));$('n_'+k).classList.add('on');
+ const map={cc:'p_cc',ev:'p_ev',pl:'p_pl',pe:'p_pe',si:'p_si',ad:'p_ad',in:'p_in',su:'p_su',bo:'p_bo',co:'p_co',req:'p_req',cli:'p_cli',ins:'p_ins',ros:'p_ros'};if(map[k]){$(map[k]).classList.add('on')}else{$('p_ph').classList.add('on');$('phT').textContent=NAV.find(n=>n[0]==k)[1]+'.'}
+ if(k=='cc'){alerts();initCC();ccRefresh();setTimeout(()=>ccMap&&ccMap.invalidateSize(),150)}if(k=='cli')cliRender();if(k=='ev'){renderEv();initEv()}if(k=='pl')renderPipe();if(k=='pe')renderPeople();if(k=='si')renderSites();if(k=='ad')renderAdv();if(k=='in')renderIntel();if(k=='su')renderSubs();if(k=='bo')renderBO();if(k=='co')renderCo();window.scrollTo(0,0)}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(window._t);window._t=setTimeout(()=>e.style.display='none',3200)}
+function modal(h){$('mbox').innerHTML=h;$('modal').classList.add('on')}function closeModal(){$('modal').classList.remove('on')}
+
+const EMP=[['Marcus Bell','Operations manager','NY-SG-41822','No'],['Elena Ruiz','Site supervisor','NY-SG-52091','Yes'],['Tomas Greene','Armed guard','NY-SG-33417','Yes'],['Priya Nair','Unarmed guard','NY-SG-60214','No'],['Jamal Carter','Armed guard','NY-SG-28830','Yes'],['Sofia Lindqvist','Unarmed guard','NY-SG-71559','No'],['Derek Osei','Armed guard','NY-SG-39921','Yes'],['Hannah Kim','Dispatcher','NY-SG-65430','No'],['Luis Ortega','Armed guard','NY-SG-24477','Yes'],['Aaliyah Brooks','Unarmed guard','NY-SG-58812','No'],['Victor Petrov','Site supervisor','NY-SG-47703','Yes'],['Grace Mwangi','Unarmed guard','NY-SG-69145','No'],['Noah Fischer','Armed guard','NY-SG-31268','Yes'],['Camille Dubois','Unarmed guard','NY-SG-72386','No'],['Rafael Moreno','Armed guard','NY-SG-46092','Yes'],['Yuki Tanaka','Unarmed guard','NY-SG-77318','No'],['Colin Mercer','Executive protection','NY-SG-35540','Yes']];
+const CON=[['Andre Willis',18420,'Corporate gala - Hudson Yards, Dec 12','Individual GL $1M / $2M','ok','ok','Exp Aug 2027','Exp Jun 2027'],
+['Renee Castillo',9850,'Retail detail - SoHo, Dec 18','Individual GL $1M / $2M','ok','ok','Exp Jul 2027','Exp Mar 2027'],
+['Omar Haddad',27310,'Festival security - Brooklyn, Nov 22','GL + Armed guard endorsement','ok','ok','Exp Oct 2027','Exp Sep 2027'],
+['Tasha Monroe',4200,'Sporting event - Queens, Dec 5','Individual GL $1M / $2M','ok','ok','Exp May 2027','Exp Feb 2027'],
+['Kevin Doyle',12980,'Bar and restaurant - Manhattan, Oct 3','Individual GL $1M / $2M','bad','bad','Expired Nov 30, 2026','Expired Oct 15, 2026'],
+['Lena Fischer',6730,'Workplace - Midtown, Dec 2','Professional liability $1M','ok','ok','Exp Nov 2027','Exp Aug 2027'],
+['Brian Tran',15600,'Construction site - Bronx, Nov 20','GL + Assault and battery','bad','bad','Expired Dec 10, 2026','Expired Dec 1, 2026'],
+['Imani Jackson',8115,'Event space - Harlem, Dec 19','Individual GL $1M / $2M','ok','ok','Exp Sep 2027','Exp Jan 2028']];
+const LINES=[['General liability','g','Active - $1M / $2M - verified by Gallagher',null],['Professional liability','g','Active - $1M / $2M - verified by Gallagher',null],['Assault and battery','g','Active - sub-limit per policy',null],['Armed guard','g','Active - firearms endorsement',null],['Workers\' compensation (NY)','g','Verified with state - employees only',null],['Kidnap and ransom','m','Not purchased','Get a quote']];
+$('lines').innerHTML=LINES.map(l=>`<tr><td>${l[0]}</td><td><span class="st ${l[1]}">${l[1]=='g'?'Active':'Not active'}</span></td><td class="mut">${l[2]}</td><td>${l[3]?`<button class="btn sm" onclick="quoteBtn('${l[0]}')">${l[3]}</button>`:''}</td></tr>`).join('');
+function quoteBtn(n){modal(`<div class="mono eyebrow">${n}</div><h1>Get a quote.</h1><label class="l mono">Coverage limit</label><select class="f"><option>$1,000,000</option><option>$2,000,000</option><option>$5,000,000</option></select><label class="l mono">Number of officers covered</label><input type="text" value="17"><label class="l mono">Additional insured on request</label><select class="f"><option>Yes, as required by written contract</option><option>No</option></select><div class="row" style="margin-top:16px"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" onclick="closeModal();toast('Quote request sent to Gallagher. You will see it here when ready.')">Request quote</button></div>`)}
+const rowE=EMP.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td><td>${e[2]} <span class="ok">Valid</span></td><td>${e[3]}</td><td><span class="st g">&#10003; Covered</span> <span class="mut">Master policy</span></td></tr>`).join('');
+$('empRows').innerHTML=rowE;$('empRows2').innerHTML=rowE;
+$('conRows').innerHTML=CON.map((c,i)=>`<tr><td><b>${c[0]}</b></td><td>$${c[1].toLocaleString()}</td><td>${c[2]}</td><td>${c[3]}</td><td><span class="st ${c[4]=='ok'?'g':'r'}">${c[4]=='ok'?'Active':'Expired'}</span><div class="mut" style="font-size:12px">${c[6]}</div></td><td><span class="st ${c[5]=='ok'?'g':'r'}">${c[5]=='ok'?'Valid':'Expired'}</span><div class="mut" style="font-size:12px">${c[7]}</div></td><td>${c[4]=='ok'?'':`<button class="btn sm" onclick="renew(${i})">Request renewal</button>`}</td></tr>`).join('');
+function renew(i){toast('Renewal request sent to '+CON[i][0]+' in the app. Blocked from new jobs until valid.')}
+function insTab(t){$('insE').style.display=t=='E'?'block':'none';$('insC').style.display=t=='C'?'block':'none';$('tabE').classList.toggle('on',t=='E');$('tabC').classList.toggle('on',t=='C')}
+
+const JOBS=[
+{id:1,client:'Harbor Event Hall LLC',contact:'John Doe',event:'Private event space',addr:'120 Pier St, New York, NY 10004',d:'2027-01-16',when:'Sat, Jan 16, 2027 - 9:00 PM, 8 hours',guards:4,armedN:2,type:'Armed and unarmed',att:150,alc:'Yes',risk:'med',rate:58,hrs:8,ai:'Harbor Event Hall LLC, 120 Pier St, New York, NY',quote:'Insurance quote accepted by client',status:'new',lat:40.7015,lng:-74.0160},
+{id:2,client:'Meridian Retail Group',contact:'Dana Whitfield',event:'Retail security',addr:'450 5th Ave, New York, NY 10018',d:'2027-01-24',when:'Sun, Jan 24, 2027 - 10:00 AM, 6 hours',guards:2,armedN:0,type:'Unarmed',att:60,alc:'No',risk:'low',rate:52,hrs:6,ai:null,quote:'Insurance quote accepted by client',status:'new',lat:40.7536,lng:-73.9832},
+{id:3,client:'Blue Harbor Festival',contact:'Chris Alvarez',event:'Festival security',addr:'Brooklyn Bridge Park, Brooklyn, NY 11201',d:'2027-02-06',when:'Sat, Feb 6, 2027 - 12:00 PM, 10 hours',guards:12,armedN:4,type:'Armed and unarmed',att:2000,alc:'Yes',risk:'high',rate:62,hrs:10,ai:'Blue Harbor Festival Inc., 55 Water St, Brooklyn, NY',quote:'Floating range accepted ($4,100 to $4,300)',status:'new',lat:40.7007,lng:-73.9967},
+{id:4,client:'Hudson Yards Holdings',contact:'Maria Santos',event:'Corporate gala',addr:'Hudson Yards, New York, NY 10001',d:'2027-01-09',when:'Sat, Jan 9, 2027 - 7:00 PM, 7 hours',guards:6,armedN:2,type:'Armed and unarmed',att:400,alc:'Yes',risk:'med',rate:60,hrs:7,ai:'Hudson Yards Holdings, New York, NY',quote:'Insurance quote accepted by client',status:'new',lat:40.7539,lng:-74.0014},
+{id:5,client:'Lowline Gallery Network',contact:'Paul Reyes',event:'Gallery opening',addr:'Broome St, New York, NY 10013',d:'2027-01-30',when:'Sat, Jan 30, 2027 - 6:00 PM, 5 hours',guards:4,armedN:0,type:'Unarmed',att:250,alc:'Yes',risk:'low',rate:54,hrs:5,ai:null,quote:'Insurance quote accepted by client',status:'new',lat:40.7225,lng:-74.0015},
+{id:6,client:'Atlas Capital Partners',contact:'Helen Park',event:'Shareholder meeting',addr:'Wall St, New York, NY 10005',d:'2027-02-12',when:'Fri, Feb 12, 2027 - 8:00 AM, 9 hours',guards:5,armedN:2,type:'Armed and unarmed',att:180,alc:'No',risk:'med',rate:64,hrs:9,ai:'Atlas Capital Partners, New York, NY',quote:'Insurance quote accepted by client',status:'new',lat:40.7060,lng:-74.0088},
+{id:7,client:'Chelsea Wedding Co',contact:'Tina Brooks',event:'Pier wedding',addr:'Chelsea Piers, New York, NY 10011',d:'2027-02-20',when:'Sat, Feb 20, 2027 - 4:00 PM, 8 hours',guards:4,armedN:1,type:'Armed and unarmed',att:220,alc:'Yes',risk:'med',rate:58,hrs:8,ai:null,quote:'Insurance quote accepted by client',status:'new',lat:40.7455,lng:-74.0085},
+{id:8,client:'Metro Build Group',contact:'Sam Okafor',event:'Construction site security',addr:'Grand Concourse, Bronx, NY 10451',d:'2027-02-27',when:'Sat, Feb 27, 2027 - 6:00 PM, 12 hours',guards:3,armedN:0,type:'Unarmed',att:0,alc:'No',risk:'low',rate:50,hrs:12,ai:null,quote:'Insurance quote accepted by client',status:'new',lat:40.8180,lng:-73.9190}];
+const TH={1:[['them','Hi, can you confirm Harbor Event Hall can be named as additional insured on your policy?'],['sys','Gallagher confirmed additional insured is available on your policy.']],2:[['them','Hello, what time can your team arrive to walk the store?']],3:[],4:[],5:[],6:[],7:[],8:[]};
+let cur=null,draft=[];
+const rk={low:'Low risk',med:'Medium risk',high:'High risk'};
+function renderJobs(){const open=JOBS.filter(j=>j.status=='new').length;$('openCt').textContent=open;$('tNew').textContent=open;$('tAct').textContent=JOBS.filter(j=>j.status=='acc').length;
+ $('jobs').innerHTML=JOBS.map(j=>`<div class="job ${j.status=='acc'?'acc':j.status=='dec'?'dec':''}"><div class="row"><div><h3>${j.event} - ${j.client}</h3><div class="mut">${j.addr}</div></div><div><span class="risk ${j.risk}"><i></i>${rk[j.risk]}</span> ${j.status=='acc'?'<span class="st g">Accepted</span>':j.status=='dec'?'<span class="st m">Declined</span>':'<span class="st o">New request</span>'}</div></div>
+ <div class="kv"><div><span>When</span>${j.when}</div><div><span>Guards needed</span>${j.guards} - ${j.type}</div><div><span>Attendees / alcohol</span>${j.att} / ${j.alc}</div><div><span>Pay</span>$${j.rate}/hr per guard - est $${(j.rate*j.hrs*j.guards).toLocaleString()}</div></div>
+ ${j.ai?`<div class="aibox"><div class="mono eyebrow">Additional insured</div>The client is naming you as additionally insured: <b>${j.ai}</b><div class="mut" style="font-size:13px">Applies only after the service contract is signed. Your policy allows additional insureds. The insurance company issues the endorsement.</div></div>`:'<div class="mut">No additional insured requested.</div>'}
+ <div class="mut" style="font-size:13px">${j.quote}</div>
+ <div class="row" style="margin-top:12px"><div>${j.status=='new'?`<button class="btn" onclick="openAccept(${j.id})">Accept</button> <button class="btn red" onclick="openDecline(${j.id})">Decline</button>`:j.status=='acc'?`<span class="ok">Guards assigned: ${j.assigned.join(', ')}</span>`:''}</div><button class="btn gold-o" onclick="openChat(${j.id})">Message client</button></div></div>`).join('')}
+const BUSY={};
+function avail(d){const b=BUSY[d]||new Set();return PEOPLE.filter(p=>valid(p)&&!b.has(p.n))}
+const armedSel=()=>draft.filter(n=>PEOPLE.find(p=>p.n==n).armed).length;
+function openAccept(id){const j=JOBS.find(x=>x.id==id)||SUBS.find(x=>x.id==id);cur=j;draft=[];
+ const pool=avail(j.d);const ex=PEOPLE.filter(p=>!valid(p));
+ const checks=[['General liability $1M / $2M',true],['Assault and battery coverage',true],[j.armedN?'Armed guard coverage':'Armed coverage not required',true],[j.ai?'Additional insured available on your policy':'No additional insured requested',true]];
+ modal(`<div class="mono eyebrow">${j.sub?'Accept subcontract':'Accept request'}</div><h1>${j.client}</h1>${j.sub?'':`<h3>Coverage check</h3>${checks.map(c=>`<div><span class="ok">&#10003;</span> ${c[0]}</div>`).join('')}`}
+ <div class="row" style="margin-top:14px"><div><h3>Assign ${j.guards} guard${j.guards>1?'s':''}</h3><div class="mut" style="font-size:13px">${fd(j.d)} - ${pool.length} available - ${j.armedN?'needs at least '+j.armedN+' armed - ':''}Selected: <span id="selCt">0</span> of ${j.guards}</div></div><button class="btn gold-o sm" onclick="autoAssign()">Auto-assign staff</button></div>
+ <div class="scroll" style="max-height:260px;margin-top:8px">${pool.map(p=>`<div class="guard"><label><input type="checkbox" data-n="${p.n}" onchange="pickG('${p.n}',this.checked)"> ${p.n} <span class="mut">${p.role}${p.armed?' - armed':''} - ${p.t}</span></label><span>${chips(p.c.slice(0,3))}</span></div>`).join('')}${ex.map(c=>`<div class="guard dis"><span>${c.n} <span class="mut">Contractor</span></span><span class="st r">Insurance and license expired</span></div>`).join('')}</div>
+ <div class="row" style="margin-top:16px"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" id="accBtn" disabled onclick="confirmAccept()">Confirm and accept</button></div>`)}
+function syncSel(){$('selCt').textContent=draft.length;$('accBtn').disabled=!(draft.length==cur.guards&&armedSel()>=cur.armedN)}
+function pickG(n,c){if(c)draft.push(n);else draft=draft.filter(x=>x!=n);syncSel()}
+function autoAssign(){const pool=avail(cur.d);const rank=p=>(p.t=='Employee'?0:1);const ar=pool.filter(p=>p.armed).sort((a,b)=>rank(a)-rank(b)).slice(0,cur.armedN);const rest=pool.filter(p=>!ar.includes(p)).sort((a,b)=>(a.armed-b.armed)||(rank(a)-rank(b)));
+ draft=ar.concat(rest.slice(0,cur.guards-ar.length)).map(p=>p.n);document.querySelectorAll('#mbox input[type=checkbox]').forEach(cb=>cb.checked=draft.includes(cb.dataset.n));syncSel();if(draft.length<cur.guards)toast('Only '+draft.length+' qualified staff available that day.')}
+function confirmAccept(){cur.status='acc';cur.assigned=draft.slice();(BUSY[cur.d]=BUSY[cur.d]||new Set());draft.forEach(n=>BUSY[cur.d].add(n));if(!cur.sub)TH[cur.id].push(['sys','You accepted this request. Guards assigned. Client notified.']);const nm=cur.client;closeModal();renderJobs();renderSubs();ccRefresh();toast('Accepted. '+nm+' added to active missions and staff auto-assigned.')}
+function openDecline(id){const j=JOBS.find(x=>x.id==id);cur=j;modal(`<div class="mono eyebrow">Decline request</div><h1>${j.client}</h1><label class="l mono">Reason</label><select class="f" id="dr"><option>Not available on that date</option><option>Outside our service area</option><option>Coverage does not fit this event</option><option>Not enough guards</option><option>Other</option></select><label class="l mono">Note to client (optional)</label><textarea rows="3"></textarea><div class="row" style="margin-top:16px"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn red" onclick="confirmDecline()">Decline request</button></div>`)}
+function confirmDecline(){cur.status='dec';TH[cur.id].push(['sys','You declined this request ('+$('dr').value+'). The client is matched with another provider.']);closeModal();renderJobs();toast('Declined. The client has been notified.')}
+
+function cliRender(){$('cliRows').innerHTML=CLI.map(c=>{const t=TH[c.id]||[];const l=t.length?t[t.length-1][1]:'No messages yet';return `<tr><td><b>${c.n}</b><div class="mut" style="font-size:12px">${c.ind}</div></td><td>${c.b}</td><td>${c.ytd?$$(c.ytd):'-'}</td><td class="mut">${l.slice(0,50)}${l.length>50?'...':''}</td><td><button class="btn gold-o sm" onclick="openChat(${c.id})">Message</button></td></tr>`}).join('')}
+function openChat(id){const j=JOBS.find(x=>x.id==id)||{};const c=CLI.find(x=>x.id==id);TH[id]=TH[id]||[];cur={id:id,client:c.n,event:j.event||c.b,when:j.when||c.b};$('dName').textContent=cur.client;$('dCtx').textContent=cur.event+' - '+cur.when.split(' - ')[0];paintMsgs();$('drawer').classList.add('on')}
+function closeDrawer(){$('drawer').classList.remove('on')}
+function paintMsgs(){const t=TH[cur.id];$('dMsgs').innerHTML=t.length?t.map(m=>`<div class="msg ${m[0]}">${m[1]}</div>`).join(''):'<div class="msg sys">No messages yet. Say hello.</div>';$('dMsgs').scrollTop=1e6}
+function sendMsg(){const v=$('dIn').value.trim();if(!v)return;TH[cur.id].push(['me',v]);$('dIn').value='';paintMsgs();setTimeout(()=>{TH[cur.id].push(['them','Thank you. We will review and reply shortly.']);paintMsgs()},900);if($('p_cli').classList.contains('on'))cliRender()}
+function alerts(){$('ccAlerts').innerHTML=`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span><span class="warn">&#9679;</span> ${JOBS.filter(j=>j.status=='new').length} new staffing requests waiting</span><button class="btn sm" onclick="show('req')">Review</button></div><div class="row" style="padding:8px 0"><span><span class="bad">&#9679;</span> 2 independent contractors have expired insurance and licenses</span><button class="btn sm" onclick="show('ins');insTab('C')">View</button></div>`}
+
+/* ===== Expanded demo data ===== */
+const REF='2026-12-31';
+const dn=iso=>Math.round((new Date(iso+'T12:00:00')-new Date(REF+'T12:00:00'))/864e5);
+const fd=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+const $$=n=>'$'+Math.round(n).toLocaleString();
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const stp=(c,t)=>`<span class="st ${c}">${t}</span>`;
+const tbl=(h,rows)=>`<div class="scroll" style="max-height:560px"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.join('')}</table></div>`;
+const tile=(l,n,c)=>`<div class="tile"><div class="mono mut">${l}</div><div class="n ${c||''}">${n}</div></div>`;
+const hbars=(items,fmt)=>{const m=Math.max(...items.map(i=>i[1]));return items.map(i=>`<div class="brow"><span class="bl">${i[0]}</span><div class="bt"><div class="bf" style="width:${i[1]/m*100}%"></div></div><span class="bv">${fmt(i[1])}</span></div>`).join('')};
+const CERT={D:'Defensive driving',S:'Special forces',W:'Weapons qualified',I:'Intel qualified',E:'EP certified',C:'CPR/AED',A:'Advance team'};
+const chips=c=>c.split('').map(k=>`<span class="cc">${CERT[k]}</span>`).join('');
+const ECERT=['DIA','DWEC','SWC','IC','DSWE','CA','DWEC','IC','SWC','DC','DSWIEA','C','DWC','DCA','SWDC','IC','DSWIEA'];
+const EEXP=['2027-02-14','2027-08-30','2027-05-21','2028-01-10','2027-03-03','2027-11-19','2027-07-08','2028-02-25','2027-04-17','2027-10-05','2027-01-28','2028-03-31','2027-06-12','2027-09-22','2027-12-14','2027-05-02','2028-01-19'];
+const CCERT=['DWEA','DCA','SWDE','C','D','IC','DC','DWE'],CARM=[1,0,1,0,0,0,0,1],CEXP=['2027-06-30','2027-03-31','2027-09-30','2027-02-28','2026-10-15','2027-08-31','2026-12-01','2028-01-31'],CLIC=['NY-SG-81207','NY-SG-83315','NY-SG-80942','NY-SG-84470','NY-SG-79026','NY-SG-85163','NY-SG-78834','NY-SG-86509'];
+const PEOPLE=EMP.map((e,i)=>({n:e[0],role:e[1],t:'Employee',lic:e[2],exp:EEXP[i],armed:e[3]=='Yes',c:ECERT[i]})).concat(CON.map((c,i)=>({n:c[0],role:'Contractor',t:'1099',lic:CLIC[i],exp:CEXP[i],armed:!!CARM[i],c:CCERT[i],ins:c[6],insOk:c[4]=='ok'})));
+const valid=p=>p.exp>REF&&p.insOk!==false;
+const lstat=p=>{const d=dn(p.exp);return d<0?stp('r','Expired'):d<=90?stp('o','Expires in '+d+'d'):stp('g','Valid')};
+
+const SITES=[['Harbor Trust Bank - Wall St','Bank','Manhattan',40.7062,-74.0095,'Armed','Closed-secure 6:02 PM',1850,'4 min'],['Lenox Federal Savings - Branch 4','Bank','Harlem',40.8116,-73.9465,'Armed','Closed-secure 5:31 PM',1850,'6 min'],['Atlantic Community Credit Union','Bank','Brooklyn',40.6928,-73.9903,'Armed','Closed-secure 5:00 PM',1400,'5 min'],['Empire State Savings - SoHo','Bank','Manhattan',40.7231,-74.0003,'Trouble','Comm path failure 11:12 PM',1850,'4 min'],
+['Canal Street Pawn & Loan','Pawn shop','Manhattan',40.7185,-74.0003,'Alarm','Glass-break zone 3 - unit dispatched',1250,'3 min'],['Gold Standard Pawn','Pawn shop','Bronx',40.8337,-73.9170,'Armed','Closed-secure 7:45 PM',1250,'7 min'],['Queens Boulevard Pawn','Pawn shop','Queens',40.7440,-73.9230,'Armed','Closed-secure 8:02 PM',1250,'6 min'],['Fordham Pawn & Jewelry','Pawn shop','Bronx',40.8610,-73.8900,'Armed','Closed-secure 7:30 PM',1250,'8 min'],
+['Trattoria Verde','Restaurant','West Village',40.7345,-74.0040,'Disarmed','Staff closing - 12:10 AM',620,'4 min'],['Hudson Smokehouse','Restaurant','West Village',40.7340,-74.0090,'Armed','Closed-secure 12:45 AM',620,'5 min'],['Little Tokyo Ramen','Restaurant','SoHo',40.7260,-73.9985,'Armed','Closed-secure 11:20 PM',620,'4 min'],['Brooklyn Bistro 77','Restaurant','Brooklyn',40.6860,-73.9780,'Armed','Closed-secure 11:58 PM',620,'6 min'],
+['Fresh Basket Market','Grocery','Chelsea',40.7440,-73.9970,'Armed','Closed-secure 10:00 PM',780,'5 min'],['Greenway Grocers','Grocery','Lower East Side',40.7180,-73.9880,'Armed','Closed-secure 11:00 PM',780,'4 min'],['City Fresh Supermarket','Grocery','Bronx',40.8190,-73.9200,'Armed','Closed-secure 10:30 PM',780,'7 min'],['Harbor Foods','Grocery','Staten Island',40.6290,-74.0760,'Armed','Closed-secure 9:45 PM',780,'11 min']];
+const EVENTS=[['Pier Sixty','New Year\'s Eve gala - 1,200 guests','Aurelian Events','8:00 PM - 2:00 AM',14,'Live',40.7455,-74.0089],['Sunset Terrace','Private cocktail party','Kessler Family Office','7:00 PM - 1:00 AM',6,'Live',40.7468,-74.0082],['The Lighthouse','Corporate year-end celebration','Northbridge Capital','6:00 PM - 11:00 PM',8,'Live',40.7480,-74.0085],['Pier 59 Studios','Fashion shoot wrap','Cobalt Studios','10:00 AM - 11:00 PM',5,'Live',40.7440,-74.0092],['Field House','Youth hockey tournament','Chelsea Youth League','8:00 AM - 11:30 PM',4,'Live',40.7472,-74.0075],['Sports Center','Perimeter and parking overnight','Facility contract','6:00 PM - 6:00 AM',3,'Staging',40.7462,-74.0070]];
+const EP=[['EP-01','Wall Street','Principal A - fund manager',4,'Armored SUV + follow car','Bowling Green','Wall St & Broad','Elevated',[[40.7047,-74.0138],[40.7069,-74.0113],[40.7076,-74.0090],[40.7059,-74.0120]],.006,0],
+['EP-02','Wall Street','Principal B - bank CEO',5,'Sedan + follow car','Fulton St','Wall St & William','High',[[40.7101,-74.0070],[40.7085,-74.0085],[40.7066,-74.0092],[40.7090,-74.0060]],.005,.3],
+['EP-03','Wall Street','Principal C - hedge fund partner',3,'SUV','Battery Park','Exchange Pl',  'Moderate',[[40.7033,-74.0170],[40.7040,-74.0140],[40.7060,-74.0125],[40.7045,-74.0150]],.007,.6],
+['EP-04','West Village','Principal D - entertainment exec',3,'SUV','Bleecker & 7th','Christopher St','Moderate',[[40.7340,-74.0030],[40.7330,-74.0060],[40.7355,-74.0065],[40.7360,-74.0020]],.006,.1],
+['EP-05','West Village','Principal E - tech founder',4,'Sedan + follow car','Meatpacking','Perry St','Elevated',[[40.7403,-74.0058],[40.7370,-74.0050],[40.7345,-74.0040],[40.7390,-74.0090]],.005,.5],
+['EP-06','West Village','Principal F - diplomat',5,'Armored SUV + follow car','Washington Sq','Hudson & Barrow','High',[[40.7308,-73.9973],[40.7325,-74.0005],[40.7342,-73.9990],[40.7318,-73.9960]],.006,.8],
+['EP-07','SoHo','Principal G - fashion executive',3,'SUV','Prince & Broadway','Spring & Greene','Moderate',[[40.7243,-73.9976],[40.7253,-74.0006],[40.7227,-74.0035],[40.7220,-74.0000]],.007,.2],
+['EP-08','SoHo','Principal H - art collector',3,'Sedan','Houston & Varick','Canal & Greene','Elevated',[[40.7280,-74.0050],[40.7253,-74.0006],[40.7222,-74.0013],[40.7268,-73.9985]],.006,.7]];
+const ACOL={'Wall Street':'#e8913a','West Village':'#e8913a','SoHo':'#e8913a'};
+const OPP=[['Hudson Yards tower - lobby and patrol','Site guarding','Negotiation',1240000,60,'2027-02-15'],['Atlas Capital - executive protection retainer','Executive protection','Proposal',480000,40,'2027-03-01'],['Crescent Hospital Group - campus security','Site guarding','Qualified',890000,25,'2027-04-15'],['Aurelian Events - 2027 event season','Event security','Verbal commit',360000,85,'2027-01-20'],['Lowline Gallery Network - gallery guards','Site guarding','Proposal',145000,45,'2027-02-28'],['Blue Harbor Festival - 3-day festival','Event security','Verbal commit',128000,90,'2027-01-31'],['Meridian Retail Group - 12-store rollout','Site guarding','Negotiation',540000,55,'2027-03-10'],['Cobalt Studios - film production security','Event security','Qualified',212000,30,'2027-03-31'],['Northside Apartments - concierge guards','Site guarding','Lead',325000,15,'2027-05-01'],['Harbor Trust Bank - 6 branch alarm response','Alarm monitoring','Proposal',96000,50,'2027-02-10'],['Sterling Family Office - residential EP','Executive protection','Lead',275000,20,'2027-04-30'],['City Fresh Grocers - 9 stores','Site guarding','Qualified',418000,30,'2027-04-01']];
+const STAGES=['Lead','Qualified','Proposal','Negotiation','Verbal commit'];
+const ADV=[['Investor summit - Midtown','Fund principal','2027-01-12','Colin Mercer','Grand Meridian Hotel Ballroom|2|Single controlled loading dock;Hotel badge control is strong;Two exits to the street','Skyline Conference Center|4|Four public entrances;Protest permit area next door;No controlled elevator','Rooftop lounge|5|One stairwell exit;Alcohol service;Glass facade'],
+['Gala dinner - Hudson Yards','Corporate CEO','2027-01-14','Victor Petrov','Event hall level 3|3|Mixed public and private elevators;Dense crowd at arrival','Private dining room|2|Single entrance;Staff vetted by venue'],
+['Charity auction - Upper East Side','Philanthropist','2027-01-18','Elena Ruiz','Museum atrium|3|Large public foot traffic;Many entry points','Townhouse ballroom|2|One door, doorman on duty','Hotel terrace|4|Overlooked by neighboring buildings;Weather exposure'],
+['Board meeting - Wall Street','Bank chair','2027-01-20','Colin Mercer','Tower 40th floor|1|Badge-controlled lobby;Private elevator bank','Law office conference suite|2|Shared lobby;Courier traffic'],
+['Product launch - Brooklyn','Tech founder','2027-01-25','Marcus Bell','Warehouse venue|4|Open floor plan;Unvetted vendor staff;Limited egress','Rooftop venue|5|Single freight elevator;Crowd density;Fire code limits'],
+['Dinner - West Village','Diplomat','2027-01-27','Elena Ruiz','Private chef\'s table|2|Single entrance;Narrow street drop-off','Corner restaurant|4|Large windows on two sides;Public sidewalk seating'],
+['Fashion show - SoHo','Fashion executive','2027-02-02','Colin Mercer','Gallery loft|3|Press crowd at entrance;Narrow stairs','Showroom ground floor|4|Street-level glass;Fans gather outside'],
+['Stadium suite visit - Queens','Sports owner','2027-02-08','Victor Petrov','Owner\'s suite|2|Private concourse access;Stadium security on site','Field-level club|4|Public crowd proximity;Alcohol'],
+['Conference keynote - Midtown','Senator\'s staff','2027-02-16','Elena Ruiz','Theater stage door|3|Public stage door crowd;Press lines','Hotel back-of-house route|2|Controlled corridors;Kitchen traffic'],
+['Wedding - Chelsea Piers','Family office client','2027-02-22','Marcus Bell','Pier venue main hall|3|Waterfront access by boat;Large guest list','Lighthouse venue|2|Single entry;Limited guest count']];
+const NEWS=[['Citywide','Heavy crowds expected downtown for holiday events; street closures announced','Local news - simulated','Medium','2 hr'],['Wall Street','Demonstration permit filed near the financial district next week','City permits - simulated','Medium','5 hr'],['Retail','Regional reports of organized theft rings targeting small jewelry and pawn businesses','Trade press - simulated','High','8 hr'],['Chelsea','Road closure along the waterfront highway for event traffic tonight','Traffic feed - simulated','Low','1 hr'],['Cyber','Phishing wave aimed at executive assistants impersonating car services','Security bulletin - simulated','High','1 day'],['Travel','Airport delays may affect principal arrivals this weekend','Aviation feed - simulated','Low','3 hr'],['Citywide','Transit service changes on two subway lines overnight','Transit feed - simulated','Low','6 hr'],['Bank branches','Alert on skimming devices found on ATMs in two boroughs','Financial crime desk - simulated','Medium','10 hr']];
+const SOC=[['X','@night_owl_nyc','Post asks which downtown venue will have the most celebrities tonight','Principals - Wall St / SoHo','Low',1],['Instagram','@fanspotter_ny','Fan account posting live locations of a fashion executive near SoHo','Principal G','High',4],['Reddit','r/nyc thread','Users discussing a planned unpermitted gathering near the financial district','Wall St','Medium',3],['Telegram','Unverified channel','Message threatening disruption of a corporate event tied to a client logo','Northbridge Capital event','High',4],['X','@anon_mob_44','Post sharing a photo of a Chelsea Piers entrance with a question about the guest list','Pier Sixty gala','Medium',3],['TikTok','@citywalks','Video geotags a West Village restaurant where a diplomat dines','Principal F','High',4],['Facebook','Local group','Neighbors warn about break-ins on a block with two monitored pawn shops','Canal St pawn','Medium',3],['X','@gossipdesk','Post speculates about a CEO\'s travel route this week','Principal B','Medium',3]];
+const SUBS=[['Northgate Protective Services','Convention hall event staffing','Manhattan West','2027-01-08','10',8,0,41,64,40.7573,-74.0020],['Keystone Guard Group','Film set perimeter','Brooklyn Navy Yard','2027-01-15','8',6,0,36,56,40.7005,-73.9710],['Bluebird Security Solutions','Retail sale event','Herald Square','2027-01-22','6',8,0,34,54,40.7497,-73.9877],['Ironclad Patrol Co','Overnight construction site','Long Island City','2027-01-29','12',4,0,38,58,40.7447,-73.9485],['Summit Shield Services','Charity gala','Midtown East','2027-02-05','6',6,2,46,72,40.7580,-73.9855],['Harbor Point Security','Arena concert crowd control','Brooklyn','2027-02-13','10',14,4,42,66,40.6826,-73.9754],['Redline Event Staffing','Expo staffing','Queens','2027-02-19','8',10,0,35,55,40.7498,-73.8458],['Pinnacle Guard Corp','Bank branch relief coverage','Bronx','2027-03-06','12',3,3,52,78,40.8448,-73.8648]].map((s,i)=>({id:'S'+(i+1),sub:true,co:s[0],event:s[1],loc:s[2],d:s[3],hrs:+s[4],guards:s[5],armedN:s[6],pay:s[7],bill:s[8],lat:s[9],lng:s[10],status:'new',client:s[0]}));
+const REVM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],REV=[196,205,214,231,248,262,289,301,276,268,254,312].map(x=>x*1000);
+const MIX=[['Event security',34],['Executive protection',26],['Site guarding',14],['Subcontract labor',14],['Alarm monitoring',12]];
+const C99=[['Andre Willis',[41200,46800,52300,38900],'Individual / sole proprietor','4471','Queens, NY','2024-03-12'],['Renee Castillo',[18100,22400,25900,21700],'Single-member LLC','8830','Brooklyn, NY','2025-01-20'],['Omar Haddad',[52400,61800,70200,58600],'S corporation','4402','Manhattan, NY','2023-09-05'],['Tasha Monroe',[9200,11800,14100,10300],'Individual / sole proprietor','2019','Queens, NY','2025-06-14'],['Kevin Doyle',[27300,31400,24600,12900],'Individual / sole proprietor','6657','Bronx, NY','2024-07-30'],['Lena Fischer',[15300,17800,19600,16100],'Single-member LLC','3085','Manhattan, NY','2025-02-11'],['Brian Tran',[33900,36200,29800,14400],'Individual / sole proprietor','7741','Bronx, NY',null],['Imani Jackson',[20800,24100,27400,22500],'Individual / sole proprietor','9126','Harlem, NY','2025-04-02']];
+const OPEX=[['Staff travel',41800],['Phones',22300],['Internet and software',61600],['Car insurance (fleet)',38400],['Health insurance (employees)',164000],['Gallagher - GL, assault and battery, armed',96500],['AON - professional liability (E&O)',58000],['AON - kidnap and ransom',74000],['AON - high-risk EP umbrella',47500],['Uniforms and equipment',61000]];
+const WAGES=1185000,PTAX=0.092;
+const CLI=[['Harbor Event Hall LLC','Events','Private event space - Jan 16',182000],['Meridian Retail Group','Retail','Retail security - Jan 24',214000],['Blue Harbor Festival','Festival','Festival - Feb 6',128000],['Hudson Yards Holdings','Real estate','Corporate gala - Jan 9',305000],['Lowline Gallery Network','Art','Gallery opening - Jan 30',96000],['Atlas Capital Partners','Finance','Shareholder meeting - Feb 12',420000],['Chelsea Wedding Co','Weddings','Pier wedding - Feb 20',74000],['Metro Build Group','Construction','Site security - Feb 27',158000],['Aurelian Events','Events','NYE gala - today',390000],['Kessler Family Office','Family office','Cocktail party - today',112000],['Northbridge Capital','Finance','Year-end party - today',260000],['Cobalt Studios','Film','Shoot wrap - today',205000],['Sterling Family Office','Family office','Residential EP',88000],['Harbor Trust Bank','Banking','Alarm monitoring',44400],['Lenox Federal Savings','Banking','Alarm monitoring',22200],['Atlantic Community CU','Banking','Alarm monitoring',16800],['Canal Street Pawn','Pawn','Alarm monitoring',15000],['Fresh Basket Market','Grocery','Alarm monitoring',9400],['Greenway Grocers','Grocery','Alarm monitoring',9400],['Trattoria Verde','Restaurant','Alarm monitoring',7400],['Crescent Hospital Group','Healthcare','Proposal - campus',0],['Northside Apartments','Residential','Lead',0],['City Fresh Grocers','Grocery','Proposal',0],['Fashion House Nova','Fashion','Show security - Feb 2',134000],['Summit Tech Founders','Technology','Product launch - Jan 25',117000],['Diplomatic Dinners Group','Hospitality','Dinner detail - Jan 27',64000]].map((c,i)=>({id:i+1,n:c[0],ind:c[1],b:c[2],ytd:c[3]}));
+const TH2={};
+
+/* ===== Maps ===== */
+let ccMap=null,evMap=null,schedL=null,TK=0;const EPM={cc:[],ev:[]};
+function mkMap(id,c,z){if(typeof L==='undefined'){$(id).innerHTML='<div class="mut" style="padding:24px">Esri map tiles and map libraries need an internet connection.</div>';return null}
+ const m=L.map(id).setView(c,z);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'}).addTo(m);return m}
+const dot=(c,s)=>L.divIcon({className:'',html:`<div class="dot ${s||''}" style="background:${c}"></div>`,iconSize:s?[10,10]:[14,14]});
+function pos(d,t){const w=d[8],n=w.length;const seg=[];let tot=0;for(let i=0;i<n;i++){const a=w[i],b=w[(i+1)%n];const l=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.push(l);tot+=l}
+ let x=(((t*d[9]+d[10])%1)+1)%1*tot;for(let i=0;i<n;i++){if(x<=seg[i]){const a=w[i],b=w[(i+1)%n],f=x/seg[i];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}x-=seg[i]}return w[0]}
+function baseLayers(m,which,withSites){if(!m)return;
+ EVENTS.forEach(e=>L.marker([e[6],e[7]],{icon:dot('#5bbf7a')}).addTo(m).bindTooltip(e[0]+' - '+e[1]+' ('+e[4]+' officers)'));
+ EPM[which]=EP.map(d=>L.marker(pos(d,0),{icon:dot('#e8913a')}).addTo(m).bindTooltip(d[0]+' '+d[1]+' - '+d[3]+' officers'));
+ if(withSites)SITES.forEach(s=>L.marker([s[3],s[4]],{icon:dot(s[5]=='Alarm'?'#d9483b':'#4aa3ff','sm')}).addTo(m).bindTooltip(s[0]+' - '+s[5]));}
+setInterval(()=>{TK++;['cc','ev'].forEach(w=>EPM[w].forEach((mk,i)=>mk.setLatLng(pos(EP[i],TK))))},1200);
+function initCC(){if(ccMap||!$('ccMap'))return;ccMap=mkMap('ccMap',[40.725,-74.0],12);baseLayers(ccMap,'cc',true);if(ccMap){schedL=L.layerGroup().addTo(ccMap)}ccRefresh()}
+function initEv(){if(!evMap){evMap=mkMap('evMap',[40.727,-74.003],13);baseLayers(evMap,'ev',false)}setTimeout(()=>evMap&&evMap.invalidateSize(),150)}
+const accepted=()=>JOBS.concat(SUBS).filter(j=>j.status=='acc');
+function ccRefresh(){const off=sum(EVENTS.map(e=>e[4]))+sum(EP.map(d=>d[3]));const acc=accepted();
+ const w=sum(OPP.map(o=>o[3]*o[4]/100));
+ $('ccTiles').innerHTML=tile('Live missions',EVENTS.length+EP.length,'ok')+tile('Officers deployed',off)+tile('Accepted jobs scheduled','<span id="tAct">'+acc.length+'</span>')+tile('New requests','<span id="tNew">'+JOBS.filter(j=>j.status=='new').length+'</span>','warn')+tile('Alarm sites online',(SITES.filter(s=>s[5]!='Trouble').length)+'/'+SITES.length)+tile('Weighted pipeline',$$(w))+tile('Dec revenue',$$(REV[11]))+tile('Contractors need attention','2','warn');
+ $('ccFeed').innerHTML=EVENTS.map(e=>`<div class="mi" onclick="ccFly(${e[6]},${e[7]})"><i style="background:#5bbf7a"></i><div><b>${e[0]}</b> - ${e[1]}<div class="mut" style="font-size:13px">${e[2]} - ${e[4]} officers - ${e[5]}</div></div></div>`).join('')+EP.map((d,i)=>`<div class="mi" onclick="ccFlyEP(${i})"><i style="background:#e8913a"></i><div><b>${d[0]}</b> ${d[1]} - ${d[2]}<div class="mut" style="font-size:13px">${d[3]} officers - ${d[5]} to ${d[6]} - ${d[7]} risk</div></div></div>`).join('')+acc.map(j=>`<div class="mi" onclick="ccFly(${j.lat},${j.lng})"><i style="background:#d4af5a"></i><div><b>${j.client}</b> - ${j.event}<div class="mut" style="font-size:13px">Scheduled ${fd(j.d)} - ${j.guards} officers assigned</div></div></div>`).join('');
+ $('ccRev').innerHTML=`<div class="vb">${REV.map((v,i)=>`<div class="vc" title="${$$(v)}"><div class="vf" style="height:${v/Math.max(...REV)*100}%"></div><span>${REVM[i]}</span></div>`).join('')}</div><div class="mut" style="margin-top:6px">2026 total ${$$(sum(REV))}</div>`;
+ $('ccMix').innerHTML=hbars(MIX,v=>v+'%');
+ if(schedL){schedL.clearLayers();acc.forEach(j=>L.marker([j.lat,j.lng],{icon:dot('#d4af5a')}).addTo(schedL).bindTooltip(j.client+' - '+fd(j.d)))}}
+function ccFly(a,b){if(ccMap)ccMap.flyTo([a,b],15)}function ccFlyEP(i){if(ccMap)ccMap.flyTo(pos(EP[i],TK),16)}
+
+/* ===== Event ops ===== */
+function renderEv(){$('evTiles').innerHTML=tile('Chelsea Piers events',EVENTS.length)+tile('Officers at Chelsea Piers',sum(EVENTS.map(e=>e[4])))+tile('EP details moving',EP.length,'ok')+tile('EP officers',sum(EP.map(d=>d[3])));
+ $('evRows').innerHTML=tbl(['Venue','Event','Client','Hours','Officers','Status'],EVENTS.map(e=>`<tr><td><b>${e[0]}</b></td><td>${e[1]}</td><td>${e[2]}</td><td>${e[3]}</td><td>${e[4]}</td><td>${stp(e[5]=='Live'?'g':'o',e[5])}</td></tr>`));
+ $('epRows').innerHTML=tbl(['Detail','Area','Principal','Team','Vehicle','From','To','Risk'],EP.map(d=>`<tr><td><b>${d[0]}</b></td><td>${d[1]}</td><td>${d[2]}</td><td>${d[3]}</td><td>${d[4]}</td><td>${d[5]}</td><td>${d[6]}</td><td>${stp(d[7]=='High'?'r':d[7]=='Elevated'?'o':'m',d[7])}</td></tr>`))}
+
+/* ===== Pipeline ===== */
+function renderPipe(){const tot=sum(OPP.map(o=>o[3])),w=sum(OPP.map(o=>o[3]*o[4]/100));
+ $('plTiles').innerHTML=tile('Open opportunities',OPP.length)+tile('Total pipeline',$$(tot))+tile('Weighted pipeline',$$(w),'ok')+tile('Average deal',$$(tot/OPP.length))+tile('Verbal commits',$$(sum(OPP.filter(o=>o[2]=='Verbal commit').map(o=>o[3]))),'ok');
+ $('plBars').innerHTML=hbars(STAGES.map(s=>[s,sum(OPP.filter(o=>o[2]==s).map(o=>o[3]))]),$$);
+ $('plBars2').innerHTML=hbars(STAGES.map(s=>[s,sum(OPP.filter(o=>o[2]==s).map(o=>o[3]*o[4]/100))]),$$);
+ $('plRows').innerHTML=tbl(['Opportunity','Service','Stage','Value','Chance','Weighted','Expected close'],OPP.slice().sort((a,b)=>b[3]-a[3]).map(o=>`<tr><td><b>${o[0]}</b></td><td>${o[1]}</td><td>${stp(o[2]=='Verbal commit'?'g':o[2]=='Negotiation'?'o':'m',o[2])}</td><td>${$$(o[3])}</td><td>${o[4]}%</td><td>${$$(o[3]*o[4]/100)}</td><td>${fd(o[5])}</td></tr>`))}
+
+/* ===== People ===== */
+function renderPeople(){const f=$('peF');if(!f.options.length){f.innerHTML='<option value="">All</option>'+Object.keys(CERT).map(k=>`<option value="${k}">${CERT[k]}</option>`).join('')}
+ const v=f.value;const list=PEOPLE.filter(p=>!v||p.c.includes(v));
+ $('peTiles').innerHTML=tile('People',PEOPLE.length)+tile('Employees',PEOPLE.filter(p=>p.t=='Employee').length)+tile('1099 contractors',PEOPLE.filter(p=>p.t=='1099').length)+tile('Armed',PEOPLE.filter(p=>p.armed).length)+tile('Current license',PEOPLE.filter(p=>p.exp>REF).length+'/'+PEOPLE.length,'ok')+tile('Special forces',PEOPLE.filter(p=>p.c.includes('S')).length);
+ $('peRows').innerHTML=tbl(['Name','Role','Type','License','Expires','Certifications'],list.map(p=>`<tr><td><b>${p.n}</b>${p.armed?' <span class="mut">armed</span>':''}</td><td>${p.role}</td><td>${p.t}</td><td>${p.lic}</td><td>${fd(p.exp)}<div>${lstat(p)}</div></td><td>${chips(p.c)}</td></tr>`))}
+
+/* ===== Sites ===== */
+function renderSites(){const bad=SITES.filter(s=>s[5]=='Alarm'||s[5]=='Trouble').length;
+ $('siTiles').innerHTML=tile('Monitored sites',SITES.length)+tile('Active alarms',SITES.filter(s=>s[5]=='Alarm').length,'bad')+tile('Trouble signals',SITES.filter(s=>s[5]=='Trouble').length,'warn')+tile('Monthly monitoring revenue',$$(sum(SITES.map(s=>s[7]))),'ok');
+ $('siRows').innerHTML=tbl(['Site','Type','Area','Status','Last event','Response','Monthly',''],SITES.map((s,i)=>`<tr style="cursor:pointer" onclick="openSite(${i})"><td><b>${s[0]}</b></td><td>${s[1]}</td><td>${s[2]}</td><td>${stp(s[5]=='Alarm'?'r':s[5]=='Trouble'||s[5]=='Disarmed'?'o':'g',s[5])}</td><td class="mut">${s[6]}</td><td>${s[8]}</td><td>${$$(s[7])}</td><td>${s[5]=='Alarm'?`<button class="btn sm red" onclick="event.stopPropagation();toast('Response unit dispatched to ${s[0]} (demo)')">Dispatch</button>`:''}</td></tr>`))}
+
+function openSite(i){const s=SITES[i];const al=s[5]=='Alarm',tr=s[5]=='Trouble';
+ const det=al?{sig:'Glass-break sensor - Zone 3 (front display window)',time:'11:48 PM',v:'Audio check: breaking glass heard, no voices',p:'NYPD notified 11:50 PM',k:'Keyholder called 11:49 PM - no answer',u:'Response unit 14 en route, ETA 3 min',c:'r'}:tr?{sig:'Communication path failure - panel not reporting',time:'11:12 PM',v:'Backup cellular path not responding',p:'No police action needed',k:'Keyholder text sent 11:14 PM',u:'Technician ticket opened',c:'o'}:s[5]=='Disarmed'?{sig:'System disarmed by user code 0412 (staff closing)',time:'12:10 AM',v:'Not required',p:'None',k:'Auto re-arm scheduled 12:45 AM',u:'None',c:'o'}:{sig:'Normal - '+s[6],time:'-',v:'Not required',p:'None',k:'None',u:'None',c:'g'};
+ const zones=['Front door','Back door','Glass break - front','Motion - sales floor','Vault / safe room','Panic button'].map((z,k)=>[z,al&&k==2?'ALARM':tr?'No signal':'Secure']);
+ modal(`<div class="mono eyebrow">${s[1]} - ${s[2]}</div><h1>${s[0]}</h1><div class="row"><span>${stp(al?'r':det.c,al?'Active alarm':tr?'Trouble signal':s[5])}</span><span class="mut">${s[3].toFixed(4)}, ${s[4].toFixed(4)}</span></div>
+ <div id="siteMap" class="map" style="height:240px;margin:12px 0"></div>
+ <div class="kv"><div><span>Signal</span>${det.sig}</div><div><span>Time</span>${det.time}</div><div><span>Verification</span>${det.v}</div><div><span>Police</span>${det.p}</div><div><span>Keyholder</span>${det.k}</div><div><span>Response</span>${det.u} (avg ${s[8]})</div></div>
+ <h3>Zones</h3><table>${zones.map(z=>`<tr><td>${z[0]}</td><td>${stp(z[1]=='ALARM'?'r':z[1]=='Secure'?'g':'o',z[1])}</td></tr>`).join('')}</table>
+ <div class="row" style="margin-top:14px"><button class="btn ghost" onclick="closeModal()">Close</button><div>${al?`<button class="btn red" onclick="closeModal();toast('Response unit dispatched to ${s[0]} (demo)')">Dispatch unit</button> `:''}<button class="btn gold-o" onclick="closeModal();toast('Keyholder called (demo)')">Call keyholder</button></div></div>`);
+ setTimeout(()=>{const m=mkMap('siteMap',[s[3],s[4]],16);if(m){L.marker([s[3],s[4]],{icon:dot(al?'#d9483b':'#4aa3ff')}).addTo(m).bindTooltip(s[0]).openTooltip();m.invalidateSize()}},80)}
+/* ===== Advances ===== */
+const sc=n=>`<span class="sc sc${n}">${n}</span>`;
+function advSites(a){return a.slice(4).map(x=>{const p=x.split('|');return{n:p[0],s:+p[1],r:p[2].split(';')}}).sort((x,y)=>x.s-y.s)}
+function renderAdv(){const A=ADV.map((a,i)=>({i,ev:a[0],pr:a[1],d:a[2],ag:a[3],s:advSites(a)}));
+ $('adTiles').innerHTML=tile('Advances',A.length)+tile('Sites scored',sum(A.map(a=>a.s.length)))+tile('Rated 4 or 5',sum(A.map(a=>a.s.filter(s=>s.s>=4).length)),'bad')+tile('Recommended avg score',(sum(A.map(a=>a.s[0].s))/A.length).toFixed(1),'ok');
+ $('adRows').innerHTML=tbl(['Detail','Principal','Date','Advance lead','Recommended site','Score','Highest risk score'],A.map(a=>`<tr style="cursor:pointer" onclick="openAdv(${a.i})"><td><b>${a.ev}</b></td><td>${a.pr}</td><td>${fd(a.d)}</td><td>${a.ag}</td><td>${a.s[0].n}</td><td>${sc(a.s[0].s)}</td><td>${sc(a.s[a.s.length-1].s)}</td></tr>`))}
+function openAdv(i){const a=ADV[i],s=advSites(a);modal(`<div class="mono eyebrow">Advance report - ${fd(a[2])}</div><h1>${a[0]}</h1><div class="mut">Principal: ${a[1]} - Advance lead: ${a[3]}</div><div class="mut" style="font-size:13px;margin:6px 0">Score key: 1 low risk, 5 high risk.</div>${s.map((x,k)=>`<div class="card" style="padding:12px;margin:10px 0"><div class="row"><b>${x.n}</b><span>${k==0?stp('g','Recommended')+' ':''}${sc(x.s)}</span></div><ul style="margin:8px 0 0">${x.r.map(r=>`<li>${r}</li>`).join('')}</ul></div>`).join('')}<div class="row"><button class="btn ghost" onclick="closeModal()">Close</button><button class="btn" onclick="closeModal();toast('Advance shared with the detail team (demo)')">Share with team</button></div>`)}
+
+/* ===== Intel ===== */
+let inT=0;function inTab(t){inT=t;[0,1,2].forEach(k=>$('inT'+k).classList.toggle('on',k==t));renderIntel()}
+const lvl=n=>n>=4?stp('r','High'):n==3?stp('o','Medium'):stp('m','Low');
+function renderIntel(){let h='';
+ if(inT!=2)h+='<h3>News feeds</h3>'+tbl(['Area','Headline','Source','Level','Age'],NEWS.map(n=>`<tr><td>${n[0]}</td><td><b>${n[1]}</b></td><td class="mut">${n[2]}</td><td>${stp(n[3]=='High'?'r':n[3]=='Medium'?'o':'m',n[3])}</td><td>${n[4]}</td></tr>`));
+ if(inT!=1)h+='<h3 style="margin-top:14px">Social media signals</h3>'+tbl(['Platform','Account','Signal','Linked to','Threat',''],SOC.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td><td>${lvl(s[5])}</td><td><button class="btn sm gold-o" onclick="toast('Alert sent to the duty officer (demo)')">Escalate</button></td></tr>`));
+ $('inRows').innerHTML=h}
+
+/* ===== Subcontracts ===== */
+function renderSubs(){const open=SUBS.filter(s=>s.status=='new'),acc=SUBS.filter(s=>s.status=='acc');
+ const prof=s=>(s.bill-s.pay)*s.hrs*s.guards;
+ $('suTiles').innerHTML=tile('Open requests',open.length,'warn')+tile('Potential profit',$$(sum(open.map(prof))),'ok')+tile('Accepted',acc.length)+tile('Accepted profit',$$(sum(acc.map(prof))),'ok');
+ $('suRows').innerHTML=SUBS.map(s=>`<div class="sub ${s.status=='acc'?'acc':''}"><div class="row"><div><h3>${s.event} - ${s.co}</h3><div class="mut">${s.loc}</div></div><div>${s.status=='acc'?stp('g','Accepted'):stp('o','Request')}</div></div>
+ <div class="kv"><div><span>Event date</span>${fd(s.d)} - ${s.hrs} hours</div><div><span>Officers requested</span>${s.guards}${s.armedN?' ('+s.armedN+' armed)':''}</div><div><span>Officer pay</span>$${s.pay}/hr</div><div><span>Bill rate</span>$${s.bill}/hr</div><div><span>Total officer pay</span>${$$(s.pay*s.hrs*s.guards)}</div><div><span>Company profit</span><b class="ok">${$$(prof(s))}</b> (${Math.round((s.bill-s.pay)/s.bill*100)}% margin)</div></div>
+ ${s.status=='acc'?`<span class="ok">Staff assigned: ${s.assigned.join(', ')}</span>`:`<button class="btn" onclick="openAccept('${s.id}')">Accept and assign staff</button> <button class="btn red" onclick="toast('Declined (demo)')">Decline</button>`}</div>`).join('')}
+
+/* ===== Back office ===== */
+let boT=0;function boTab(t){boT=t;[0,1,2,3].forEach(k=>$('boT'+k).classList.toggle('on',k==t));renderBO()}
+function fin(){const rev=sum(REV),c99=sum(C99.map(c=>sum(c[1]))),ptax=WAGES*PTAX,direct=WAGES+ptax+c99,gp=rev-direct,opex=sum(OPEX.map(o=>o[1])),net=gp-opex;return{rev,c99,ptax,direct,gp,opex,net}}
+function renderBO(){const f=fin();let h='';
+ if(boT==0){h=`<div class="tiles">${tile('Gross revenue',$$(f.rev))+tile('Gross profit from jobs',$$(f.gp),'ok')+tile('Gross margin',(f.gp/f.rev*100).toFixed(1)+'%')+tile('Operating expenses',$$(f.opex),'warn')+tile('Net before tax',$$(f.net),f.net>0?'ok':'bad')}</div><div class="grid2b"><div class="card"><h3>Revenue by month</h3><div class="vb">${REV.map((v,i)=>`<div class="vc"><div class="vf" style="height:${v/Math.max(...REV)*100}%"></div><span>${REVM[i]}</span></div>`).join('')}</div></div><div class="card"><h3>Revenue by service line</h3>${hbars(MIX.map(m=>[m[0],f.rev*m[1]/100]),$$)}</div></div><div class="card"><h3>Where the money goes</h3>${hbars([['Employee wages',WAGES],['Payroll taxes',f.ptax],['1099 contractors',f.c99],['Operating expenses',f.opex],['Net before tax',Math.max(f.net,0)]],$$)}</div>`}
+ if(boT==1){const miss=C99.filter(c=>!c[5]).length;h=`<div class="tiles">${tile('1099 contractors',C99.length)+tile('Total 1099 payments YTD',$$(f.c99))+tile('W-9 on file',(C99.length-miss)+'/'+C99.length,miss?'warn':'ok')+tile('1099-NEC forms due','Feb 1, 2027')}</div><div class="card"><h3>1099 payments and W-9 information</h3>${tbl(['Contractor','Q1','Q2','Q3','Q4','YTD','Tax classification','TIN','City','W-9'],C99.map(c=>`<tr><td><b>${c[0]}</b></td>${c[1].map(v=>`<td>${$$(v)}</td>`).join('')}<td><b>${$$(sum(c[1]))}</b></td><td>${c[2]}</td><td>***-**-${c[3]}</td><td>${c[4]}</td><td>${c[5]?stp('g','On file '+c[5]):stp('r','Missing - backup withholding')}</td></tr>`))}</div><div class="card"><h3>W-2 employees</h3><div class="mut">${PEOPLE.filter(p=>p.t=='Employee').length} employees - wages ${$$(WAGES)} - employer payroll taxes ${$$(f.ptax)}. Contractor TINs are fictional and masked.</div></div>`}
+ if(boT==2){const rows=[['Gross revenue from jobs',f.rev],['Less: employee wages',-WAGES],['Less: employer payroll taxes',-f.ptax],['Less: 1099 contractor payments',-f.c99],['Gross profit from jobs',f.gp]].concat(OPEX.map(o=>['Less: '+o[0],-o[1]])).concat([['Net income before tax',f.net],['Illustrative tax reserve (26%)',-Math.max(f.net,0)*.26],['After-tax estimate',f.net-Math.max(f.net,0)*.26]]);
+ h=`<div class="card"><h3>Tax breakdown - 2026</h3>${tbl(['Line','Amount'],rows.map(r=>`<tr><td>${/Gross profit|Net income|After-tax/.test(r[0])?'<b>'+r[0]+'</b>':r[0]}</td><td class="${r[1]<0?'bad':''}">${r[1]<0?'('+$$(-r[1])+')':$$(r[1])}</td></tr>`))}<div class="devnote"><b>Note</b><br>Demo figures. The tax reserve rate is illustrative and not tax advice.</div></div>`}
+ if(boT==3){const ins=OPEX.filter(o=>/insurance|Gallagher|AON/.test(o[0]));h=`<div class="tiles">${tile('Total insurance cost',$$(sum(ins.map(i=>i[1]))),'warn')+tile('Gallagher',$$(OPEX[5][1]))+tile('AON',$$(OPEX[6][1]+OPEX[7][1]+OPEX[8][1]))+tile('Insurance as % of revenue',(sum(ins.map(i=>i[1]))/f.rev*100).toFixed(1)+'%')}</div><div class="card"><h3>Policies and cost</h3>${tbl(['Policy','Carrier or broker','Annual cost'],[['General liability, assault and battery, armed','Gallagher',OPEX[5][1]],['Professional liability (E&O)','AON',OPEX[6][1]],['Kidnap and ransom','AON',OPEX[7][1]],['High-risk executive protection umbrella','AON',OPEX[8][1]],['Fleet car insurance','Commercial carrier',OPEX[3][1]],['Employee health insurance','Group plan',OPEX[4][1]]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${$$(r[2])}</td></tr>`))}</div><div class="card"><h3>Other operating expenses</h3>${hbars([OPEX[0],OPEX[1],OPEX[2],OPEX[9]],$$)}</div>`}
+ $('boBody').innerHTML=h}
+
+/* ===== Compliance ===== */
+function renderCo(){const lic=[['NYS security guard company license','NYS-DOS-DEMO-00417','2027-11-30'],['Armed guard company endorsement','NYS-DOS-DEMO-A0417','2027-06-30'],['Workers\' compensation (NY)','WC-DEMO-5521','2027-09-30'],['General liability certificate','HSC-DEMO-0415-27','2027-09-30']];
+ const emp=PEOPLE.filter(p=>p.t=='Employee'),con=PEOPLE.filter(p=>p.t=='1099');
+ const soon=PEOPLE.filter(p=>dn(p.exp)>=0&&dn(p.exp)<=90).length,exp=PEOPLE.filter(p=>dn(p.exp)<0).length;
+ $('coBody').innerHTML=`<div class="tiles">${tile('Company license',stp('g','Active'))+tile('Staff licensed',emp.filter(p=>p.exp>REF).length+'/'+emp.length,'ok')+tile('Expiring in 90 days',soon,'warn')+tile('Expired',exp,'bad')}</div>
+ <div class="card"><h3>NYS licensing - company</h3>${tbl(['Item','Number','Expires','Status'],lic.map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td><td>${fd(l[2])}</td><td>${dn(l[2])<0?stp('r','Expired'):dn(l[2])<=90?stp('o','Expires in '+dn(l[2])+'d'):stp('g','Valid - '+dn(l[2])+' days left')}</td></tr>`))}</div>
+ <div class="card"><h3>Staff licensing (W-2 employees)</h3>${tbl(['Name','Role','Guard license #','Expires','Status','Armed','Certifications'],emp.map(p=>`<tr><td><b>${p.n}</b></td><td>${p.role}</td><td>${p.lic}</td><td>${fd(p.exp)}</td><td>${lstat(p)}</td><td>${p.armed?'Yes':'No'}</td><td>${chips(p.c)}</td></tr>`))}</div>
+ <div class="card"><h3>1099 contractor licensing and certifications</h3>${tbl(['Contractor','Guard license #','License expires','License','Insurance','Armed','Certifications'],con.map(p=>`<tr><td><b>${p.n}</b></td><td>${p.lic}</td><td>${fd(p.exp)}</td><td>${lstat(p)}</td><td>${p.insOk?stp('g','Active'):stp('r','Expired')}<div class="mut" style="font-size:12px">${p.ins}</div></td><td>${p.armed?'Yes':'No'}</td><td>${chips(p.c)}</td></tr>`))}</div><div class="mut" style="font-size:12px">License numbers, dates and certifications are fictional demo data.</div>`}
+initCC();renderJobs();cliRender();alerts();renderSubs();$('n_cc').classList.add('on');
+
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id=='modal')closeModal()});
+</script></body></html>
